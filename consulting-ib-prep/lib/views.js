@@ -192,7 +192,7 @@ export function homePage({ user, ent }) {
     <h2>자주 묻는 질문</h2>
     <details><summary>학벌이 안 좋아도 정말 도움이 되나요?</summary><p>RA는 제안서에 소개되는 인력이 아니기 때문에 학벌보다 관련 경력과 실무 능력이 중요합니다. 이 가이드는 저자가 그 점을 어떻게 활용했는지 실제 사례로 보여줍니다.</p></details>
     <details><summary>합격을 보장하나요?</summary><p>아니요. 이 가이드는 합격을 보장하지 않습니다. 저자도 "RA 몇 번 한다고 외국계 컨설팅 정규직으로 바로 이어지지는 않는다"고 분명히 말합니다. 대신 서류 통과율을 높이는 채널, 타이밍, 면접 답변 방식을 실제 경험 그대로 알려드립니다.</p></details>
-    <details><summary>멤버십의 공고 큐레이션은 뭔가요?</summary><p>매주 컨설팅 RA, Big4, VC/PE 인턴 공고를 네이버 카페 「아이컨」에서 골라, 원문 링크와 지원 팁을 함께 정리해 드립니다. 공고 원문은 아이컨에서 확인합니다. 멤버십에는 전자책 전체가 포함됩니다.</p></details>
+    <details><summary>멤버십의 공고 큐레이션은 뭔가요?</summary><p>매주 컨설팅 RA, Big4, VC/PE 인턴 공고를 네이버 카페 「아이컨」과 「KKB Finance」에서 골라, 원문 링크와 지원 팁을 함께 정리해 드립니다. 공고 원문은 각 카페에서 확인합니다. 멤버십에는 전자책 전체가 포함됩니다.</p></details>
     <details><summary>멤버십은 자동으로 결제되나요?</summary><p>현재는 ${MEMBER.days}일 이용권을 1회 결제하는 방식이며, 자동결제되지 않습니다. 기간이 끝나기 전에 언제든 연장할 수 있습니다.</p></details>
     <details><summary>환불이 가능한가요?</summary><p>결제 후 7일 이내이고 유료 콘텐츠를 열람하지 않았다면 전액 환불됩니다. 디지털 콘텐츠 특성상 열람 이후에는 환불이 제한됩니다.</p></details>
   </div>
@@ -279,7 +279,7 @@ export function jobsPage({ user, ent, data }) {
         <div class="jobs">${placeholders}</div>
         <div class="paywall-box overlay">
           <h3>🔒 이번 주 공고 ${jobs.length}건은 멤버 전용입니다</h3>
-          <p>RA 공고는 짧게 올라왔다 사라집니다. 아이컨에 올라온 공고 중 지원할 만한 것만 골라 지원 팁과 함께 매주 정리해 드립니다.</p>
+          <p>RA 공고는 짧게 올라왔다 사라집니다. 아이컨과 KKB Finance에 올라온 공고 중 지원할 만한 것만 골라 지원 팁과 함께 매주 정리해 드립니다.</p>
           <a class="btn btn-lg" href="${checkoutHref(user, 'member')}">멤버십 ${won(MEMBER.price)} / ${MEMBER.days}일 시작</a>
           <p class="small muted">전자책 전체 포함</p>
         </div>
@@ -289,7 +289,7 @@ export function jobsPage({ user, ent, data }) {
 <section class="section">
   <div class="container narrow">
     <h1>이번 주 RA·인턴 공고</h1>
-    <p class="muted">${data.weekOf ? `${fmtDate(data.weekOf)} 주 업데이트 · ` : ''}네이버 카페 「아이컨」의 컨설팅 RA · Big4 · VC/PE 인턴 공고를 매주 골라 드립니다.</p>
+    <p class="muted">${data.weekOf ? `${fmtDate(data.weekOf)} 주 업데이트 · ` : ''}네이버 카페 「아이컨」·「KKB Finance」의 컨설팅 RA · Big4 · VC/PE 인턴 공고를 매주 골라 드립니다.</p>
     ${content}
   </div>
 </section>`;
