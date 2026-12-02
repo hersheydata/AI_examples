@@ -81,7 +81,7 @@ function pricingCards(user, ent) {
     <ul class="checks">
       <li>무료 챕터 ${freeCount}개 전체</li>
       <li>모든 유료 챕터 도입부 미리보기</li>
-      <li>이번 주 공고 개수 알림</li>
+      <li>매주 공고 1건 + 지원 팁 맛보기</li>
     </ul>
     <a class="btn btn-ghost btn-block" href="/guide/intro">무료 챕터 읽기</a>
   </div>
@@ -104,7 +104,7 @@ function pricingCards(user, ent) {
     <p class="price">${won(MEMBER.price)}<small> / ${MEMBER.days}일</small></p>
     <ul class="checks">
       <li><strong>전자책 전체 포함</strong></li>
-      <li><strong>매주 RA·인턴 공고 큐레이션</strong> + 지원 팁</li>
+      <li><strong>매주 RA·인턴 공고 + 공고별 지원 팁</strong></li>
       <li>멤버 전용 신규 케이스·콘텐츠</li>
       <li>기간 중 언제든 연장 가능</li>
     </ul>
@@ -130,7 +130,7 @@ export function homePage({ user, ent }) {
       <li><strong>1주일</strong><span>3곳 서류 통과</span></li>
       <li><strong>${modules.length}개</strong><span>구조화된 모듈</span></li>
       <li><strong>20+</strong><span>실제 면접 질문</span></li>
-      <li><strong>매주</strong><span>공고 큐레이션</span></li>
+      <li><strong>매주</strong><span>공고별 지원 팁</span></li>
     </ul>
   </div>
 </section>
@@ -192,7 +192,7 @@ export function homePage({ user, ent }) {
     <h2>자주 묻는 질문</h2>
     <details><summary>학벌이 안 좋아도 정말 도움이 되나요?</summary><p>RA는 제안서에 소개되는 인력이 아니기 때문에 학벌보다 관련 경력과 실무 능력이 중요합니다. 이 가이드는 저자가 그 점을 어떻게 활용했는지 실제 사례로 보여줍니다.</p></details>
     <details><summary>합격을 보장하나요?</summary><p>아니요. 이 가이드는 합격을 보장하지 않습니다. 저자도 "RA 몇 번 한다고 외국계 컨설팅 정규직으로 바로 이어지지는 않는다"고 분명히 말합니다. 대신 서류 통과율을 높이는 채널, 타이밍, 면접 답변 방식을 실제 경험 그대로 알려드립니다.</p></details>
-    <details><summary>멤버십의 공고 큐레이션은 뭔가요?</summary><p>매주 컨설팅 RA, Big4, VC/PE 인턴 공고를 네이버 카페 「아이컨」과 「KKB Finance」에서 골라, 원문 링크와 지원 팁을 함께 정리해 드립니다. 공고 원문은 각 카페에서 확인합니다. 멤버십에는 전자책 전체가 포함됩니다.</p></details>
+    <details><summary>멤버십의 공고 큐레이션은 뭔가요?</summary><p>매주 컨설팅 RA, Big4, VC/PE 인턴 공고를 네이버 카페 「아이컨」과 「KKB Finance」에서 고른 뒤, 공고마다 누구에게 맞는지·무엇을 강조할지·무엇을 조심할지를 지원 팁으로 정리해 원문 링크와 함께 드립니다. 공고 원문은 각 카페에서 확인합니다. 멤버십에는 전자책 전체가 포함됩니다.</p></details>
     <details><summary>멤버십은 자동으로 결제되나요?</summary><p>현재는 ${MEMBER.days}일 이용권을 1회 결제하는 방식이며, 자동결제되지 않습니다. 기간이 끝나기 전에 언제든 연장할 수 있습니다.</p></details>
     <details><summary>환불이 가능한가요?</summary><p>결제 후 7일 이내이고 유료 콘텐츠를 열람하지 않았다면 전액 환불됩니다. 디지털 콘텐츠 특성상 열람 이후에는 환불이 제한됩니다.</p></details>
   </div>
@@ -209,7 +209,7 @@ export function guideIndexPage({ user, ent, welcome }) {
     <p class="muted">${ent.ebook ? '모든 모듈이 열려 있습니다. 순서대로 읽는 것을 추천합니다.' : `무료 모듈 ${freeCount}개를 먼저 읽어보세요. 유료 모듈은 도입부를 미리 볼 수 있습니다.`}</p>
     ${curriculum(ent)}
     ${ent.member ? '' : `<div class="upsell">
-      <div><strong>📬 이번 주 RA·인턴 공고</strong><p>멤버십 회원에게 매주 공고 큐레이션과 지원 팁을 드립니다.</p></div>
+      <div><strong>📬 이번 주 RA·인턴 공고</strong><p>공고마다 무엇을 강조해 지원할지 알려 드립니다. 이번 주 1건은 무료로 볼 수 있습니다.</p></div>
       <a class="btn" href="/jobs">공고 보러 가기</a>
     </div>`}
   </div>
@@ -218,7 +218,7 @@ export function guideIndexPage({ user, ent, welcome }) {
 }
 
 function paywallBox(user, mod, ent) {
-  const memberBtn = `<a class="btn btn-lg" href="${checkoutHref(user, 'member')}">멤버십 ${won(MEMBER.price)} / ${MEMBER.days}일 · 공고 큐레이션 포함</a>`;
+  const memberBtn = `<a class="btn btn-lg" href="${checkoutHref(user, 'member')}">멤버십 ${won(MEMBER.price)} / ${MEMBER.days}일 · 공고별 지원 팁 포함</a>`;
   const ebookBtn = mod.tier === 'ebook' && !ent.ebook
     ? `<a class="btn btn-lg btn-ghost" href="${checkoutHref(user, 'ebook')}">전자책만 소장 ${won(EBOOK.price)}</a>` : '';
   return `
@@ -253,33 +253,44 @@ export function modulePage({ user, ent, mod, prev, next }) {
   return layout({ title: mod.title, body, user, ent, description: mod.summary });
 }
 
+const TIP_LABELS = [['fit', '이런 분께 맞아요'], ['emphasize', '이렇게 강조하세요'], ['watch', '주의할 점']];
+
+function jobCard(j, { sample = false } = {}) {
+  const tips = j.tips || (j.tip ? { emphasize: j.tip } : {});
+  const rows = TIP_LABELS.filter(([k]) => tips[k]).map(([k, label]) => `<div><dt>${label}</dt><dd>${e(tips[k])}</dd></div>`).join('');
+  return `
+        <div class="job${sample ? ' job-sample' : ''}">
+          <div class="job-head"><span class="badge ${sample ? 'badge-free' : 'badge-open'}">${sample ? '무료 공개 · ' : ''}${e(j.category)}</span><span class="muted small">마감 ${e(j.deadline || '-')} · 출처 ${e(j.channel || '-')}</span></div>
+          <h3>${j.url && /^https?:\/\//.test(j.url) ? `<a href="${e(j.url)}" target="_blank" rel="noopener noreferrer">${e(j.title)}</a>` : e(j.title)}</h3>
+          <p class="muted">${e(j.company)}</p>
+          ${rows ? `<dl class="job-tips"><p class="job-tips-title">💡 지원 팁</p>${rows}</dl>` : ''}
+        </div>`;
+}
+
 export function jobsPage({ user, ent, data }) {
   const jobs = data.jobs || [];
   let content;
   if (ent.member) {
     content = jobs.length
-      ? `<div class="jobs">${jobs.map((j) => `
-        <div class="job">
-          <div class="job-head"><span class="badge badge-open">${e(j.category)}</span><span class="muted small">마감 ${e(j.deadline || '-')} · 출처 ${e(j.channel || '-')}</span></div>
-          <h3>${j.url && /^https?:\/\//.test(j.url) ? `<a href="${e(j.url)}" target="_blank" rel="noopener noreferrer">${e(j.title)}</a>` : e(j.title)}</h3>
-          <p class="muted">${e(j.company)}</p>
-          ${j.tip ? `<p class="job-tip">💡 ${e(j.tip)}</p>` : ''}
-        </div>`).join('')}</div>`
+      ? `<div class="jobs">${jobs.map((j) => jobCard(j)).join('')}</div>`
       : '<p class="muted">이번 주 공고를 준비 중입니다.</p>';
   } else {
-    // 비회원에게는 실제 공고 데이터를 보내지 않고, 개수와 흐림 처리된 자리표시만 보여준다.
-    const placeholders = Array.from({ length: Math.min(Math.max(jobs.length, 3), 6) }, () => `
+    // 비회원에게는 맛보기(preview) 1건만 보내고, 나머지는 개수와 흐림 처리된 자리표시만 보여준다.
+    const sample = jobs.find((j) => j.preview);
+    const lockedCount = jobs.length - (sample ? 1 : 0);
+    const placeholders = Array.from({ length: Math.min(Math.max(lockedCount, 2), 5) }, () => `
         <div class="job job-locked" aria-hidden="true">
           <div class="job-head"><span class="badge badge-lock">██████</span></div>
           <h3>████████ ███ ██████</h3>
           <p class="muted">██████████</p>
         </div>`).join('');
     content = `
+      ${sample ? `<div class="jobs">${jobCard(sample, { sample: true })}</div>` : ''}
       <div class="jobs-locked">
         <div class="jobs">${placeholders}</div>
         <div class="paywall-box overlay">
-          <h3>🔒 이번 주 공고 ${jobs.length}건은 멤버 전용입니다</h3>
-          <p>RA 공고는 짧게 올라왔다 사라집니다. 아이컨과 KKB Finance에 올라온 공고 중 지원할 만한 것만 골라 지원 팁과 함께 매주 정리해 드립니다.</p>
+          <h3>🔒 나머지 공고 ${lockedCount}건과 지원 팁은 멤버 전용입니다</h3>
+          <p>공고마다 누구에게 맞는지, 이력서에서 무엇을 강조할지, 무엇을 조심할지를 정리해 드립니다.</p>
           <a class="btn btn-lg" href="${checkoutHref(user, 'member')}">멤버십 ${won(MEMBER.price)} / ${MEMBER.days}일 시작</a>
           <p class="small muted">전자책 전체 포함</p>
         </div>
@@ -289,7 +300,7 @@ export function jobsPage({ user, ent, data }) {
 <section class="section">
   <div class="container narrow">
     <h1>이번 주 RA·인턴 공고</h1>
-    <p class="muted">${data.weekOf ? `${fmtDate(data.weekOf)} 주 업데이트 · ` : ''}네이버 카페 「아이컨」·「KKB Finance」의 컨설팅 RA · Big4 · VC/PE 인턴 공고를 매주 골라 드립니다.</p>
+    <p class="muted">${data.weekOf ? `${fmtDate(data.weekOf)} 주 업데이트 · ` : ''}네이버 카페 「아이컨」·「KKB Finance」의 컨설팅 RA · Big4 · VC/PE 인턴 공고를 매주 골라, 공고별 지원 팁을 붙여 드립니다.</p>
     ${content}
   </div>
 </section>`;

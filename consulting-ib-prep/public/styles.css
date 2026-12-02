@@ -150,7 +150,12 @@ details p { color: var(--muted); margin: 8px 0 0; }
 .job h3 { margin: 6px 0 2px; font-size: 1.1rem; }
 .job p { margin: 0; }
 .job-head { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; align-items: center; }
-.job-tip { margin-top: 10px !important; background: var(--tip-bg); padding: 8px 12px; border-radius: 8px; }
+.job-tips { margin: 12px 0 0; background: var(--tip-bg); padding: 12px 14px; border-radius: 8px; display: grid; gap: 8px; }
+.job-tips-title { font-weight: 800; font-size: 0.9rem; }
+.job-tips dt { font-weight: 700; font-size: 0.85rem; color: var(--accent); }
+.job-tips dd { margin: 0; }
+.job-sample { border: 2px solid var(--accent); }
+.jobs-locked { margin-top: 12px; min-height: 400px; }
 .jobs-locked { position: relative; }
 .job-locked { filter: blur(3px); user-select: none; }
 .jobs-locked .overlay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92%, 460px); box-shadow: 0 10px 40px rgba(0,0,0,.15); }

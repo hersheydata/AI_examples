@@ -58,6 +58,9 @@ test('공고 큐레이션은 비회원에게 데이터를 보내지 않는다', 
   const html = await (await get('/jobs')).text();
   assert.ok(!html.includes(MEMBER_ONLY_JOB));
   assert.match(html, /멤버 전용/);
+  // 맛보기(preview) 공고 1건만 지원 팁과 함께 공개된다
+  assert.ok(html.includes('국문 이력서 필수'));
+  assert.ok(!html.includes('buy-side는 오버스펙'));
 });
 
 test('전자책 구매 시 유료 모듈은 열리고, 공고는 여전히 잠긴다', async () => {
