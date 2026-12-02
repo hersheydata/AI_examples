@@ -9,7 +9,7 @@ const fmtDate = (iso) => (iso ? iso.slice(0, 10).replace(/-/g, '.') : '');
 const NO_ENT = { ebook: false, member: false, memberUntil: null };
 
 export function layout({ title, body, user, ent = NO_ENT, description = '' }) {
-  const pageTitle = title ? `${title} | ${config.siteName}` : `${config.siteName} — Non-Target를 위한 컨설팅·IB RA 합격 가이드`;
+  const pageTitle = title ? `${title} | ${config.siteName}` : `${config.siteName} — 국내 모든 대학생을 위한 컨설팅·IB RA 합격 가이드`;
   const nav = user
     ? `<a href="/guide">가이드</a>
        <a href="/jobs">이번 주 공고</a>
@@ -123,7 +123,7 @@ export function homePage({ user, ent }) {
   const body = `
 <section class="hero">
   <div class="container">
-    <p class="eyebrow">Non-Target 대학생을 위한 컨설팅 · IB 진입 가이드</p>
+    <p class="eyebrow">국내 모든 대학생과 소통하기 위해 만든 컨설팅 · IB 진입 가이드</p>
     <h1>SKY, 인서울 아니어도<br>이력서 첫 줄은 <span class="accent">Big4</span>가 될 수 있습니다</h1>
     <p class="lead">비SKY 휴학생이 단 1주일 동안 VC 부티크, 탑티어 HR 컨설팅펌, Big4 컨설팅 세 곳의 서류를 통과했고, Big4 컨설팅 RA에 최종 합격했습니다. 공고를 찾은 채널, 실제 면접 질문과 답변, 합격을 만든 마지막 한마디까지 전부 공개합니다.</p>
     <div class="cta-row">
@@ -139,7 +139,16 @@ export function homePage({ user, ent }) {
   </div>
 </section>
 
-<section class="section">
+<section class="section why">
+  <div class="container narrow">
+    <h2>이 사이트를 만든 이유</h2>
+    <blockquote class="quote">"이 길에 관심 있는 학생이 많아 여러 가지를 시도해 봤습니다. 그중 국내 모든 대학생과 소통하기에는 이 웹사이트가 가장 효과가 좋은 것 같습니다."<cite>— 저자</cite></blockquote>
+    <p>학교도, 지역도 상관없습니다. 어느 대학에 다니든 같은 정보를 보고, 저자에게 직접 물어볼 수 있도록 만들었습니다.</p>
+    <a class="btn btn-ghost" href="/qna">저자에게 질문하기</a>
+  </div>
+</section>
+
+<section class="section alt">
   <div class="container narrow">
     <h2>이런 생각, 해본 적 있나요?</h2>
     <ul class="pain">
@@ -151,7 +160,7 @@ export function homePage({ user, ent }) {
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="container narrow">
     <h2>학벌을 이기는 건 "경력 한 줄"입니다</h2>
     <blockquote class="quote">"다른 건 잘 모르겠고, 딜로이트에서 일한 적 있어서 한번 얘기해보고 싶었어요."<cite>— 탑티어 HR 컨설팅펌 면접관이 저자에게 직접 한 말</cite></blockquote>
@@ -163,7 +172,7 @@ export function homePage({ user, ent }) {
   </div>
 </section>
 
-<section class="section" id="curriculum">
+<section class="section alt" id="curriculum">
   <div class="container narrow">
     <h2>커리큘럼</h2>
     <p class="muted">무료 모듈 ${freeCount}개와 모든 유료 모듈의 도입부는 가입 없이 읽을 수 있습니다.</p>
@@ -171,7 +180,7 @@ export function homePage({ user, ent }) {
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="container narrow">
     <h2>저자의 여정</h2>
     <ol class="timeline">
@@ -183,7 +192,7 @@ export function homePage({ user, ent }) {
   </div>
 </section>
 
-<section class="section" id="pricing">
+<section class="section alt" id="pricing">
   <div class="container">
     <h2 class="center">요금제</h2>
     <p class="muted center">전자책으로 방법을 배우고, 멤버십으로 매주 기회를 받으세요.</p>
@@ -191,7 +200,7 @@ export function homePage({ user, ent }) {
   </div>
 </section>
 
-<section class="section alt">
+<section class="section">
   <div class="container narrow">
     <h2>자주 묻는 질문</h2>
     <details><summary>학벌이 안 좋아도 정말 도움이 되나요?</summary><p>RA는 제안서에 소개되는 인력이 아니기 때문에 학벌보다 관련 경력과 실무 능력이 중요합니다. 이 가이드는 저자가 그 점을 어떻게 활용했는지 실제 사례로 보여줍니다.</p></details>
@@ -365,7 +374,7 @@ export function qnaPage({ user, ent, qna, moduleSlug = '', error = '', draft = '
 <section class="section">
   <div class="container narrow qna">
     <h1>저자에게 질문하기</h1>
-    <p class="muted">비SKY 휴학생으로 Big4 컨설팅 RA에 합격한 저자가 직접 답합니다.</p>
+    <p class="muted">국내 모든 대학생과 소통하려고 만든 공간입니다. 비SKY 휴학생으로 Big4 컨설팅 RA에 합격한 저자가 직접 답합니다.</p>
     ${sent ? '<div class="flash flash-ok">질문을 보냈습니다. 답변이 달리면 이 페이지의 "내 질문"에서 확인할 수 있습니다.</div>' : ''}
     ${error ? `<div class="flash flash-err">${e(error)}</div>` : ''}
     ${pending}

@@ -75,9 +75,10 @@ button.link { background: none; border: 0; padding: 0; color: var(--muted); font
 .card { border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; background: var(--bg); }
 .card h4 { margin: 0 0 6px; }
 .card p { margin: 0; color: var(--muted); }
+.why p { font-size: 1.05rem; }
 .pain { list-style: none; padding: 0; display: grid; gap: 10px; }
-.pain li { border-left: 4px solid var(--accent); background: var(--bg-alt); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; font-weight: 600; }
-.quote { font-size: 1.2rem; font-weight: 700; margin: 0 0 24px; padding: 20px; border-left: 4px solid var(--gold); background: var(--bg); border-radius: 0 var(--radius) var(--radius) 0; }
+.pain li { border-left: 4px solid var(--accent); background: var(--bg); padding: 12px 16px; border-radius: 0 var(--radius) var(--radius) 0; font-weight: 600; }
+.quote { font-size: 1.2rem; font-weight: 700; margin: 0 0 24px; padding: 20px; border-left: 4px solid var(--gold); background: var(--bg-alt); border-radius: 0 var(--radius) var(--radius) 0; }
 .quote cite { display: block; font-size: 0.9rem; font-weight: 400; color: var(--muted); font-style: normal; margin-top: 8px; }
 
 /* curriculum */
