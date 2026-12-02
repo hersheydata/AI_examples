@@ -26,7 +26,7 @@ export function layout({ title, body, user, ent = NO_ENT, description = '' }) {
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${e(pageTitle)}</title>
-<meta name="description" content="${e(description || 'SKY 아니어도 이력서 첫 줄은 Big4가 될 수 있습니다. 비SKY 휴학생이 1주일 만에 3곳 서류 통과, Big4 컨설팅 RA에 합격한 전 과정.')}">
+<meta name="description" content="${e(description || 'SKY, 인서울 아니어도 이력서 첫 줄은 Big4가 될 수 있습니다. 비SKY 휴학생이 1주일 만에 3곳 서류 통과, Big4 컨설팅 RA에 합격한 전 과정.')}">
 <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
@@ -120,7 +120,7 @@ export function homePage({ user, ent }) {
 <section class="hero">
   <div class="container">
     <p class="eyebrow">Non-Target 대학생을 위한 컨설팅 · IB 진입 가이드</p>
-    <h1>SKY 아니어도,<br>이력서 첫 줄은 <span class="accent">Big4</span>가 될 수 있습니다</h1>
+    <h1>SKY, 인서울 아니어도<br>이력서 첫 줄은 <span class="accent">Big4</span>가 될 수 있습니다</h1>
     <p class="lead">비SKY 휴학생이 단 1주일 동안 VC 부티크, 탑티어 HR 컨설팅펌, Big4 컨설팅 세 곳의 서류를 통과했고, Big4 컨설팅 RA에 최종 합격했습니다. 공고를 찾은 채널, 실제 면접 질문과 답변, 합격을 만든 마지막 한마디까지 전부 공개합니다.</p>
     <div class="cta-row">
       <a class="btn btn-lg" href="${ent.ebook ? '/guide' : '/guide/intro'}">${ent.ebook ? '가이드 이어 읽기' : '무료 챕터부터 읽기'}</a>
@@ -139,7 +139,7 @@ export function homePage({ user, ent }) {
   <div class="container narrow">
     <h2>이런 생각, 해본 적 있나요?</h2>
     <ul class="pain">
-      <li>"컨설팅·IB는 결국 SKY들만의 리그 아닌가?"</li>
+      <li>"SKY, 인서울 아니면 컨설팅·IB는 처음부터 무리 아닌가?"</li>
       <li>링크드인에 뜨는 동기의 <em>Research Assistant @ 외국계 컨설팅</em>이 부럽다.</li>
       <li>좋은 공고는 늘 마감된 뒤에야 알게 된다.</li>
       <li>케이스 책은 쌓이는데, 정작 지원서는 한 장도 못 냈다.</li>
