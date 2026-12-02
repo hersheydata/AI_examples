@@ -28,7 +28,7 @@ If no Toss keys are set, the checkout page shows a **"테스트 결제" (test pa
   - `tier` is one of `free`, `ebook` or `member`.
   - Put `<!-- paywall -->` in a file to set where the free preview stops.
 - **Weekly job curation:** edit `content/jobs.json`. Changes show up without a restart.
-  - ⚠️ The current entries are **samples marked `[예시]`**. Replace them with real postings before launch.
+  - ⚠️ The current entries are **samples marked `[예시]`**. Replace them with real postings before launch. Postings come from the Naver cafe 아이컨: put the link to the original post in `url` and do not copy the post body.
 - **Payments:** set `TOSS_CLIENT_KEY` and `TOSS_SECRET_KEY` (Toss Payments, payment window SDK v2).
   - The server checks that the order belongs to the logged-in user and that the amount matches, then calls the confirm API.
 - **Business info and policies:** fill in the `BIZ_*` variables in `.env.example`.
