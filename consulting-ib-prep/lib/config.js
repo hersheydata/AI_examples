@@ -27,6 +27,8 @@ export const config = {
   tossSecretKey: process.env.TOSS_SECRET_KEY || '',
   dataFile: process.env.DATA_FILE || path.join(ROOT, 'data', 'db.json'),
   isProd: process.env.NODE_ENV === 'production',
+  // 저자(관리자) 계정 이메일. 쉼표로 구분. 이 계정으로 로그인하면 Q&A 답변을 작성할 수 있다.
+  adminEmails: (process.env.ADMIN_EMAILS || '').split(',').map((x) => x.trim().toLowerCase()).filter(Boolean),
   // 사업자 정보 (전자상거래법상 푸터 표시 의무) — 실제 값으로 교체하세요.
   business: {
     name: process.env.BIZ_NAME || '(상호명 입력)',

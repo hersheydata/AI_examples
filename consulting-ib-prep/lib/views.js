@@ -13,11 +13,13 @@ export function layout({ title, body, user, ent = NO_ENT, description = '' }) {
   const nav = user
     ? `<a href="/guide">가이드</a>
        <a href="/jobs">이번 주 공고</a>
+       <a href="/qna">Q&amp;A</a>
        <a href="/account">내 계정</a>
        ${ent.member ? '' : `<a class="btn btn-sm" href="/#pricing">업그레이드</a>`}
        <form method="post" action="/logout" class="inline"><button class="link">로그아웃</button></form>`
     : `<a href="/guide">가이드</a>
        <a href="/jobs">이번 주 공고</a>
+       <a href="/qna">Q&amp;A</a>
        <a href="/login">로그인</a>
        <a class="btn btn-sm" href="/signup">무료로 시작</a>`;
   return `<!doctype html>
@@ -93,6 +95,7 @@ function pricingCards(user, ent) {
       <li>3개 회사 실전 면접 회고</li>
       <li>면접 질문 은행 & 답변 템플릿</li>
       <li>채용 채널·지원 전략 체크리스트</li>
+      <li>저자 Q&amp;A 답변 열람</li>
     </ul>
     ${ent.ebook
       ? '<a class="btn btn-ghost btn-block" href="/guide">이용 중 · 가이드로</a>'
@@ -105,6 +108,7 @@ function pricingCards(user, ent) {
     <ul class="checks">
       <li><strong>전자책 전체 포함</strong></li>
       <li><strong>매주 RA·인턴 공고 + 공고별 지원 팁</strong></li>
+      <li><strong>저자에게 직접 질문하기</strong></li>
       <li>멤버 전용 신규 케이스·콘텐츠</li>
       <li>기간 중 언제든 연장 가능</li>
     </ul>
@@ -193,6 +197,7 @@ export function homePage({ user, ent }) {
     <details><summary>학벌이 안 좋아도 정말 도움이 되나요?</summary><p>RA는 제안서에 소개되는 인력이 아니기 때문에 학벌보다 관련 경력과 실무 능력이 중요합니다. 이 가이드는 저자가 그 점을 어떻게 활용했는지 실제 사례로 보여줍니다.</p></details>
     <details><summary>합격을 보장하나요?</summary><p>아니요. 이 가이드는 합격을 보장하지 않습니다. 저자도 "RA 몇 번 한다고 외국계 컨설팅 정규직으로 바로 이어지지는 않는다"고 분명히 말합니다. 대신 서류 통과율을 높이는 채널, 타이밍, 면접 답변 방식을 실제 경험 그대로 알려드립니다.</p></details>
     <details><summary>멤버십의 공고 큐레이션은 뭔가요?</summary><p>매주 컨설팅 RA, Big4, VC/PE 인턴 공고를 네이버 카페 「아이컨」과 「KKB Finance」에서 고른 뒤, 공고마다 누구에게 맞는지·무엇을 강조할지·무엇을 조심할지를 지원 팁으로 정리해 원문 링크와 함께 드립니다. 공고 원문은 각 카페에서 확인합니다. 멤버십에는 전자책 전체가 포함됩니다.</p></details>
+    <details><summary>저자에게 질문할 수 있나요?</summary><p>멤버십 회원은 Q&amp;A에서 저자에게 직접 질문할 수 있습니다. 답변된 질문은 전자책 구매자도 읽을 수 있습니다. 답변 시점은 보장하지 않으며, 개인 맞춤 첨삭이 아니라 질문에 대한 답변입니다.</p></details>
     <details><summary>멤버십은 자동으로 결제되나요?</summary><p>현재는 ${MEMBER.days}일 이용권을 1회 결제하는 방식이며, 자동결제되지 않습니다. 기간이 끝나기 전에 언제든 연장할 수 있습니다.</p></details>
     <details><summary>환불이 가능한가요?</summary><p>결제 후 7일 이내이고 유료 콘텐츠를 열람하지 않았다면 전액 환불됩니다. 디지털 콘텐츠 특성상 열람 이후에는 환불이 제한됩니다.</p></details>
   </div>
@@ -247,6 +252,7 @@ export function modulePage({ user, ent, mod, prev, next }) {
     <p class="muted">읽는 시간 약 ${mod.minutes}분 · ${badge(mod, ent)}</p>
     <div class="prose">${unlocked ? mod.fullHtml : mod.previewHtml}</div>
     ${unlocked ? '' : paywallBox(user, mod, ent)}
+    ${unlocked ? `<div class="upsell"><div><strong>💬 이 모듈에서 궁금한 점이 있나요?</strong><p>저자에게 직접 물어보세요.</p></div><a class="btn btn-ghost" href="/qna?module=${mod.slug}">저자에게 질문하기</a></div>` : ''}
     <nav class="pager">${navLink(prev, '← 이전')}${navLink(next, '다음 →')}</nav>
   </div>
 </article>`;
@@ -305,6 +311,70 @@ export function jobsPage({ user, ent, data }) {
   </div>
 </section>`;
   return layout({ title: '이번 주 공고', body, user, ent });
+}
+
+function qCard(q, { showAnswer = true, answerForm = false, mine = false } = {}) {
+  const mod = q.moduleSlug ? modules.find((m) => m.slug === q.moduleSlug) : null;
+  const status = q.answered ? '<span class="badge badge-free">답변 완료</span>' : '<span class="badge badge-lock">답변 대기</span>';
+  let answer = '';
+  if (q.answered && showAnswer && q.answer) answer = `<div class="qa-answer"><p class="qa-label">저자 답변 · ${fmtDate(q.answeredAt)}</p><p>${e(q.answer)}</p></div>`;
+  else if (q.answered && !showAnswer) answer = `<div class="qa-answer qa-locked"><p>🔒 답변은 전자책 또는 멤버십 구매 후 읽을 수 있습니다.</p></div>`;
+  const form = answerForm ? `
+          <form method="post" action="/qna/answer" class="form">
+            <input type="hidden" name="id" value="${e(q.id)}">
+            <label>답변<textarea name="answer" required maxlength="4000" rows="5"></textarea></label>
+            <button class="btn">답변 등록</button>
+          </form>` : '';
+  return `
+        <div class="qa">
+          <div class="job-head">${status}<span class="muted small">${fmtDate(q.createdAt)}${mod ? ` · ${e(mod.title)}` : ''}${mine && !q.isPublic ? ' · 비공개' : ''}</span></div>
+          <p class="qa-q">${e(q.text)}</p>
+          ${answer}${form}
+        </div>`;
+}
+
+export function qnaPage({ user, ent, qna, moduleSlug = '', error = '', draft = '', sent = false }) {
+  const options = ['<option value="">특정 모듈과 무관한 질문</option>']
+    .concat(modules.map((m) => `<option value="${m.slug}"${m.slug === moduleSlug ? ' selected' : ''}>${String(m.number).padStart(2, '0')}. ${e(m.title)}</option>`)).join('');
+  const askArea = qna.canAsk ? `
+    <form method="post" action="/qna" class="form qa-form">
+      <label>어떤 내용에 대한 질문인가요?<select name="module">${options}</select></label>
+      <label>질문<textarea name="text" required minlength="10" maxlength="1000" rows="5" placeholder="상황과 궁금한 점을 구체적으로 적어 주세요. 예: 인턴 경험이 스타트업 한 곳뿐인데, Big4 RA 지원 시 무엇을 강조해야 할까요?">${e(draft)}</textarea></label>
+      <label class="check"><input type="checkbox" name="public" value="1" checked> <span>답변이 달리면 다른 구매자도 볼 수 있게 공개합니다. (이메일 등 개인정보는 표시되지 않습니다)</span></label>
+      <button class="btn btn-lg">질문 보내기</button>
+      <p class="small muted">답변을 기다리는 질문은 3개까지 둘 수 있습니다. 답변 시점은 보장하지 않습니다.</p>
+    </form>` : `
+    <div class="paywall-box">
+      <h3>💬 저자에게 직접 질문하기는 멤버 전용입니다</h3>
+      <p>내 상황에 맞는 지원 전략, 이력서에서 강조할 점, 면접 답변을 저자에게 직접 물어보세요.</p>
+      <a class="btn btn-lg" href="${checkoutHref(user, 'member')}">멤버십 ${won(MEMBER.price)} / ${MEMBER.days}일 시작</a>
+      <p class="small muted">전자책 전체 + 공고별 지원 팁 포함</p>
+    </div>`;
+  const pending = qna.admin ? `
+    <h2>답변 대기 (${qna.pending.length})</h2>
+    ${qna.pending.length ? `<div class="jobs">${qna.pending.map((q) => qCard(q, { answerForm: true, mine: true })).join('')}</div>` : '<p class="muted">답변을 기다리는 질문이 없습니다.</p>'}` : '';
+  const mine = qna.mine.length ? `
+    <h2>내 질문</h2>
+    <div class="jobs">${qna.mine.map((q) => qCard(q, { mine: true })).join('')}</div>` : '';
+  const answered = `
+    <h2>답변된 질문</h2>
+    ${qna.answered.length
+      ? `<div class="jobs">${qna.answered.map((q) => qCard(q, { showAnswer: qna.canReadAnswers })).join('')}</div>`
+      : '<p class="muted">아직 공개된 질문이 없습니다. 첫 질문을 남겨 보세요.</p>'}`;
+  const body = `
+<section class="section">
+  <div class="container narrow qna">
+    <h1>저자에게 질문하기</h1>
+    <p class="muted">비SKY 휴학생으로 Big4 컨설팅 RA에 합격한 저자가 직접 답합니다.</p>
+    ${sent ? '<div class="flash flash-ok">질문을 보냈습니다. 답변이 달리면 이 페이지의 "내 질문"에서 확인할 수 있습니다.</div>' : ''}
+    ${error ? `<div class="flash flash-err">${e(error)}</div>` : ''}
+    ${pending}
+    ${askArea}
+    ${mine}
+    ${answered}
+  </div>
+</section>`;
+  return layout({ title: '저자에게 질문하기', body, user, ent });
 }
 
 export function authPage({ mode, error = '', email = '', next = '' }) {
@@ -419,11 +489,12 @@ export function policiesPage({ user, ent }) {
       <li>전자책(${e(EBOOK.name)}) 구매자는 전자책 모듈 전체를 기간 제한 없이 열람할 수 있습니다.</li>
       <li>멤버십(${e(MEMBER.name)}) 구매자는 결제일(또는 기존 만료일)부터 ${MEMBER.days}일간 전자책 전체와 멤버 전용 콘텐츠(공고 큐레이션 등)를 열람할 수 있습니다. 멤버십은 자동결제되지 않습니다.</li>
       <li>본 서비스는 취업·합격을 보장하지 않습니다.</li>
+      <li>저자 Q&amp;A는 멤버십 회원이 질문할 수 있으며, 답변 시점과 답변 여부는 보장하지 않습니다. 공개에 동의한 질문과 답변은 다른 구매자에게 익명으로 표시됩니다.</li>
       <li>콘텐츠의 저작권은 운영자에게 있으며, 무단 복제·배포·공유(계정 공유 포함)를 금지합니다.</li>
     </ul>
     <h2 id="privacy">개인정보처리방침</h2>
     <ul>
-      <li>수집 항목: 이메일, 비밀번호(암호화 저장), 마케팅 수신 동의 여부, 결제 내역(결제대행사 결제키 포함)</li>
+      <li>수집 항목: 이메일, 비밀번호(암호화 저장), 마케팅 수신 동의 여부, 결제 내역(결제대행사 결제키 포함), Q&amp;A에 작성한 질문</li>
       <li>수집 목적: 회원 식별, 콘텐츠 제공, 결제 및 환불 처리, (동의 시) 신규 콘텐츠 안내</li>
       <li>보유 기간: 회원 탈퇴 시까지. 단, 전자상거래법에 따라 대금결제 기록은 5년간 보관합니다.</li>
       <li>결제 처리는 결제대행사(토스페이먼츠)에 위탁하며, 카드 정보는 본 서비스에 저장되지 않습니다.</li>

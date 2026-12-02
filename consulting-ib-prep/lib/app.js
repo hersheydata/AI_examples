@@ -8,6 +8,7 @@ import {
 } from './auth.js';
 import { canRead, findModule, loadJobs, neighbors } from './content.js';
 import { completeDevOrder, confirmTossPayment, createOrder, entitlements, getProduct } from './payments.js';
+import { answerQuestion, askQuestion, isAdmin, qnaFor } from './qna.js';
 import * as views from './views.js';
 
 const STATIC_DIR = path.join(ROOT, 'public');
@@ -101,6 +102,11 @@ export async function handle(req, res) {
     return html(res, views.jobsPage({ ...ctx, data }));
   }
 
+  if (method === 'GET' && pathname === '/qna') {
+    const slug = url.searchParams.get('module');
+    return html(res, views.qnaPage({ ...ctx, qna: qnaFor(user, ent), moduleSlug: findModule(slug) ? slug : '', sent: url.searchParams.has('sent') }));
+  }
+
   // ---------- 인증 ----------
   if (method === 'GET' && (pathname === '/signup' || pathname === '/login')) {
     if (user) return redirect(res, safeNext(url.searchParams.get('next')));
@@ -137,7 +143,7 @@ export async function handle(req, res) {
   }
 
   // ---------- 로그인 필요 ----------
-  const needsLogin = ['/account', '/checkout', '/checkout/dev', '/checkout/success', '/checkout/fail', '/api/orders'];
+  const needsLogin = ['/qna', '/qna/answer', '/account', '/checkout', '/checkout/dev', '/checkout/success', '/checkout/fail', '/api/orders'];
   if (needsLogin.includes(pathname) && !user) {
     if (pathname.startsWith('/api/')) return json(res, { error: 'login_required' }, 401);
     return redirect(res, `/login?next=${encodeURIComponent(pathname + url.search)}`);
@@ -146,6 +152,22 @@ export async function handle(req, res) {
   if (method === 'GET' && pathname === '/account') {
     const orders = db.orders.filter((o) => o.userId === user.id && o.status !== 'PENDING').reverse();
     return html(res, views.accountPage({ ...ctx, orders }));
+  }
+
+  // ---------- 저자에게 질문 ----------
+  if (method === 'POST' && pathname === '/qna') {
+    if (!ent.member) return redirect(res, '/checkout?product=member');
+    const body = await readBody(req);
+    const result = askQuestion(user, { text: body.text, moduleSlug: body.module, isPublic: body.public === '1' });
+    if (result.ok) return redirect(res, '/qna?sent=1');
+    return html(res, views.qnaPage({ ...ctx, qna: qnaFor(user, ent), moduleSlug: body.module || '', error: result.message, draft: String(body.text || '') }), 400);
+  }
+  if (method === 'POST' && pathname === '/qna/answer') {
+    if (!isAdmin(user)) return send(res, 403, 'Forbidden', 'text/plain');
+    const body = await readBody(req);
+    const result = answerQuestion(body.id, body.answer);
+    if (result.ok) return redirect(res, '/qna');
+    return html(res, views.qnaPage({ ...ctx, qna: qnaFor(user, ent), moduleSlug: '', error: result.message }), 400);
   }
 
   // ---------- 결제 ----------

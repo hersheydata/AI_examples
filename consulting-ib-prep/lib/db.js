@@ -16,6 +16,7 @@ function load() {
   state.users ??= [];
   state.sessions ??= [];
   state.orders ??= [];
+  state.questions ??= [];
   return state;
 }
 
@@ -30,5 +31,6 @@ export const db = {
   get users() { return load().users; },
   get sessions() { return load().sessions; },
   get orders() { return load().orders; },
+  get questions() { return load().questions; },
   save,
 };

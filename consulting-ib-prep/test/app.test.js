@@ -7,6 +7,7 @@ import path from 'node:path';
 
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'rapass-'));
 process.env.DATA_FILE = path.join(tmp, 'db.json');
+process.env.ADMIN_EMAILS = 'author@example.com';
 delete process.env.TOSS_CLIENT_KEY;
 delete process.env.TOSS_SECRET_KEY;
 delete process.env.NODE_ENV;
@@ -120,6 +121,47 @@ test('로그인 없이 결제 페이지 접근 시 로그인으로 이동', asyn
 test('정적 파일 경로 탈출 차단', async () => {
   assert.equal((await get('/static/../lib/config.js')).status, 404);
   assert.equal((await get('/static/styles.css')).status, 200);
+});
+
+test('Q&A: 멤버만 질문, 저자만 답변, 구매자만 답변 열람', async () => {
+  const QUESTION = '스타트업 인턴 경험만 있는데 무엇을 강조해야 할까요?';
+  const SECRET = '비공개로 묻고 싶은 개인적인 질문입니다.';
+  const ANSWER = '산출물 이름을 첫 줄에 적으세요.';
+
+  // 전자책 구매자는 질문할 수 없다
+  const eb = await signup('qna-ebook@example.com');
+  await post('/checkout/dev', { product: 'ebook' }, eb);
+  assert.equal((await post('/qna', { text: QUESTION, public: '1' }, eb)).headers.get('location'), '/checkout?product=member');
+
+  // 멤버는 질문할 수 있고, 너무 짧은 질문은 거부된다
+  const mem = await signup('qna-member@example.com');
+  await post('/checkout/dev', { product: 'member' }, mem);
+  assert.equal((await post('/qna', { text: '짧음', public: '1' }, mem)).status, 400);
+  assert.equal((await post('/qna', { text: QUESTION, module: 'case-pwc', public: '1' }, mem)).headers.get('location'), '/qna?sent=1');
+  await post('/qna', { text: SECRET }, mem);
+
+  // 답변 전에는 다른 사람에게 보이지 않는다
+  assert.ok(!(await (await get('/qna', eb)).text()).includes(QUESTION));
+
+  // 저자가 아니면 답변할 수 없다
+  const author = await signup('author@example.com');
+  const pendingHtml = await (await get('/qna', author)).text();
+  const ids = [...pendingHtml.matchAll(/name="id" value="(q_[0-9a-f]+)"/g)].map((m) => m[1]);
+  assert.equal(ids.length, 2);
+  assert.equal((await post('/qna/answer', { id: ids[0], answer: ANSWER }, mem)).status, 403);
+  for (const id of ids) assert.equal((await post('/qna/answer', { id, answer: ANSWER }, author)).status, 303);
+
+  // 비구매자: 공개 질문은 보이지만 답변 본문은 전송되지 않는다
+  const guest = await (await get('/qna')).text();
+  assert.ok(guest.includes(QUESTION));
+  assert.ok(!guest.includes(ANSWER));
+  assert.ok(!guest.includes(SECRET));
+  // 전자책 구매자: 공개 질문의 답변을 읽는다. 비공개 질문은 보이지 않는다
+  const buyer = await (await get('/qna', eb)).text();
+  assert.ok(buyer.includes(ANSWER));
+  assert.ok(!buyer.includes(SECRET));
+  // 질문자 본인은 비공개 질문과 답변을 본다
+  assert.ok((await (await get('/qna', mem)).text()).includes(SECRET));
 });
 
 test('마크다운 렌더러는 HTML을 이스케이프한다', () => {

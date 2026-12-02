@@ -160,6 +160,18 @@ details p { color: var(--muted); margin: 8px 0 0; }
 .job-locked { filter: blur(3px); user-select: none; }
 .jobs-locked .overlay { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(92%, 460px); box-shadow: 0 10px 40px rgba(0,0,0,.15); }
 
+/* qna */
+.qna h2 { font-size: 1.2rem; margin: 36px 0 0; }
+.qa { border: 1px solid var(--line); border-radius: var(--radius); padding: 16px 18px; background: var(--bg); display: grid; gap: 10px; }
+.qa p { margin: 0; white-space: pre-wrap; }
+.qa-q { font-weight: 600; }
+.qa-answer { background: var(--tip-bg); border-radius: 8px; padding: 12px 14px; display: grid; gap: 4px; }
+.qa-label { font-size: 0.85rem; font-weight: 700; color: var(--accent); }
+.qa-locked { background: var(--bg-alt); color: var(--muted); }
+.qa-form { margin-top: 20px; }
+.form select, .form textarea { font: inherit; padding: 11px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); color: var(--text); width: 100%; font-weight: 400; }
+.form textarea { resize: vertical; }
+
 /* forms */
 .auth { max-width: 440px; }
 .form { display: grid; gap: 14px; margin: 18px 0; }
