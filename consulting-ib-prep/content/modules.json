@@ -1,0 +1,102 @@
+{
+  "parts": [
+    {
+      "id": "p1",
+      "title": "PART 1. 업계 이해하기"
+    },
+    {
+      "id": "p2",
+      "title": "PART 2. 기회 찾기 & 준비하기"
+    },
+    {
+      "id": "p3",
+      "title": "PART 3. 실전 면접 회고"
+    },
+    {
+      "id": "p4",
+      "title": "PART 4. 전략과 마인드셋"
+    }
+  ],
+  "modules": [
+    {
+      "slug": "intro",
+      "part": "p1",
+      "title": "들어가며: 비SKY 휴학생이 Big4 컨설팅 RA를 잡기까지",
+      "summary": "저자의 2년 반 커리어 탐색 여정과, 이 가이드를 가장 잘 활용하는 방법.",
+      "minutes": 4,
+      "tier": "free"
+    },
+    {
+      "slug": "three-conditions",
+      "part": "p1",
+      "title": "외국계 컨설팅 RA 합격의 3가지 필수 조건",
+      "summary": "영어, MS Office, 그리고 대부분이 놓치는 세 번째 조건.",
+      "minutes": 5,
+      "tier": "free"
+    },
+    {
+      "slug": "job-channels",
+      "part": "p2",
+      "title": "숨은 공고를 찾는 채용 채널 4선",
+      "summary": "외국계·금융·컨설팅 공고가 실제로 올라오는 곳과 채널별 활용법.",
+      "minutes": 7,
+      "tier": "ebook"
+    },
+    {
+      "slug": "study-resources",
+      "part": "p2",
+      "title": "컨설팅·IB 셀프 트레이닝 리소스",
+      "summary": "무료로 쓸 수 있는 방법론·케이스·IB 학습 자료와 효율적인 공부 범위.",
+      "minutes": 5,
+      "tier": "ebook"
+    },
+    {
+      "slug": "case-vc",
+      "part": "p3",
+      "title": "면접 회고 ① 로컬 VC/PE 부티크",
+      "summary": "JD와 내 경험을 80% 매칭시킨 방법, 그리고 buy-side 인턴의 현실.",
+      "minutes": 5,
+      "tier": "ebook"
+    },
+    {
+      "slug": "case-hr",
+      "part": "p3",
+      "title": "면접 회고 ② 탑티어 HR 컨설팅펌",
+      "summary": "\"저를 왜 통과시키셨나요?\"라는 질문으로 알게 된 서류 통과의 진짜 이유.",
+      "minutes": 5,
+      "tier": "ebook"
+    },
+    {
+      "slug": "case-pwc",
+      "part": "p3",
+      "title": "면접 회고 ③ Big4 컨설팅 RA 최종 합격",
+      "summary": "실제 질문과 답변, 역질문, 그리고 합격을 만든 마지막 한마디.",
+      "minutes": 7,
+      "tier": "ebook"
+    },
+    {
+      "slug": "question-bank",
+      "part": "p3",
+      "title": "RA 면접 질문 은행 & 답변 프레임",
+      "summary": "세 번의 면접에서 나온 질문을 유형별로 정리하고, 바로 쓰는 답변 템플릿을 제공.",
+      "minutes": 8,
+      "tier": "ebook"
+    },
+    {
+      "slug": "strategy",
+      "part": "p4",
+      "title": "지원 전략: 타이밍 · 이력서 · RA의 현실",
+      "summary": "경쟁이 덜한 시기, 국문/영문 이력서 해석법, RA에 대한 흔한 오해.",
+      "minutes": 6,
+      "tier": "ebook"
+    },
+    {
+      "slug": "mindset",
+      "part": "p4",
+      "title": "마치며: 오래 가는 커리어 탐색 마인드셋",
+      "summary": "정보와 네트워크가 곧 실력이 되지 않는 이유, 그리고 지치지 않는 법.",
+      "minutes": 4,
+      "tier": "ebook"
+    }
+  ]
+}

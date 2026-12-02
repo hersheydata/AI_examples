@@ -1,0 +1,13 @@
+{
+  "name": "ra-pass",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Non-target 학생을 위한 컨설팅·IB RA 합격 가이드 (전자책 + 멤버십) MVP",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --test test/*.test.js"
+  }
+}
