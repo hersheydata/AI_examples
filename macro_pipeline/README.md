@@ -50,6 +50,16 @@ python -m macro_pipeline.dashboard_export
   컴포넌트별 `preview.html` = 스토리, `README.md` = 가이드). 아티팩트
   "Macro Tracker Design System"에 같은 파일이 게시돼 있다.
 
+## PowerPoint 장표
+
+```bash
+npm install pptxgenjs   # 최초 1회
+node macro_pipeline/deck/build_deck.js   # -> reports/deck/Weekly_Macro_Tracker_<기준일>.pptx
+```
+
+`data/dashboard.json`을 읽어 11장짜리 장표를 만든다. 형식은 IB 자료(조밀한 표, 음수 괄호 표기,
+Note/Source 각주)와 컨설팅 실사 보고서(섹션 트래커, 문장형 제목, 장표당 결론 박스) 관례를 따른다.
+
 ## 스케줄
 
 Claude Code 예약 작업 "Daily Macro Dashboard"가 매일 06:47 KST에 이 저장소에 푸시 권한이
