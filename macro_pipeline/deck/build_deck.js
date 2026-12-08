@@ -1,29 +1,44 @@
-// Weekly Macro Tracker -> PowerPoint deck.
-// Slide conventions follow bank information memoranda (dense tables, negatives in red parentheses,
-// source/note footers) and consulting due-diligence reports (section tracker, sentence-style action
-// title, one takeaway box per slide). No third-party branding is used.
+// Weekly Macro Tracker -> PowerPoint deck, in one of two house styles.
+//   citi : investment-bank information memorandum conventions. Short descriptive title with a
+//          one-line strapline, numbered sections and a contents page, dense zebra tables with a
+//          navy header, negatives in red parentheses, footnotes directly under the exhibits.
+//   bain : consulting due-diligence report conventions. Section tracker, sentence-style action
+//          title, grey tables with horizontal rules, red-and-grey charts, one takeaway box per slide.
+// Only the conventions are followed; no third-party name, logo or template is used.
 //
-// usage: node macro_pipeline/deck/build_deck.js [dashboard.json] [out.pptx]
+// usage: node macro_pipeline/deck/build_deck.js <citi|bain> [dashboard.json] [out.pptx]
 const fs = require("fs");
 const path = require("path");
 const pptxgen = require("pptxgenjs");
 
 const ROOT = path.resolve(__dirname, "..");
-const DATA = process.argv[2] || path.join(ROOT, "data", "dashboard.json");
+const STYLE = (process.argv[2] || "citi").toLowerCase();
+if (!["citi", "bain"].includes(STYLE)) throw new Error("style must be citi or bain");
+const BANK = STYLE === "citi";
+const DATA = process.argv[3] || path.join(ROOT, "data", "dashboard.json");
 const d = JSON.parse(fs.readFileSync(DATA, "utf8"));
 const AS_OF = d.meta[0].as_of;
-const OUT = process.argv[3] || path.join(ROOT, "reports", "deck", `Weekly_Macro_Tracker_${AS_OF}.pptx`);
+const OUT = process.argv[4] || path.join(ROOT, "reports", "deck", `Weekly_Macro_Tracker_${AS_OF}_${BANK ? "Citi" : "Bain"}-style.pptx`);
 const briefRows = d.brief || [];
 const brief = (sec) => briefRows.filter((r) => r.section === sec).map((r) => r.text);
 
-const THEME = {
-  name: "Macro Tracker",
+const THEME = BANK ? {
+  name: "Macro Tracker Bank",
   headFontFace: "Arial",
   bodyFontFace: "Arial",
   colors: {
     dk1: "1A1A1A", lt1: "FFFFFF", dk2: "0B2A4A", lt2: "EEF2F6",
     accent1: "0B2A4A", accent2: "1F6FB5", accent3: "C8102E", accent4: "7A8594",
     accent5: "9DC3E6", accent6: "B8860B", hlink: "1F6FB5", folHlink: "7A8594",
+  },
+} : {
+  name: "Macro Tracker Consulting",
+  headFontFace: "Arial",
+  bodyFontFace: "Arial",
+  colors: {
+    dk1: "1A1A1A", lt1: "FFFFFF", dk2: "2B2B2B", lt2: "F2F2F2",
+    accent1: "CC0000", accent2: "5A5A5A", accent3: "1A1A1A", accent4: "7F7F7F",
+    accent5: "BFBFBF", accent6: "A07D2C", hlink: "CC0000", folHlink: "7F7F7F",
   },
 };
 const HEX = THEME.colors;
@@ -37,17 +52,17 @@ const W = 13.33, MX = 0.5, CW = W - 2 * MX;
 
 pres.defineSlideMaster({
   title: "COVER",
-  background: { color: HEX.dk2 },
+  background: { color: BANK ? HEX.dk2 : HEX.lt1 },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: MX, y: 2.3, w: 9.5, h: 1.5, fontSize: 40, bold: true, color: C.background1, align: "left", valign: "top", margin: 0 }, text: "" } },
-    { placeholder: { options: { name: "body", type: "body", x: MX, y: 4.0, w: 9.5, h: 1.2, fontSize: 18, color: C.accent5, align: "left", valign: "top", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: MX, y: 2.3, w: 9.5, h: 1.5, fontSize: 40, bold: true, color: BANK ? C.background1 : C.accent1, align: "left", valign: "top", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "body", type: "body", x: MX, y: 4.0, w: 9.5, h: 1.2, fontSize: 18, color: BANK ? C.accent5 : C.text2, align: "left", valign: "top", margin: 0 }, text: "" } },
   ],
 });
 pres.defineSlideMaster({
   title: "CONTENT",
   background: { color: HEX.lt1 },
   objects: [
-    { placeholder: { options: { name: "title", type: "title", x: MX, y: 0.62, w: CW, h: 0.95, fontSize: 24, bold: true, color: C.text2, align: "left", valign: "top", margin: 0 }, text: "" } },
+    { placeholder: { options: { name: "title", type: "title", x: MX, y: BANK ? 0.58 : 0.62, w: CW, h: BANK ? 0.5 : 0.95, fontSize: 24, bold: true, color: C.text2, align: "left", valign: "top", margin: 0 }, text: "" } },
     { text: { text: `Weekly Macro Tracker  |  기준일 ${AS_OF}`, options: { x: MX, y: 7.08, w: 6, h: 0.25, fontSize: 10, color: C.accent4, margin: 0 } } },
   ],
   slideNumber: { x: 12.33, y: 7.08, w: 0.5, h: 0.25, fontSize: 10, color: C.accent4, align: "right" },
@@ -55,33 +70,57 @@ pres.defineSlideMaster({
 
 // ---------- formatting ----------
 const num = (v, dg) => (v == null ? "n/a" : Number(v).toLocaleString("en-US", { minimumFractionDigits: dg, maximumFractionDigits: dg }));
-// bank convention: negatives in parentheses
+// bank convention: negatives in parentheses; consulting convention: plain minus sign
 const chg = (v, unit) => {
   if (v == null) return "n/a";
   const dg = unit === "bp" ? 0 : 2;
   const a = num(Math.abs(v), dg) + unit;
-  return v < 0 ? `(${a})` : v > 0 ? `+${a}` : a;
+  if (v < 0) return BANK ? `(${a})` : `-${a}`;
+  return v > 0 ? `+${a}` : a;
 };
 const K = Object.fromEntries(d.kpis.map((k) => [k.key, k]));
 const val = (k) => num(k.value, k.digits) + (k.unit === "%" ? "%" : k.unit === "bp" ? "bp" : "");
 
 // ---------- shared pieces ----------
 let section = "";
+let secNo = 0;
+const SHORT = {
+  "EXECUTIVE SUMMARY": "Executive Summary",
+  "CROSS-ASSET SNAPSHOT": "Cross-Asset Performance Summary",
+  "PRICE LEVEL": "Price Level: 미국·한국 물가 지표",
+  "EMPLOYMENT": "Employment: 미국·한국 고용 지표",
+  "EXCHANGE RATE": "Exchange Rate: 주요 통화 동향",
+  "INTEREST RATE  |  POLICY PATH": "Interest Rate: 정책금리와 시장 내재 경로",
+  "INTEREST RATE  |  YIELD CURVE": "Interest Rate: 미국채 수익률 곡선과 채권 ETF",
+  "OIL": "Oil: WTI·Brent 가격 동향",
+  "GOLD": "Gold: 금 vs 미국 채권 vs 달러인덱스",
+  "WATCH LIST & DATA CAVEATS": "Key Considerations and Data Limitations",
+};
 function slide(tracker, title) {
   const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: section });
-  s.addText(tracker, { x: MX, y: 0.32, w: CW, h: 0.25, fontSize: 11, bold: true, color: C.accent3, charSpacing: 1, margin: 0, isTextBox: true, objectName: "Tracker" });
-  s.addText(title, { placeholder: "title" });
+  secNo += 1;
+  if (BANK) {
+    s.addText(`${secNo}.  ${SHORT[tracker].split(":")[0]}`, { x: MX, y: 0.3, w: CW, h: 0.25, fontSize: 11, color: C.accent4, margin: 0, isTextBox: true, objectName: "Section label" });
+    s.addText(SHORT[tracker], { placeholder: "title" });
+  } else {
+    s.addText(tracker, { x: MX, y: 0.32, w: CW, h: 0.25, fontSize: 11, bold: true, color: C.accent1, charSpacing: 1, margin: 0, isTextBox: true, objectName: "Tracker" });
+    s.addText(title, { placeholder: "title" });
+  }
   return s;
 }
 function takeaway(s, text) {
-  s.addShape(pres.ShapeType.rect, { x: MX, y: 6.05, w: CW, h: 0.6, fill: { color: C.text2 }, line: { color: C.text2 }, objectName: "Takeaway box" });
+  if (BANK) { // strapline under the title
+    s.addText(text, { x: MX, y: 1.1, w: CW, h: 0.4, fontSize: 14, color: C.accent2, valign: "top", margin: 0, isTextBox: true, objectName: "Strapline" });
+    return;
+  }
+  s.addShape(pres.ShapeType.rect, { x: MX, y: 6.05, w: CW, h: 0.6, fill: { color: C.accent1 }, line: { color: C.accent1 }, objectName: "Takeaway box" });
   s.addText(text, { x: MX + 0.2, y: 6.05, w: CW - 0.4, h: 0.6, fontSize: 14, bold: true, color: C.background1, valign: "middle", margin: 0, isTextBox: true, objectName: "Takeaway" });
 }
 function source(s, note, src) {
   const runs = [];
   if (note) runs.push({ text: "Note: " + note, options: { breakLine: true } });
   runs.push({ text: "Source: " + src });
-  s.addText(runs, { x: MX, y: 6.7, w: CW, h: 0.36, fontSize: 10, color: C.accent4, valign: "top", margin: 0, isTextBox: true, objectName: "Source" });
+  s.addText(runs, { x: MX, y: BANK ? 6.15 : 6.7, w: CW, h: 0.36, fontSize: 10, color: C.accent4, valign: "top", margin: 0, isTextBox: true, objectName: "Source" });
 }
 function heading(s, text, x, y, w) {
   s.addText(text, { x, y, w, h: 0.3, fontSize: 14, bold: true, color: C.text2, margin: 0, isTextBox: true });
@@ -92,13 +131,15 @@ function bullets(s, items, x, y, w, h, size = 14) {
 }
 function table(s, head, rows, x, y, w, colW, opts = {}) {
   const fs_ = opts.fontSize || 11;
-  const hd = head.map((t, i) => ({ text: t, options: { bold: true, color: C.background1, fill: { color: C.text2 }, align: i === 0 || opts.left ? "left" : "right", fontSize: fs_ } }));
+  const al = (i) => (i === 0 || opts.left ? "left" : "right");
+  const hd = head.map((t, i) => ({ text: t, options: { bold: true, color: BANK ? C.background1 : C.text1, fill: { color: BANK ? C.text2 : C.background2 }, align: al(i), fontSize: fs_ } }));
   const body = rows.map((r, ri) => r.map((cell, i) => {
     const t = String(cell);
-    const neg = i > 0 && /^\(.*\)$/.test(t);
-    return { text: t, options: { color: neg ? C.accent3 : C.text1, align: i === 0 || opts.left ? "left" : "right", bold: i === 0, fontSize: fs_, fill: { color: ri % 2 ? C.background2 : C.background1 } } };
+    const neg = BANK && i > 0 && /^\(.*\)$/.test(t);
+    return { text: t, options: { color: neg ? C.accent3 : C.text1, align: al(i), bold: i === 0, fontSize: fs_, fill: { color: BANK && ri % 2 ? C.background2 : C.background1 } } };
   }));
-  s.addTable([hd, ...body], { x, y, w, colW, rowH: opts.rowH || 0.3, border: { type: "solid", pt: 0.5, color: "D5DBE3" }, margin: [0.03, 0.08, 0.03, 0.08], valign: "middle", objectName: opts.name || "Table" });
+  const line = { type: "solid", pt: 0.5, color: BANK ? "D5DBE3" : "BFBFBF" }, none = { type: "none" };
+  s.addTable([hd, ...body], { x, y, w, colW, rowH: opts.rowH || 0.3, border: BANK ? line : [line, none, line, none], margin: [0.03, 0.08, 0.03, 0.08], valign: "middle", objectName: opts.name || "Table" });
 }
 const chartBase = () => ({
   catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-lt", legendFontFace: "+mn-lt", titleFontFace: "+mn-lt",
@@ -142,7 +183,15 @@ section = "Summary";
   const s = pres.addSlide({ masterName: "COVER", sectionTitle: section });
   s.addText("Weekly Macro Tracker", { placeholder: "title" });
   s.addText([{ text: "Major Macro Assets Breakdown (US, Korea)", options: { breakLine: true } }, { text: `기준일 ${AS_OF}` }], { placeholder: "body" });
-  s.addText("Price Level  |  Employment  |  Exchange Rate  |  Interest Rate  |  Oil  |  Gold", { x: MX, y: 6.6, w: 12, h: 0.3, fontSize: 12, color: C.accent5, margin: 0, isTextBox: true });
+  s.addText("Price Level  |  Employment  |  Exchange Rate  |  Interest Rate  |  Oil  |  Gold", { x: MX, y: 6.6, w: 12, h: 0.3, fontSize: 12, color: BANK ? C.accent5 : C.accent4, margin: 0, isTextBox: true });
+}
+
+if (BANK) {
+  const s = pres.addSlide({ masterName: "CONTENT", sectionTitle: section });
+  s.addText("Table of Contents", { placeholder: "title" });
+  const toc = [["1", "Executive Summary"], ["2", "Cross-Asset Performance Summary"], ["3", "Price Level"], ["4", "Employment"], ["5", "Exchange Rate"], ["6-7", "Interest Rate"], ["8", "Oil"], ["9", "Gold"], ["10", "Key Considerations and Data Limitations"]];
+  s.addTable(toc.map((r) => [{ text: r[0], options: { bold: true, color: C.accent2, align: "left" } }, { text: r[1], options: { color: C.text1, align: "left" } }]),
+    { x: MX, y: 1.6, w: 8, colW: [1.0, 7.0], rowH: 0.48, fontSize: 16, border: [{ type: "none" }, { type: "none" }, { type: "solid", pt: 0.5, color: "D5DBE3" }, { type: "none" }], valign: "middle", objectName: "Contents" });
 }
 
 // ================= 2. Executive summary =================
@@ -168,7 +217,7 @@ section = "Summary";
   table(s, ASSET_HEAD, keys.map((k) => assetRow(K[k])), MX, 1.75, 7.6, [2.6, 0.9, 0.8, 0.8, 0.8, 0.85, 0.85], { rowH: 0.295 });
   const bar = ["wti", "brent", "dxy", "shy", "ief", "tlt", "usdkrw", "gold"].map((k) => K[k]).sort((a, b) => b.chg_ytd - a.chg_ytd);
   s.addChart(pres.charts.BAR, [{ name: "YTD", labels: bar.map((k) => k.key.toUpperCase().replace("USDKRW", "USD/KRW")), values: bar.map((k) => k.chg_ytd) }], Object.assign(chartBase(), {
-    x: 8.4, y: 1.7, w: 4.43, h: 4.2, barDir: "bar", title: "YTD 수익률 (%)", chartColors: [HEX.accent2], showLegend: false,
+    x: 8.4, y: 1.7, w: 4.43, h: 4.2, barDir: "bar", title: "YTD 수익률 (%)", chartColors: [BANK ? HEX.accent2 : HEX.accent1], showLegend: false,
     showValue: true, dataLabelFormatCode: "0.0", dataLabelFontSize: 10, dataLabelColor: "1A1A1A", dataLabelFontFace: "+mn-lt", catAxisOrientation: "maxMin", catAxisLabelPos: "low", valAxisLabelFormatCode: "0",
   }));
   takeaway(s, "원자재(유가) 강세 + 금리 상승 + 달러 강세 조합: 듀레이션과 금에 불리했던 한 해");
@@ -230,7 +279,7 @@ section = "Markets";
   const s = slide("EXCHANGE RATE", `달러인덱스가 연초 대비 ${num(x.chg_ytd, 1)}% 올랐는데도 원/달러는 ${num(Math.abs(u.chg_ytd), 1)}% 내려, 원화 강세는 원화 고유 요인이 이끌고 있다`);
   const [h1] = hist(["usdkrw"]), [h2] = hist(["dxy"]);
   lineChart(s, "USD/KRW (최근 1년, 주간)", [{ name: "USD/KRW", ...h1 }], MX, 1.7, 4.0, 2.75, [HEX.accent1], { valAxisLabelFormatCode: "#,##0" });
-  lineChart(s, "달러인덱스 DXY (최근 1년, 주간)", [{ name: "DXY", ...h2 }], 4.6, 1.7, 4.0, 2.75, [HEX.accent2], { valAxisLabelFormatCode: "0" });
+  lineChart(s, "달러인덱스 DXY (최근 1년, 주간)", [{ name: "DXY", ...h2 }], 4.6, 1.7, 4.0, 2.75, [BANK ? HEX.accent2 : HEX.accent2], { valAxisLabelFormatCode: "0" });
   table(s, ASSET_HEAD, ["usdkrw", "dxy", "usdjpy", "eurusd"].map((k) => assetRow(K[k])), MX, 4.55, 8.1, [2.3, 1.0, 0.9, 0.95, 0.95, 1.0, 1.0], { rowH: 0.28 });
   heading(s, "주요 내용", 8.9, 1.75, 3.93);
   bullets(s, [

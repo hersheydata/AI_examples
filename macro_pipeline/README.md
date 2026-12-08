@@ -54,11 +54,18 @@ python -m macro_pipeline.dashboard_export
 
 ```bash
 npm install pptxgenjs   # 최초 1회
-node macro_pipeline/deck/build_deck.js   # -> reports/deck/Weekly_Macro_Tracker_<기준일>.pptx
+node macro_pipeline/deck/build_deck.js citi   # -> reports/deck/Weekly_Macro_Tracker_<기준일>_Citi-style.pptx
+node macro_pipeline/deck/build_deck.js bain   # -> reports/deck/Weekly_Macro_Tracker_<기준일>_Bain-style.pptx
 ```
 
-`data/dashboard.json`을 읽어 11장짜리 장표를 만든다. 형식은 IB 자료(조밀한 표, 음수 괄호 표기,
-Note/Source 각주)와 컨설팅 실사 보고서(섹션 트래커, 문장형 제목, 장표당 결론 박스) 관례를 따른다.
+`data/dashboard.json`을 읽어 같은 내용을 두 가지 형식의 장표로 만든다.
+
+- `citi`: IB 자료 관례. 목차와 번호 붙은 섹션, 짧은 명사형 제목 + 한 줄 스트랩라인, 남색 머리글의
+  조밀한 표, 음수는 붉은 괄호 표기, 표 바로 아래 Note/Source 각주.
+- `bain`: 컨설팅 실사 보고서 관례. 섹션 트래커, 결론을 쓴 문장형 제목, 가로선만 있는 회색 표,
+  빨강·회색 차트, 장표당 결론 박스 하나.
+
+형식 관례만 따르며 해당 회사의 이름·로고·템플릿은 쓰지 않는다.
 
 ## 스케줄
 
