@@ -1,0 +1,24 @@
+{
+ "v": 3,
+ "layout": "files",
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-08T01:04:45Z"
+ },
+ "title": "Macro Tracker Design System",
+ "namespace": "MacroTracker",
+ "libraries": [],
+ "sections": {},
+ "groups": [],
+ "assetGroups": {},
+ "blobs": {},
+ "docs": {
+  "sections": []
+ },
+ "lastChange": {
+  "by": "Claude",
+  "at": "2026-12-08T01:04:45Z",
+  "via": "Claude Code",
+  "note": "토큰, 컴포넌트 7종, 커버, README 작성"
+ }
+}

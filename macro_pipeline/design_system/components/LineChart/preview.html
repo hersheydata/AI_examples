@@ -1,0 +1,22 @@
+<!-- @dsCard group="Charts" height=375 subtitle="시계열 · 비교선 · 기준선 · 툴팁" -->
+<body class="ds-stage">
+<figure class="mt-card mt-fig" style="max-width:520px">
+  <figcaption class="mt-h3">WTI · Brent 선물 ($/bbl)</figcaption>
+  <div class="mt-chart"><div class="mt-plot">
+    <div class="mt-legend"><span><i class="mt-swatch" style="border-color:var(--series-1)"></i><span>WTI</span></span><span><i class="mt-swatch" style="border-color:var(--series-2)"></i><span>Brent</span></span><span><i class="mt-swatch" data-dash="1" style="border-color:var(--chart-muted)"></i><span>1주 전 (비교선)</span></span></div>
+    <svg style="width:100%;max-width:480px;height:auto" viewBox="0 0 480 210" role="img" aria-label="WTI와 Brent 일별 추이 예시">
+      <g style="stroke:var(--chart-grid)"><line x1="52" x2="466" y1="30" y2="30"/><line x1="52" x2="466" y1="80" y2="80"/><line x1="52" x2="466" y1="130" y2="130"/><line x1="52" x2="466" y1="180" y2="180"/></g>
+      <g text-anchor="end"><text x="44" y="34">95.00</text><text x="44" y="84">90.00</text><text x="44" y="134">85.00</text><text x="44" y="184">80.00</text></g>
+      <g text-anchor="middle"><text x="90" y="204">11/10</text><text x="200" y="204">11/20</text><text x="310" y="204">11/30</text><text x="420" y="204">12/07</text></g>
+      <line x1="52" x2="466" y1="105" y2="105" stroke-dasharray="2 3" style="stroke:var(--chart-ref)"/><text x="466" y="100" text-anchor="end">기준선 87.50</text>
+      <path d="M52 118 L98 112 L144 120 L190 108 L236 96 L282 102 L328 88 L374 110 L420 124 L466 142" fill="none" stroke-width="2" stroke-dasharray="5 4" style="stroke:var(--chart-muted)"/>
+      <path d="M52 132 L98 126 L144 134 L190 120 L236 106 L282 112 L328 96 L374 122 L420 140 L466 168" fill="none" stroke-width="2" stroke-linejoin="round" style="stroke:var(--series-1)"/>
+      <path d="M52 78 L98 70 L144 82 L190 66 L236 52 L282 60 L328 44 L374 72 L420 92 L466 86" fill="none" stroke-width="2" stroke-linejoin="round" style="stroke:var(--series-2)"/>
+      <line x1="328" x2="328" y1="10" y2="184" style="stroke:var(--chart-axis)"/>
+      <circle cx="328" cy="96" r="4" stroke-width="2" style="fill:var(--series-1);stroke:var(--panel)"/><circle cx="328" cy="44" r="4" stroke-width="2" style="fill:var(--series-2);stroke:var(--panel)"/>
+    </svg>
+    <div class="mt-tip" style="left:auto;right:8px;top:40px"><div class="mt-tip-date">2026-12-01</div><div class="mt-tip-row"><i class="mt-swatch" style="border-color:var(--series-1)"></i><span>WTI</span><b>86.41</b></div><div class="mt-tip-row"><i class="mt-swatch" style="border-color:var(--series-2)"></i><span>Brent</span><b>94.79</b></div></div>
+  </div></div>
+</figure>
+<p class="ds-cap">호버 상태를 고정해 그린 예시. 선 모양은 설명용이며 실제 데이터가 아닙니다.</p>
+</body>

@@ -159,7 +159,8 @@ def fetch_fed_funds_futures(today: date) -> list:
 
 # --- US Treasury par yield curve ---------------------------------------------
 
-def fetch_ust_curve(today: date) -> dict:
+def ust_series(today: date) -> dict:
+    """Daily par yields per tenor: {tenor: [[iso_date, pct], ...]}."""
     rows = {}
     for year in (today.year - 1, today.year):
         url = (
@@ -180,7 +181,6 @@ def fetch_ust_curve(today: date) -> dict:
                 continue
             rows[day] = row
     days = sorted(rows)
-    out = {"last_date": days[-1], "tenors": {}, "spreads": {}}
     series = {}
     for tenor in config.UST_TENORS:
         s = []
@@ -190,6 +190,13 @@ def fetch_ust_curve(today: date) -> dict:
             except (KeyError, ValueError, TypeError):
                 continue
         series[tenor] = s
+    return series
+
+
+def fetch_ust_curve(today: date) -> dict:
+    series = ust_series(today)
+    out = {"last_date": max(s[-1][0] for s in series.values()), "tenors": {}, "spreads": {}}
+    for tenor, s in series.items():
         out["tenors"][tenor] = {"last": s[-1][1], "chg_bp": changes(s, "bp"), "recent": s[-6:]}
     for name, (long_t, short_t) in config.UST_SPREADS.items():
         short = dict(series[short_t])

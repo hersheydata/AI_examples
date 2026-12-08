@@ -1,0 +1,28 @@
+<!-- @dsCard group="Controls" height=150 subtitle="섹션 탭 · 기간 선택" -->
+<body class="ds-stage">
+<div class="mt-tabs" role="tablist" aria-label="섹션별 뉴스" style="border-top:0;padding-top:0">
+  <button type="button" role="tab" aria-selected="true">Price Level</button>
+  <button type="button" role="tab" aria-selected="false">Employment</button>
+  <button type="button" role="tab" aria-selected="false">Exchange Rate</button>
+  <button type="button" role="tab" aria-selected="false">Interest Rate</button>
+</div>
+<div class="mt-range" style="justify-content:flex-start">
+  <span class="mt-range-label">차트 기간</span>
+  <div class="mt-seg" role="group" aria-label="차트 기간">
+    <button type="button" aria-pressed="false">1M</button>
+    <button type="button" aria-pressed="true">3M</button>
+    <button type="button" aria-pressed="false">1Y</button>
+  </div>
+</div>
+<p class="ds-cap">눌러서 선택 상태를 바꿔 볼 수 있습니다.</p>
+<script>
+document.querySelectorAll('.mt-tabs, .mt-seg').forEach(function (group) {
+  var attr = group.classList.contains('mt-tabs') ? 'aria-selected' : 'aria-pressed';
+  group.querySelectorAll('button').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      group.querySelectorAll('button').forEach(function (b) { b.setAttribute(attr, String(b === btn)); });
+    });
+  });
+});
+</script>
+</body>

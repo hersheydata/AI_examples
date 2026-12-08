@@ -1,0 +1,128 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<link rel="stylesheet" href="style.css">
+<div class="mt">
+  <header class="mt-head">
+    <h1 class="mt-title" id="title">Daily Macro Tracker</h1>
+    <p class="mt-lede"><span data-draw="txt" data-source="meta" data-field="as_of" data-row="0">—</span> 기준 · USD/KRW <b data-draw="num" data-source="kpis" data-field="value" data-where="key=usdkrw" data-digits="1">—</b> (<span class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=usdkrw">—</span>) · 미국채 10년 <b data-draw="num" data-source="kpis" data-field="value" data-where="key=ust_10y" data-unit="%">—</b> (<span class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=ust_10y">—</span>) · WTI <b data-draw="num" data-source="kpis" data-field="value" data-where="key=wti">—</b> (<span class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=wti">—</span>) · 금 <b data-draw="num" data-source="kpis" data-field="value" data-where="key=gold" data-digits="1">—</b> (<span class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=gold">—</span>). 괄호 안은 전일 대비.</p>
+    <p class="mt-note" id="mt-err" hidden>오늘 수집에 실패한 소스: <span data-draw="txt" data-source="meta" data-field="errors" data-row="0">—</span> — 해당 지표는 직전 수집값입니다.</p>
+  </header>
+
+  <section class="mt-card mt-brief" id="brief">
+    <div class="mt-card-head">
+      <h2 class="mt-h2">주요 뉴스 요약</h2>
+      <span class="mt-tag">Claude 작성 · <span data-draw="txt" data-source="brief" data-field="as_of" data-row="0">—</span></span>
+    </div>
+    <ul class="mt-brief-top" data-draw="brief-top"></ul>
+    <div class="mt-tabs" role="tablist" aria-label="섹션별 뉴스">
+      <button type="button" role="tab" data-news-tab="price" aria-selected="true">Price Level</button>
+      <button type="button" role="tab" data-news-tab="employment" aria-selected="false">Employment</button>
+      <button type="button" role="tab" data-news-tab="fx" aria-selected="false">Exchange Rate</button>
+      <button type="button" role="tab" data-news-tab="rates" aria-selected="false">Interest Rate</button>
+      <button type="button" role="tab" data-news-tab="oil" aria-selected="false">Oil</button>
+      <button type="button" role="tab" data-news-tab="gold" aria-selected="false">Gold</button>
+    </div>
+    <div class="mt-brief-body">
+      <ul class="mt-brief-sec" data-draw="brief-sec"></ul>
+      <ol class="mt-news" data-draw="news" data-source="news"></ol>
+    </div>
+    <p class="mt-note">요약은 수집된 헤드라인만 읽고 작성한 것으로, 수치와 사실관계는 원문 링크에서 확인하세요.</p>
+  </section>
+
+  <section class="mt-kpis" id="kpis" aria-label="핵심 지표">
+    <article class="mt-kpi" id="kpi-usdkrw"><h3 class="mt-kpi-label">USD/KRW</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=usdkrw" data-digits="1">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=usdkrw">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="usdkrw"></div></article>
+    <article class="mt-kpi" id="kpi-dxy"><h3 class="mt-kpi-label">달러인덱스</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=dxy">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=dxy">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="dxy"></div></article>
+    <article class="mt-kpi" id="kpi-ust10y"><h3 class="mt-kpi-label">미국채 10년</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=ust_10y" data-unit="%">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=ust_10y">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="ust_10y"></div></article>
+    <article class="mt-kpi" id="kpi-ust1y"><h3 class="mt-kpi-label">미국채 1년</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=ust_1y" data-unit="%">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=ust_1y">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="ust_1y"></div></article>
+    <article class="mt-kpi" id="kpi-wti"><h3 class="mt-kpi-label">WTI ($/bbl)</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=wti">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=wti">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="wti"></div></article>
+    <article class="mt-kpi" id="kpi-gold"><h3 class="mt-kpi-label">금 ($/oz)</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=gold" data-digits="1">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=gold">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="gold"></div></article>
+    <article class="mt-kpi" id="kpi-fed"><h3 class="mt-kpi-label">미국 기준금리</h3><div class="mt-kpi-value" data-draw="num" data-source="policy" data-field="rate" data-where="area=US" data-digits="3" data-unit="%">—</div><div class="mt-kpi-foot">FF 목표 중간값 · 최근 변경 <span data-draw="txt" data-source="policy" data-field="last_change" data-where="area=US">—</span></div><div class="mt-kpi-foot">데이터 기준 <span data-draw="txt" data-source="policy" data-field="as_of" data-where="area=US">—</span></div></article>
+    <article class="mt-kpi" id="kpi-bok"><h3 class="mt-kpi-label">한국 기준금리</h3><div class="mt-kpi-value" data-draw="num" data-source="policy" data-field="rate" data-where="area=KR" data-unit="%">—</div><div class="mt-kpi-foot">최근 변경 <span data-draw="txt" data-source="policy" data-field="last_change" data-where="area=KR">—</span></div><div class="mt-kpi-foot">데이터 기준 <span data-draw="txt" data-source="policy" data-field="as_of" data-where="area=KR">—</span> (BIS, 반영 지연 가능)</div></article>
+  </section>
+  <p class="mt-note">타일의 증감은 전일 대비이며, 선은 최근 60거래일 추이입니다. 금리는 bp, 가격은 %로 표시합니다.</p>
+
+  <section class="mt-section" id="price">
+    <h2 class="mt-h2">Price Level</h2>
+    <div class="mt-scroll"><table class="mt-table" data-source="macro" data-row-key="indicator">
+      <thead><tr><th data-field="indicator">지표</th><th data-field="us_value">미국</th><th data-field="us_period">기준월</th><th data-field="us_prev">직전</th><th data-field="kr_value">한국</th><th data-field="kr_period">기준월</th><th data-field="kr_prev">직전</th></tr></thead>
+      <tbody data-draw="macro-rows" data-section="price"></tbody>
+    </table></div>
+    <p class="mt-note">YoY는 전년 동월 대비 상승률. 미국 값이 비어 있으면 전년 동월 지수가 발표되지 않아 계산할 수 없는 경우입니다. 한국 PPI는 수집 소스에 없습니다.</p>
+  </section>
+
+  <section class="mt-section" id="employment">
+    <h2 class="mt-h2">Employment</h2>
+    <div class="mt-scroll"><table class="mt-table" data-source="macro" data-row-key="indicator">
+      <thead><tr><th data-field="indicator">지표</th><th data-field="us_value">미국</th><th data-field="us_period">기준월</th><th data-field="us_prev">직전</th><th data-field="kr_value">한국</th><th data-field="kr_period">기준월</th><th data-field="kr_prev">직전</th></tr></thead>
+      <tbody data-draw="macro-rows" data-section="employment"></tbody>
+    </table></div>
+  </section>
+
+  <div class="mt-range">
+    <span class="mt-range-label">차트 기간</span>
+    <div class="mt-seg" role="group" aria-label="차트 기간">
+      <button type="button" data-range="30" aria-pressed="false">1M</button>
+      <button type="button" data-range="90" aria-pressed="true">3M</button>
+      <button type="button" data-range="370" aria-pressed="false">1Y</button>
+    </div>
+  </div>
+
+  <section class="mt-section" id="fx">
+    <h2 class="mt-h2">Exchange Rate</h2>
+    <div class="mt-grid">
+      <figure class="mt-card mt-fig" id="fx-usdkrw"><figcaption class="mt-h3">USD/KRW 일별 종가</figcaption><div class="mt-chart" data-draw="line" data-source="history" data-keys="usdkrw" data-names="USD/KRW" data-digits="1"></div></figure>
+      <figure class="mt-card mt-fig" id="fx-dxy"><figcaption class="mt-h3">달러인덱스 (DXY)</figcaption><div class="mt-chart" data-draw="line" data-source="history" data-keys="dxy" data-names="DXY" data-digits="2"></div></figure>
+    </div>
+    <div class="mt-scroll"><table class="mt-table" data-source="kpis" data-row-key="key">
+      <thead><tr><th data-field="label">자산</th><th data-field="value">종가</th><th data-field="chg_1d">1D</th><th data-field="chg_1w">1W</th><th data-field="chg_1m">1M</th><th data-field="chg_ytd">YTD</th><th data-field="chg_1y">1Y</th></tr></thead>
+      <tbody data-draw="kpi-rows" data-section="fx"></tbody>
+    </table></div>
+  </section>
+
+  <section class="mt-section" id="rates">
+    <h2 class="mt-h2">Interest Rate</h2>
+    <div class="mt-grid">
+      <figure class="mt-card mt-fig" id="rates-curve"><figcaption class="mt-h3">미국 국채 수익률 곡선 (%)</figcaption><div class="mt-chart" data-draw="curve" data-source="curve"></div></figure>
+      <figure class="mt-card mt-fig" id="rates-futures"><figcaption class="mt-h3">연방기금선물 내재금리 (%)</figcaption><div class="mt-chart" data-draw="futures" data-source="futures policy"></div></figure>
+      <figure class="mt-card mt-fig" id="rates-ust"><figcaption class="mt-h3">미국채 10년 · 1년 수익률 (%)</figcaption><div class="mt-chart" data-draw="line" data-source="history" data-keys="ust_10y,ust_1y" data-names="10년,1년" data-digits="2"></div></figure>
+    </div>
+    <p class="mt-note">내재금리 = 100 − 30일 연방기금선물 가격. 현 기준금리보다 25bp 높으면 그 달까지 한 차례 인상이 가격에 반영된 수준입니다 (CME FedWatch 대용).</p>
+    <div class="mt-scroll"><table class="mt-table" data-source="kpis" data-row-key="key">
+      <thead><tr><th data-field="label">미국 국채</th><th data-field="value">수익률</th><th data-field="chg_1d">1D</th><th data-field="chg_1w">1W</th><th data-field="chg_1m">1M</th><th data-field="chg_ytd">YTD</th><th data-field="chg_1y">1Y</th></tr></thead>
+      <tbody data-draw="kpi-rows" data-section="ust,ust_spread"></tbody>
+    </table></div>
+    <div class="mt-scroll"><table class="mt-table" data-source="macro" data-row-key="indicator">
+      <thead><tr><th data-field="indicator">시장금리</th><th data-field="us_value">미국</th><th data-field="us_period">기준월</th><th data-field="us_prev">직전</th><th data-field="kr_value">한국</th><th data-field="kr_period">기준월</th><th data-field="kr_prev">직전</th></tr></thead>
+      <tbody data-draw="macro-rows" data-section="rates"></tbody>
+    </table></div>
+    <div class="mt-scroll"><table class="mt-table" data-source="kpis" data-row-key="key">
+      <thead><tr><th data-field="label">채권형 ETF</th><th data-field="value">종가</th><th data-field="chg_1d">1D</th><th data-field="chg_1w">1W</th><th data-field="chg_ytd">YTD</th><th data-field="chg_1y">1Y</th><th data-field="chg_5y">5Y</th></tr></thead>
+      <tbody data-draw="kpi-rows" data-section="bond_etf"></tbody>
+    </table></div>
+    <p class="mt-note">ETF의 YTD·1Y·5Y는 배당을 재투자한 총수익률, 1D·1W는 가격 변동률입니다.</p>
+  </section>
+
+  <section class="mt-section" id="oil">
+    <h2 class="mt-h2">Oil</h2>
+    <div class="mt-grid">
+      <figure class="mt-card mt-fig" id="oil-chart"><figcaption class="mt-h3">WTI · Brent 선물 ($/bbl)</figcaption><div class="mt-chart" data-draw="line" data-source="history" data-keys="wti,brent" data-names="WTI,Brent" data-digits="2"></div></figure>
+    </div>
+    <div class="mt-scroll"><table class="mt-table" data-source="kpis" data-row-key="key">
+      <thead><tr><th data-field="label">자산</th><th data-field="value">종가</th><th data-field="chg_1d">1D</th><th data-field="chg_1w">1W</th><th data-field="chg_1m">1M</th><th data-field="chg_ytd">YTD</th><th data-field="chg_1y">1Y</th></tr></thead>
+      <tbody data-draw="kpi-rows" data-section="oil"></tbody>
+    </table></div>
+  </section>
+
+  <section class="mt-section" id="gold">
+    <h2 class="mt-h2">Gold</h2>
+    <div class="mt-grid">
+      <figure class="mt-card mt-fig" id="gold-chart"><figcaption class="mt-h3">금 선물 ($/oz)</figcaption><div class="mt-chart" data-draw="line" data-source="history" data-keys="gold" data-names="금" data-digits="1"></div></figure>
+      <figure class="mt-card mt-fig" id="gold-rebase"><figcaption class="mt-h3">Rebase 100: 금 · 미국 채권 · 달러인덱스 (1년 전 = 100)</figcaption><div class="mt-chart" data-draw="rebase" data-source="rebased"></div></figure>
+    </div>
+    <div class="mt-scroll"><table class="mt-table" data-source="kpis" data-row-key="key">
+      <thead><tr><th data-field="label">자산</th><th data-field="value">종가</th><th data-field="chg_1d">1D</th><th data-field="chg_1w">1W</th><th data-field="chg_1m">1M</th><th data-field="chg_ytd">YTD</th><th data-field="chg_1y">1Y</th></tr></thead>
+      <tbody data-draw="kpi-rows" data-section="gold"></tbody>
+    </table></div>
+  </section>
+</div>
+<script src="app.js"></script>
