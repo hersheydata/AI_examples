@@ -1,0 +1,1471 @@
+{
+ "as_of": "2026-12-10",
+ "generated_at": "2026-12-10T06:47:37+09:00",
+ "news_window": "1d",
+ "errors": [
+  "us_macro: RuntimeError: BLS: ['Request could not be serviced, as the daily threshold for total number of requests allocated to the user with registration key  has been reached.']"
+ ],
+ "markets": {
+  "usdkrw": {
+   "label": "USD/KRW",
+   "symbol": "KRW=X",
+   "section": "fx",
+   "digits": 1,
+   "last_date": "2026-12-09",
+   "last": 1318.3900146484375,
+   "chg_pct": {
+    "1d": 0.51,
+    "1w": -0.68,
+    "1m": -3.25,
+    "ytd": -8.31,
+    "1y": -10.22,
+    "5y": 12.44
+   },
+   "recent": [
+    [
+     "2026-12-02",
+     1327.47998046875
+    ],
+    [
+     "2026-12-03",
+     1325.5799560546875
+    ],
+    [
+     "2026-12-04",
+     1316.3900146484375
+    ],
+    [
+     "2026-12-07",
+     1315.9100341796875
+    ],
+    [
+     "2026-12-08",
+     1311.7099609375
+    ],
+    [
+     "2026-12-09",
+     1318.3900146484375
+    ]
+   ]
+  },
+  "dxy": {
+   "label": "달러인덱스 (DXY)",
+   "symbol": "DX-Y.NYB",
+   "section": "fx",
+   "digits": 2,
+   "last_date": "2026-12-09",
+   "last": 104.5979995727539,
+   "chg_pct": {
+    "1d": -0.14,
+    "1w": -0.23,
+    "1m": 2.9,
+    "ytd": 6.43,
+    "1y": 5.42,
+    "5y": 8.65
+   },
+   "recent": [
+    [
+     "2026-12-02",
+     104.83999633789062
+    ],
+    [
+     "2026-12-03",
+     105.04000091552734
+    ],
+    [
+     "2026-12-04",
+     104.9000015258789
+    ],
+    [
+     "2026-12-07",
+     104.63999938964844
+    ],
+    [
+     "2026-12-08",
+     104.73999786376953
+    ],
+    [
+     "2026-12-09",
+     104.5979995727539
+    ]
+   ]
+  },
+  "usdjpy": {
+   "label": "USD/JPY",
+   "symbol": "JPY=X",
+   "section": "fx",
+   "digits": 2,
+   "last_date": "2026-12-09",
+   "last": 161.01300048828125,
+   "chg_pct": {
+    "1d": 0.42,
+    "1w": 0.19,
+    "1m": 1.72,
+    "ytd": 2.94,
+    "1y": 3.32,
+    "5y": 41.63
+   },
+   "recent": [
+    [
+     "2026-12-02",
+     160.7100067138672
+    ],
+    [
+     "2026-12-03",
+     160.5780029296875
+    ],
+    [
+     "2026-12-04",
+     160.93499755859375
+    ],
+    [
+     "2026-12-07",
+     160.74000549316406
+    ],
+    [
+     "2026-12-08",
+     160.33200073242188
+    ],
+    [
+     "2026-12-09",
+     161.01300048828125
+    ]
+   ]
+  },
+  "eurusd": {
+   "label": "EUR/USD",
+   "symbol": "EURUSD=X",
+   "section": "fx",
+   "digits": 4,
+   "last_date": "2026-12-09",
+   "last": 1.0894432067871094,
+   "chg_pct": {
+    "1d": 0.21,
+    "1w": 0.33,
+    "1m": -2.27,
+    "ytd": -7.26,
+    "1y": -6.42,
+    "5y": -3.98
+   },
+   "recent": [
+    [
+     "2026-12-02",
+     1.0858471393585205
+    ],
+    [
+     "2026-12-03",
+     1.0844104290008545
+    ],
+    [
+     "2026-12-04",
+     1.0813149213790894
+    ],
+    [
+     "2026-12-07",
+     1.0821573734283447
+    ],
+    [
+     "2026-12-08",
+     1.0871455669403076
+    ],
+    [
+     "2026-12-09",
+     1.0894432067871094
+    ]
+   ]
+  },
+  "shy": {
+   "label": "iShares 1-3Y Treasury (SHY)",
+   "symbol": "SHY",
+   "section": "bond_etf",
+   "digits": 2,
+   "last_date": "2026-12-09",
+   "last": 81.27999877929688,
+   "chg_pct": {
+    "1d": 0.05,
+    "1w": 0.21,
+    "1m": -0.38,
+    "ytd": -1.86,
+    "1y": -1.73,
+    "5y": -4.95
+   },
+   "recent": [
+    [
+     "2026-12-02",
+     81.11000061035156
+    ],
+    [
+     "2026-12-03",
+     81.0999984741211
+    ],
+    [
+     "2026-12-04",
+     81.23999786376953
+    ],
+    [
+     "2026-12-07",
+     81.25
+    ],
+    [
+     "2026-12-08",
+     81.23999786376953
+    ],
+    [
+     "2026-12-09",
+     81.27999877929688
+    ]
+   ],
+   "total_return_pct": {
+    "1d": 0.05,
+    "1w": 0.21,
+    "1m": -0.38,
+    "ytd": 1.09,
+    "1y": 1.54,
+    "5y": 10.45
+   }
+  },
+  "ief": {
+   "label": "iShares 7-10Y Treasury (IEF)",
+   "symbol": "IEF",
+   "section": "bond_etf",
+   "digits": 2,
+   "last_date": "2026-12-09",
+   "last": 91.26000213623047,
+   "chg_pct": {
+    "1d": 0.43,
+    "1w": 0.94,
+    "1m": -0.59,
+    "ytd": -5.1,
+    "1y": -5.07,
+    "5y": -20.82
+   },
+   "recent": [
+    [
+     "2026-12-02",
+     90.41000366210938
+    ],
+    [
+     "2026-12-03",
+     90.38999938964844
+    ],
+    [
+     "2026-12-04",
+     90.87999725341797
+    ],
+    [
+     "2026-12-07",
+     90.97000122070312
+    ],
+    [
+     "2026-12-08",
+     90.87000274658203
+    ],
+    [
+     "2026-12-09",
+     91.26000213623047
+    ]
+   ],
+   "total_return_pct": {
+    "1d": 0.43,
+    "1w": 0.94,
+    "1m": -0.59,
+    "ytd": -1.89,
+    "1y": -1.54,
+    "5y": -7.51
+   }
+  },
+  "tlt": {
+   "label": "iShares 20+Y Treasury (TLT)",
+   "symbol": "TLT",
+   "section": "bond_etf",
+   "digits": 2,
+   "last_date": "2026-12-09",
+   "last": 81.06999969482422,
+   "chg_pct": {
+    "1d": 0.86,
+    "1w": 1.59,
+    "1m": -1.09,
+    "ytd": -6.99,
+    "1y": -7.84,
+    "5y": -45.67
+   },
+   "recent": [
+    [
+     "2026-12-02",
+     79.80000305175781
+    ],
+    [
+     "2026-12-03",
+     79.87000274658203
+    ],
+    [
+     "2026-12-04",
+     80.51000213623047
+    ],
+    [
+     "2026-12-07",
+     80.62999725341797
+    ],
+    [
+     "2026-12-08",
+     80.37999725341797
+    ],
+    [
+     "2026-12-09",
+     81.06999969482422
+    ]
+   ],
+   "total_return_pct": {
+    "1d": 0.86,
+    "1w": 1.59,
+    "1m": -1.09,
+    "ytd": -3.34,
+    "1y": -3.85,
+    "5y": -34.9
+   }
+  },
+  "wti": {
+   "label": "WTI 원유 선물 ($/bbl)",
+   "symbol": "CL=F",
+   "section": "oil",
+   "digits": 2,
+   "last_date": "2026-12-09",
+   "last": 82.30000305175781,
+   "chg_pct": {
+    "1d": 0.01,
+    "1w": -5.39,
+    "1m": -5.24,
+    "ytd": 43.33,
+    "1y": 41.29,
+    "5y": 16.01
+   },
+   "recent": [
+    [
+     "2026-12-02",
+     86.98999786376953
+    ],
+    [
+     "2026-12-03",
+     84.36000061035156
+    ],
+    [
+     "2026-12-04",
+     83.1500015258789
+    ],
+    [
+     "2026-12-07",
+     81.58999633789062
+    ],
+    [
+     "2026-12-08",
+     82.29000091552734
+    ],
+    [
+     "2026-12-09",
+     82.30000305175781
+    ]
+   ]
+  },
+  "brent": {
+   "label": "Brent 원유 선물 ($/bbl)",
+   "symbol": "BZ=F",
+   "section": "oil",
+   "digits": 2,
+   "last_date": "2026-12-09",
+   "last": 88.11000061035156,
+   "chg_pct": {
+    "1d": -2.91,
+    "1w": -7.57,
+    "1m": -4.82,
+    "ytd": 44.8,
+    "1y": 42.25,
+    "5y": 18.4
+   },
+   "recent": [
+    [
+     "2026-12-02",
+     95.33000183105469
+    ],
+    [
+     "2026-12-03",
+     92.94000244140625
+    ],
+    [
+     "2026-12-04",
+     91.62999725341797
+    ],
+    [
+     "2026-12-07",
+     89.88999938964844
+    ],
+    [
+     "2026-12-08",
+     90.75
+    ],
+    [
+     "2026-12-09",
+     88.11000061035156
+    ]
+   ]
+  },
+  "gold": {
+   "label": "금 선물 ($/oz)",
+   "symbol": "GC=F",
+   "section": "gold",
+   "digits": 1,
+   "last_date": "2026-12-09",
+   "last": 3860.300048828125,
+   "chg_pct": {
+    "1d": 1.66,
+    "1w": 4.91,
+    "1m": -6.18,
+    "ytd": -11.08,
+    "1y": -8.87,
+    "5y": 117.27
+   },
+   "recent": [
+    [
+     "2026-12-02",
+     3679.5
+    ],
+    [
+     "2026-12-03",
+     3770.89990234375
+    ],
+    [
+     "2026-12-04",
+     3783.300048828125
+    ],
+    [
+     "2026-12-07",
+     3784.800048828125
+    ],
+    [
+     "2026-12-08",
+     3797.10009765625
+    ],
+    [
+     "2026-12-09",
+     3860.300048828125
+    ]
+   ]
+  }
+ },
+ "ust": {
+  "last_date": "2026-12-09",
+  "tenors": {
+   "3 Mo": {
+    "last": 4.38,
+    "chg_bp": {
+     "1d": 1.0,
+     "1w": 5.0,
+     "1m": 14.0,
+     "ytd": 71.0,
+     "1y": 65.0,
+     "5y": null
+    },
+    "recent": [
+     [
+      "2026-12-02",
+      4.33
+     ],
+     [
+      "2026-12-03",
+      4.34
+     ],
+     [
+      "2026-12-04",
+      4.34
+     ],
+     [
+      "2026-12-07",
+      4.37
+     ],
+     [
+      "2026-12-08",
+      4.37
+     ],
+     [
+      "2026-12-09",
+      4.38
+     ]
+    ]
+   },
+   "1 Yr": {
+    "last": 4.7,
+    "chg_bp": {
+     "1d": -1.0,
+     "1w": -2.0,
+     "1m": 32.0,
+     "ytd": 122.0,
+     "1y": 107.0,
+     "5y": null
+    },
+    "recent": [
+     [
+      "2026-12-02",
+      4.72
+     ],
+     [
+      "2026-12-03",
+      4.71
+     ],
+     [
+      "2026-12-04",
+      4.67
+     ],
+     [
+      "2026-12-07",
+      4.68
+     ],
+     [
+      "2026-12-08",
+      4.71
+     ],
+     [
+      "2026-12-09",
+      4.7
+     ]
+    ]
+   },
+   "2 Yr": {
+    "last": 4.78,
+    "chg_bp": {
+     "1d": -5.0,
+     "1w": -8.0,
+     "1m": 22.0,
+     "ytd": 131.0,
+     "1y": 117.0,
+     "5y": null
+    },
+    "recent": [
+     [
+      "2026-12-02",
+      4.86
+     ],
+     [
+      "2026-12-03",
+      4.86
+     ],
+     [
+      "2026-12-04",
+      4.79
+     ],
+     [
+      "2026-12-07",
+      4.79
+     ],
+     [
+      "2026-12-08",
+      4.83
+     ],
+     [
+      "2026-12-09",
+      4.78
+     ]
+    ]
+   },
+   "5 Yr": {
+    "last": 4.78,
+    "chg_bp": {
+     "1d": -7.0,
+     "1w": -13.0,
+     "1m": 11.0,
+     "ytd": 105.0,
+     "1y": 100.0,
+     "5y": null
+    },
+    "recent": [
+     [
+      "2026-12-02",
+      4.91
+     ],
+     [
+      "2026-12-03",
+      4.92
+     ],
+     [
+      "2026-12-04",
+      4.85
+     ],
+     [
+      "2026-12-07",
+      4.84
+     ],
+     [
+      "2026-12-08",
+      4.85
+     ],
+     [
+      "2026-12-09",
+      4.78
+     ]
+    ]
+   },
+   "10 Yr": {
+    "last": 4.92,
+    "chg_bp": {
+     "1d": -9.0,
+     "1w": -15.0,
+     "1m": 4.0,
+     "ytd": 74.0,
+     "1y": 74.0,
+     "5y": null
+    },
+    "recent": [
+     [
+      "2026-12-02",
+      5.07
+     ],
+     [
+      "2026-12-03",
+      5.08
+     ],
+     [
+      "2026-12-04",
+      5.01
+     ],
+     [
+      "2026-12-07",
+      5.01
+     ],
+     [
+      "2026-12-08",
+      5.01
+     ],
+     [
+      "2026-12-09",
+      4.92
+     ]
+    ]
+   },
+   "30 Yr": {
+    "last": 5.31,
+    "chg_bp": {
+     "1d": -7.0,
+     "1w": -11.0,
+     "1m": 5.0,
+     "ytd": 47.0,
+     "1y": 51.0,
+     "5y": null
+    },
+    "recent": [
+     [
+      "2026-12-02",
+      5.42
+     ],
+     [
+      "2026-12-03",
+      5.42
+     ],
+     [
+      "2026-12-04",
+      5.37
+     ],
+     [
+      "2026-12-07",
+      5.37
+     ],
+     [
+      "2026-12-08",
+      5.38
+     ],
+     [
+      "2026-12-09",
+      5.31
+     ]
+    ]
+   }
+  },
+  "spreads": {
+   "10Y-2Y": {
+    "last_bp": 14.0,
+    "chg_bp": {
+     "1d": -4.0,
+     "1w": -7.0,
+     "1m": -18.0,
+     "ytd": -57.0,
+     "1y": -43.0,
+     "5y": null
+    }
+   },
+   "10Y-3M": {
+    "last_bp": 54.0,
+    "chg_bp": {
+     "1d": -10.0,
+     "1w": -20.0,
+     "1m": -10.0,
+     "ytd": 3.0,
+     "1y": 9.0,
+     "5y": null
+    }
+   }
+  }
+ },
+ "fed_funds_futures": [
+  {
+   "contract": "2026-12",
+   "symbol": "ZQZ26.CBT",
+   "last_date": "2026-12-09",
+   "implied_rate": 4.065,
+   "implied_rate_1w_ago": 4.073
+  },
+  {
+   "contract": "2027-01",
+   "symbol": "ZQF27.CBT",
+   "last_date": "2026-12-09",
+   "implied_rate": 4.165,
+   "implied_rate_1w_ago": 4.175
+  },
+  {
+   "contract": "2027-02",
+   "symbol": "ZQG27.CBT",
+   "last_date": "2026-12-09",
+   "implied_rate": 4.33,
+   "implied_rate_1w_ago": 4.335
+  },
+  {
+   "contract": "2027-03",
+   "symbol": "ZQH27.CBT",
+   "last_date": "2026-12-09",
+   "implied_rate": 4.415,
+   "implied_rate_1w_ago": 4.425
+  },
+  {
+   "contract": "2027-04",
+   "symbol": "ZQJ27.CBT",
+   "last_date": "2026-12-09",
+   "implied_rate": 4.52,
+   "implied_rate_1w_ago": 4.53
+  },
+  {
+   "contract": "2027-05",
+   "symbol": "ZQK27.CBT",
+   "last_date": "2026-12-09",
+   "implied_rate": 4.6,
+   "implied_rate_1w_ago": 4.615
+  },
+  {
+   "contract": "2027-06",
+   "symbol": "ZQM27.CBT",
+   "last_date": "2026-12-09",
+   "implied_rate": 4.67,
+   "implied_rate_1w_ago": 4.69
+  },
+  {
+   "contract": "2027-07",
+   "symbol": "ZQN27.CBT",
+   "last_date": "2026-12-09",
+   "implied_rate": 4.7,
+   "implied_rate_1w_ago": 4.725
+  },
+  {
+   "contract": "2027-08",
+   "symbol": "ZQQ27.CBT",
+   "last_date": "2026-12-09",
+   "implied_rate": 4.725,
+   "implied_rate_1w_ago": 4.75
+  }
+ ],
+ "policy_rates": {
+  "KR": {
+   "rate": 3.0,
+   "as_of": "2026-11-02",
+   "last_change": "2026-08-27",
+   "prev_rate": 2.75
+  },
+  "US": {
+   "rate": 3.875,
+   "as_of": "2026-11-30",
+   "last_change": "2026-09-17",
+   "prev_rate": 3.625
+  }
+ },
+ "us_macro": null,
+ "oecd": {
+  "KOR": {
+   "cpi_yoy": {
+    "period": "2026-11",
+    "value": 2.73,
+    "prev": 2.82
+   },
+   "core_cpi_yoy": {
+    "period": "2026-11",
+    "value": 2.88,
+    "prev": 2.8
+   },
+   "unemployment_rate": {
+    "period": "2026-10",
+    "value": 2.5,
+    "prev": 2.6
+   },
+   "employment_rate_15_64": {
+    "period": "2026-10",
+    "value": 70.17,
+    "prev": 70.28
+   },
+   "call_rate": {
+    "period": "2026-11",
+    "value": 3.09,
+    "prev": 3.03
+   },
+   "interbank_3m": {
+    "period": "2026-11",
+    "value": 3.37,
+    "prev": 3.25
+   },
+   "gov_bond_10y": {
+    "period": "2026-11",
+    "value": 3.9,
+    "prev": 4.21
+   }
+  },
+  "USA": {
+   "cpi_yoy": {
+    "period": "2026-09",
+    "value": 3.74,
+    "prev": 3.4
+   },
+   "core_cpi_yoy": {
+    "period": "2026-08",
+    "value": 2.45,
+    "prev": 2.48,
+    "estimated": true
+   },
+   "unemployment_rate": {
+    "period": "2026-11",
+    "value": 4.0,
+    "prev": 4.1
+   },
+   "employment_rate_15_64": {
+    "period": "2026-11",
+    "value": 72.23,
+    "prev": 72.29
+   },
+   "call_rate": {
+    "period": "2026-11",
+    "value": 3.88,
+    "prev": 3.88
+   },
+   "interbank_3m": {
+    "period": "2026-11",
+    "value": 4.19,
+    "prev": 4.12
+   },
+   "gov_bond_10y": {
+    "period": "2026-11",
+    "value": 4.97,
+    "prev": 5.13
+   }
+  }
+ },
+ "news": {
+  "price": [
+   {
+    "title": "중국 11월 생산자물가 5.3% 올라…'유가 주춤'에 상승률 둔화",
+    "source": "연합뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5nVE9Ld1VkdmlzMWp6WW0xS3pVTlVtQVJnQjdBM3lNQ1hjYWJfeFVEQWNtdUJYS2RXQVFDV0lKOVdkNDJLd2ppbk1tdTN3TmI3Z3l4Rk9pRXZnVzDSAWBBVV95cUxONXJMZ0RmM3ZxREpkdmVNVUxmVnh4NVZ2Z3EtclB1V294YjlTY2U1cWYyZWx5RFJYVWNEaGVkY3VKYzZRWDN2M0ZQcXMxYUVLWkZKVWNRZHB0VnZMR2JSWGE?oc=5",
+    "published": "2026-12-09T03:51:08+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "소비자물가 조사때 마라탕·구독료 등 넣는다…유치원 납입료 등 제외",
+    "source": "머니투데이",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5QSFpKMFVKOF9tc3RNX2RJUDNGOXVKd2w1TER2ZzRQM294eTNDamZPNzZCV1pETVpSVnRNR2c3bl85aUh1U29Pd1lOajVFN3gwOUdaazFzdWpEZWhWcnlNWEx5LVQwUDdRX1Rn0gFwQVVfeXFMUDNxNVliNlFfRV9CWjZETG1VRE90ME1tTG9JbkptelBES0p2alRiWDVtQXJhMnFaYzNSdlNRQjVjNjdXcmE4SWw3XzNLTURwUHI5b0V3Y2ZRbDl3ZDNWWlVrM0M4bGhtVVpadG5iajBIdA?oc=5",
+    "published": "2026-12-09T13:50:35+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "中 11월 생산자물가 5.3% 상승⋯유가 하락에 넉 달 만에 둔화",
+    "source": "포커스온경제",
+    "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE90Yng2MnI1RXdKTzkwWWhheWtqd1dOWTFEcmtKanpFMFdGRkNxdWd4Tm9LNWFHbGxWX1RkUG5WVWVaMXdJN3pXdXBrODB0LVluWkRKWS03ZEQxQWFMdDZZ?oc=5",
+    "published": "2026-12-09T04:30:47+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "中 11월 소비자물가 0.6% 상승",
+    "source": "https://www.the-today.com/",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9ISXRtamJXTUg2eDFBcmRPbXVzVUc4OFNsNTJrUVk5YXJLdTdBb0pKanZOZWtWb3M2cnNKckhueUZuVGxsYTZWcHo1cGpnand0cTlnX0EtWVlJNEhvZlp5cC03TGYtekhyUnFN?oc=5",
+    "published": "2026-12-09T12:48:12+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "중국 11월 생산자물가 5.3% 올라…내수 부진 속 소비자물가 0.6% 상승",
+    "source": "SBS Biz",
+    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9zRExjZFJwdk8tbnM3U3haVEZsMmNnOGJ2ejBrX1EzdkNPMURKYnFHSDNrYlVoMDZET2d2clhnSHdPY0dzcVdNOE0xRHdRclh4WU9xVUpOcjnSAVhBVV95cUxPc0RMY2RScHZPLW5zN1N4WlRGbDJjZzhidnowa19RM3ZDTzFESmJxR0gza2JVaDA2RE9ndnJYZ0h3T2NHc3FXTThNMUR3UXJYeFlPcVVKTnI5?oc=5",
+    "published": "2026-12-09T04:26:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "'생산자' 자리에 '소비자'…물가 잣대 헛짚은 증평군, 도 감사서 13건 '줄지적'",
+    "source": "뉴데일리 충청세종",
+    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFB5ZElnQWdVZWc3cFhkTDlMbndGT25SeFNGZm15Z3ZGVEMyVGJYeXl1Z2dXU3VsVG9faE9MUHNPaV9DOElNblNsTFBGUU0yaTBFOThxc2k2dHp4WlJQdldWRUk5SDZNZzV5RlcwaW9reFBOZkhpUkVibTFzXzhiYXfSAX9BVV95cUxQeWRJZ0FnVWVnN3BYZEw5TG53Rk9uUnhTRmZteWd2RlRDMlRiWHl5dWdnV1N1bFRvX2hPTFBzT2lfQzhJTW5TbExQRlFNMmkwRTk4cXNpNnR6eFpSUHZXVkVJOUg2TWc1eUZXMGlva3hQTmZIaVJFYm0xc184YmF3?oc=5",
+    "published": "2026-12-09T06:35:55+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "크레이머 \"美금리 인상으로 인플레 해결 못 해…소비자 부담만 가중\"",
+    "source": "연합인포맥스",
+    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5VYVhrekQ4OGJET29DUElmUmt3UW1BQUFhbzNwWWZ2T3RzVVhqLWJUZzBZTmU4QlZWWDBQdXA0NE00bGhpLTdqaTRHWDNsbEdtdmRwdlk0a2lCWmRNQWZyMk1fcFpQby1Qd2VGS2ZvVHB0djRm0gF0QVVfeXFMTlVhWGt6RDg4YkRPb0NQSWZSa3dRbUFBQWFvM3BZZnZPdHNVWGotYlRnMFlOZThCVlZYMFB1cDQ0TTRsaGktN2ppNEdYM2xsR212ZHB2WTRraUJaZE1BZnIyTV9wWlBvLVB3ZUZLZm9UcHR2NGY?oc=5",
+    "published": "2026-12-09T03:28:53+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "美 연준, 인플레이션 억제 효과 놓고 의견 엇갈려",
+    "source": "포춘코리아",
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE5vQlBadHZKRjUtN3JOWTdnQ2o5cG9qLUxlUkdxVnJUYmlZLWNwa2JYZ01mSVFYVjdybWFZcmM0UjYyOEc2T3picnlqMVFOZHZlRkluQWxXbGFQNllPaWtrQ2lKMHhySUpMNGVNbmY3Nk9KUdIBdkFVX3lxTE5hZllEUmNRNGRuRkxEYWJtX0FzTGlCc3dfUkU4TDEzNEZUYjZHZEItYURfT2thTnRZNVFEZVhXWTA4anhYZGFqZFBzTnp0djFidTJvTW5GM1lBOGZFNS0tbFQ1aTJkRXhTYjhGX2E1d1RwZjM0Z0E?oc=5",
+    "published": "2026-12-09T03:53:56+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "BMO Capital, 관세·인플레이션 우려에 Carter’s 투자의견 하향",
+    "source": "Investing.com 한국어",
+    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE5Gb252UEpXeHJUOUdmbVhZSDNMLW8tcGd3RERPcnk2b1hjT2dWdFJjN2FrbEkwelUyZDg0el9FZnZZanA0ZThSWXhMb3RUYnRTeUt0X040Njc5VV9yUUVtTGFWbENzb1gxZGNzX1BJSmZWUUh5?oc=5",
+    "published": "2026-12-09T10:09:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "크레이머 \"금리 인상, 관세·유가엔 무용지물\"",
+    "source": "코인리더스",
+    "link": "https://news.google.com/rss/articles/CBMiSkFVX3lxTE9jc3pzX1pXd2lFNDQyLV9NQzRGLTRSM0xPNWtjdkdINGk4cUNoWHFhb3hzTU1UdUpWZDFFUjRKVlUxTjdEUDNxOUZ3?oc=5",
+    "published": "2026-12-09T12:00:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "\"1조 넘게 증발할 판\" 눈물…한국 기업들 또 '날벼락'",
+    "source": "한국경제",
+    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE0zam5VdWJBNEwxWlpnb3NXeV9kd0FQWUk5dVJkNjJmMTRmTWFQUVRkcmN3enZIZThIRl9VY0RTaEFmaTVVLXBlUTZoMHBNX21paFByb2ZGM2FiQQ?oc=5",
+    "published": "2026-12-09T08:33:17+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "美 연준, 내년 1월 추가 인상 논의…AI 투자 열풍에 물가 압력(종합)",
+    "source": "뉴시스",
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE9xMUNGdU1UYmVoX2Rqa2Mta0dyd2FfS2JtUTNTWk95Tkd2UUw4TlBIblBxb3hmRC04OGhCeVVyTnRKN055S3dpZ3NxMEtKR2p3d2plaS1EME0xWGRkY2dXWtIBeEFVX3lxTFBkcHVUSUNRRFJpcEZEeFJGOURhNmEtVDYtelAtMFZnSVhieWxRUng3Z0tPb3hza2hvQmsyUjhMRkdYSE1lU3hHV3hCcHg5d2EzeEVtWTNtbkt1M0ZuemNCM2JkN1FDMGRMTmEwM0NOTlc4Mjc3b3hZSA?oc=5",
+    "published": "2026-12-09T20:09:21+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "Inflation Replaces Fed Rate Move as Stock Traders’ Biggest Worry",
+    "source": "Bloomberg",
+    "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNQ2dDb3NTcXVtdFFqci1KYjM2eUpabFZYa0ZVeGZieVpMUmE4TmdEeVJEVy1LMEIzcGY3RkZqTEljVWhtMWR2RkUzekNBaDVXWHVPN1J3Wi1DZnh5NDlEc3dTNFJrM1dwQXlxcXB0SlhrQjROSHN3YXc5UnhSQUtla2NCcWx5cGs0dVVKYWNSUVpJM2xVS09BR0I1QVh6T2JhMHFuaE1peEV4ODJIUDc4Ujdsdjg?oc=5",
+    "published": "2026-12-09T13:54:33+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Market Minute: Falling oil and gas prices to dampen inflation",
+    "source": "The Real Economy Blog",
+    "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPN0p5bE9QQ3JIRU1jcjUyUkRtc1J0MW95QjhhTy04N3RGVGxWMmlPdkszM1JCbnJ0VWRwNVZ1R0s4dV9aTEJHbEl6ZXQ0eFJ5M0lYUzEzQnlYYnVadVF0d29NNlFwYjQ3eWlJajBuMC1jOWNxX0dxaTV1c3hkc2VBaTgwdUxfWEQ5SHlwU0ZqbnJMQ3VlRmdOVkhHaUJ4T1NJN1RfbmFNUmhNR3B6T05Z?oc=5",
+    "published": "2026-12-09T11:00:02+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "November CPI report is expected to show 'problematic' inflation picture",
+    "source": "Yahoo Finance Singapore",
+    "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxQYmZSaThvRFEwQWRrVzY4TlRoc0hyMW5wYzYzdDBZODd6Wm5fa19kbzRFN2p2WDdDOUlnN292ckpCUmEyR0tyMVRQdTM0Y28wMzVTMnctZ3o3SF9MVkd6b2E5OTkwMHZxLVJKN0FSMDJUaGxHbjlCeUQwMHdCeVJUY1pxMFlxMm1oRFM3ZzRyLVlZSWV5MGZZWWxOaTVZRVVmTzd5RjFPbnF3SFZJblJuMW5hc3JiSnF2V3c?oc=5",
+    "published": "2026-12-09T21:21:45+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "What Fed’s Looming Rate Hike Means for US Property Market",
+    "source": "Newsweek",
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNeVB2SEFGMmhqUVRSY2QyTS1LYmlHRERaZkFsT3V0VkhPSXk5WW9SaFdpUkdKdklmVjAtb2kyRG5HRk5lYkg2djJYTXVWN05aand3QkxvMzZmNHItR2xjZ1hweWZTRVVUS1FubWh0cVQtYzB3QXExZ0FvMUt2Q1ozNUxMb1hubElyWE9VVXZSekl3MWpC?oc=5",
+    "published": "2026-12-09T11:26:00+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Is There No Inflation in the US? How to Read the Data Before the Fed Decision",
+    "source": "Phemex",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1UMnVmaTNGMXhvNU81M2hmaGFOZmozWm1WSDkzNjluQXA2cXViRE5DR3RUWjUtM3FWMmwxQXVKX1JPUDFjVTNudDNSWWdJcnNJWGlpVkRKV3J3Uy1SdUZkb1VVVHMzR3F5dWN6ak9GVTA?oc=5",
+    "published": "2026-12-09T05:09:37+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Japanese Yen weakens as Fed rate decision looms",
+    "source": "FXStreet",
+    "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOTDdkSzZRUVBGRkNmLUVoaWc2ZkRkVWdQZWVoWThlbTQ1bzNadG82cXhSUy0yOUphUThjLWZ0ZlMxaVgyTGxGRXYzMDd3OTBwSHpUWWpKZmxCQnQ2d3ViMmw4U2piellhak1uSHZ1WTJoRmJibGRoN01OMHRhbW1DeGZYaHRSN2lheTkyY2lLSk85TjRD?oc=5",
+    "published": "2026-12-09T05:34:28+00:00",
+    "lang": "us"
+   }
+  ],
+  "employment": [
+   {
+    "title": "비트코인, 강세 속 4만8000달러 돌파…애널리스트들, 연준 금리 인상을 큰 실수로 평가",
+    "source": "CoinDesk",
+    "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOU1M1amM3b0NaMXBpUG9yRXRUWUVMbkFabzNoc2FiNXgzejZUajlTRzN4SVA1dEYzTjZ0VW1WWU5lOUR5aWV5UWpkTUF1YW9ZNWhOSXRCMmJSVUNoYmxDSmVoVGlQQmhZTzJMNFpJSUJ1VWkwOE9VUndlQW9pQS1OM3hGWnFuUTNxR1NGYkNuLWR0eHVTUXpUWjVKRWpmTHd1cDVJNzRnWkpRU0M0QVJpa3pQUnltSWM?oc=5",
+    "published": "2026-12-09T10:19:09+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "FOMC Recap: Inflation vs. labor – the Fed picks a side",
+    "source": "www.rbc.com",
+    "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcVB3bHFnN2lZZ1BsMnBSSGV0SjZHTTRjTEZqSmwtTmVhLTMyenhsak9pNTlfQm96MVNpZWkxYVBBNXctV3JxMm1lSzZYZmlGNDRZMDhwcW1vNlc2TXB6TGNKSVpnQ1ZPTHd5Zm1kY05nRXI2cFVNbGQwQVhqM0pMQ1FJRHpmQ1FMaHNnN25fYTJxX1NoOF82TUpJY1FSZDNSUmpvaGdHVWY1cTlKR2JVOFVxNG9BRHFw?oc=5",
+    "published": "2026-12-09T21:33:48+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "When Is the Next Jobs Report? The January Release Date",
+    "source": "Phemex",
+    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE43WDV3cjhfRW91dzJMVVJYU2lOMnRhUkowYTJ3VjhaQXFTMjcxVlpTM0xkMUxWa1FvcDdTM0t3YVJlVk1ybTZvRjlROFpyaktBZG9jTHJTWXd5c1dKZkplZndBLUtvUQ?oc=5",
+    "published": "2026-12-09T13:01:23+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Health Care Added 17,000 Jobs in November, Less Than Half of October's Gain, as Overall Payrolls Slipped",
+    "source": "Medical Daily",
+    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOWmc3b2ZGTjE2ZVp5QjM4MWF1ZlJmMy1VSm5kQmlBMXowcUttR09pTENRUGZGMXBlZTI3Q1pyUGYyYjd3a2lZOEFFQVppaDJmQUVRalVadDNwUDZQZ2JPbWxkRmFfYTkwMzFVQ2FCeEVfMmdmRmtzekVoM2V1Mm8yeQ?oc=5",
+    "published": "2026-12-09T02:15:05+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Weak November Jobs Pull Dollar Back",
+    "source": "Briefs Finance",
+    "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPY3JTb3FVeTVVMGNCeUJZZ0k1VGd1ZDlZX280b2NkQ0pjVDNSZG9WUXZUTE85RUJXRUV4MDZremtKWEtoSGxMRjgtYzJvdVM0Q0lVc0NjWkZncFh0cUx2RDBwamgwbGdxYVJyRXlla3B2Qi1iMzlGbjF4ZjBnRW1idHJZLTFXalZESnRRVUlhWUJfZw?oc=5",
+    "published": "2026-12-09T03:25:00+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Gold price forecast: weak US jobs data fuels recovery ahead of fed decision",
+    "source": "Equiti Global",
+    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPVlN2LVAtMm50U2RIZWNaSVBaNE1odURjUEpoc096UHJ1ZWtEOGxyRFFCNFdTcXRqelpHMHFBRzFOZ21sUVhHZG9aUFVMR3hNUm0yTzR2T3hqUkFNeHRRMTU1bG0zOUxhRVljU013aE1sWUp4NFNaRy00aXlWd2o4ZjhBTHVGblVkX004RWE3aC1vaU81MVFqdWN1RWZUb1U?oc=5",
+    "published": "2026-12-09T14:39:15+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Kevin Warsh's Fed Just Raised Rates After a Month of Job Losses, Only the Third Time Since 1982. Here's What History Says Comes Next for a 66-Year-Old's $500,000 Index Fund",
+    "source": "24/7 Wall St.",
+    "link": "https://news.google.com/rss/articles/CBMiswJBVV95cUxQcE1nMnQ5RHJvc0NwYVE1TjZycTNZYXhrT3pUT3JoUkhLOUdLOXVUc1RuSEpPWnU2TGNTY2x2MWxrMzVGRWNZQk9UM09lZVVwcll0S1M0X1VsUW1XTFdOUkMza1Rxb2J1QmV1clZyblJKaS1hRG1URnlKdl9IVHFWTWNLNmZ5MXRHc1FUalB1Y2ZNcFEwdHNCQnVTTXo2dlFoaHZuWkN0Z1o4aTkzNWZXLUdNMTVKeEdFNGdxNmhjX25aQkdmdXE4TjlCb2lGQnk1WE1kR0Z4Tk5WY1FORmZ3b3dLNkI5dEhQSmZ6X3o5SjhyV1NkTHc5VEJRUjNVZkR1U3U3NTYzRjVJVWtmalR5Ymg5eVVncFRNRDh0VHBTV0ZSNktfcHZIbGQwSVgyT0pJdzg0?oc=5",
+    "published": "2026-12-09T19:41:00+00:00",
+    "lang": "us"
+   }
+  ],
+  "fx": [
+   {
+    "title": "달러-원, 뉴욕장서 1,320원 초반대 거래",
+    "source": "연합인포맥스",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFBLUWJfN3JVSUdqN2VZTHRNZnQ4azRLMVljQlV0T0RXdE1DQWI3QW5zaFlGQlZKa2hVT2w5cWtHLVk4dlFvSnE3ckl4RXhqQVlabF9udFJlYWthWnhEMlRZSUhzQXBGUlB5c3FHZ1dDWDY?oc=5",
+    "published": "2026-12-09T14:13:44+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "원/달러 환율 1,319.9원…미국 금리 결정 앞두고 소폭 하락",
+    "source": "연합뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBEbXNidVMwWUZXVHJPVWt0dTFnYXhjd0ZLRk9aeEs5YTdKR1hWRU14cFNVNDA3d2ZHWXc1c2hPMGlib3VObldNOXFyVHFqY1A2aUlveENFajhxY1nSAWBBVV95cUxQazByNW1YaktGd04xNXJpNi1MaVFTekRRcVZ2Smt2SndMR2JLc09GWWtqRWx5Z3FiSnNpWmVSXzVoY2lMYzZuaU9rRzM0RmZiTGVoSHpqQVVZbTFDNVdaSms?oc=5",
+    "published": "2026-12-09T07:13:22+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "원/달러 환율, 0.3원 내린 1319.9원 마감",
+    "source": "머니투데이",
+    "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE5mOVhXZnI3cFdmMmhOZlAtMUtXcjIxeUhhTFlNUkl0WU5IaTlLem5WSG1xM2V1WXlPWDNUTUs2V1FQVjgtN0s2OENQTm01QXBwVXpQUFY5X2dhRGc4Z29aXzRjWV9kb3VDeW9V0gFwQVVfeXFMTmNRNnNEamdwUkpRZU43dm82bkx0YWR6UWkyZkJ4V19TUHcwLUZLVkZOSUEzc2p4SWRKOGg2NTV3YWNTSG10R0lLUGdsbEhlbHpXX0tyX0F4VUNLMzlBdklQT19pMGlmdXFpLTVNaWdqZA?oc=5",
+    "published": "2026-12-09T06:35:34+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[외환] 원/달러 환율 0.3원 내린 1,319.9원(15:30 기준가)",
+    "source": "매일경제 마켓",
+    "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE5NS0lzSEZqTnZISjd3UjJubEVvVHlVTjFXRUd1NncxYUFxV25oRm81c0h5ZHo0SmNDMm03THZYSTNfLU5oX1U3MnBRUHd1cmpfc2c?oc=5",
+    "published": "2026-12-09T06:31:12+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[속보]원·달러 환율, 0.3원 내린 1319.9원 마감",
+    "source": "뉴시스",
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTE1MWF93cGwtOEZmQUd0ampwbENIWWkxbDVXbUUxbWtPTGJTNUQ1ZW11ZU9MdWVfbEdMeVpsR3I0a0hqbzhQSkx2MlJsa0R0Z2FWZDZMSmRLNmo2ejVnM0NvVNIBeEFVX3lxTE5SXzAtM2t3Smp2amstOFE0aVlZd2FlMlNuWHdGTG1OTk5Ud0xVd0lZSEZrUVVRRDdVOWdrdEFHb3B4dnh5Ql9fck4zaVJDRnFnc3VteHZibEhEOHFwVDBXUjh3VEdZX21VS3cyejZFX3FtMlREX0RUUQ?oc=5",
+    "published": "2026-12-09T06:32:24+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[외환] 원·달러 환율 1319.9원 마감···0.3원↓",
+    "source": "서울파이낸스",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5TMGRVa1ZaOHpDWjBIeTRueW1uX0JaUmxMejcwcUV4cXV3WDVKMHhFVDFCT1R1LUhyYzFnZzdwTTl6NkstdGZQeDJTaGU3T0xac0Nld3YyV0hVd294T2padFVLb0NTWktSdmc?oc=5",
+    "published": "2026-12-09T06:40:27+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "미 달러화 약보합…기술주 약세 속 FOMC 경계",
+    "source": "연합인포맥스",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE1hU25SMTNFTVRiSXZKeHpENjNwZlZCYkZiTGZOdDhvWmEtV0cyMjR6NmxQMDRyMDhhdGVLeGp5ek1KM2hkSUJnSnFNcWRxR3FuamxWdWtuNWNoZVJYTkV5QnJJa1RUdXhGcDZrOVhiZTk?oc=5",
+    "published": "2026-12-09T14:33:55+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "미 달러화 약세에도 엔화 약세… 연준 금리 결정 임박",
+    "source": "www.tmgm.com",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxPeWU4dVdrWk5OXzA3RmhqeDNwTVBhUkFlelBWTU5lUm1KWGdpUUQ0Q1NnRkltUW51bnQ0X1YtakRNZlhBWmpiSTBhNm9vQ2RfbC1oVElKUmlEYXJ1Z2ZFV1k4OEZ5T3NSUV81ekJ0ZGVSRmY0Q01mVUJ0dDhQQnRPRnlUTFVsSTRTendLR3JwOEtsZXhOOFRMLWNqS1JrQV9VbUUzMy1OMUVBT2ZETS1yOVAtU204ZWRlWGpFWDJ4cURhcEw1RXFiZU5neFJMYURDc1E?oc=5",
+    "published": "2026-12-09T12:26:11+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "외환｜미 달러화, FOMC 금리 결정 앞두고 약보합세",
+    "source": "OBC 뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE5OMHpXZlpzZ2JYaG9XNXRhdDJnelB6bldwMDNaUVB6NDZoSFVnNTBwY0ZFbVdsN2dJa3otVWk3TVhuTWVQcm5sOUxuQ1lVdjFqYUVYd2xvVDNPTnpIV1dkVVIwTHJINzc5LUE?oc=5",
+    "published": "2026-12-09T15:09:55+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[사설] 연말 환전 수요 무색한 강달러",
+    "source": "글로벌이코노믹",
+    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZ2xNUFBaUU1tOXBqdldSVGR3VGFmZzUxSTcxd1hEMWpZNjVBaGtBMXBYOUhnQUppUUdJRERUQWZiR3RXaVYwVzJCdTJhVm9vb3dVUmphTjJyWVZRRFNaZDVnYVM1Z09fTUMwYVZsMXRrcnN5bmdvVGhqVnBPZURheQ?oc=5",
+    "published": "2026-12-09T09:01:41+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "연준이 금리 인상 기대에 부응하지 못하면 달러화 가치가 급락할까요?",
+    "source": "Vietnam.vn",
+    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQX1FZTU04aFcwTV9leWQ5OGFUem5JLWZ5cmVEcmpTXzF6T1FRVklQOE9DbVFrVC1TR1JZYU1PaHpaUVR2SXNQb0ZROWtIbVMzYmtZOF9LWk10WWRPRmZocmpFaHdyYWtXbFQtdTlkaXdWel82Tm9PU0RkLVNyUFlDbjl2UUkzTUpTamJ6S1MxUXR4dzA?oc=5",
+    "published": "2026-12-09T06:30:16+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "원·달러 환율, FOMC 경계 심리 속 상승 출발···0.3원↑",
+    "source": "직썰",
+    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBZYk5yYzhVbjhqOUEwaUFXdEZsRFR3QmNfcFZvM3lLSXp0WWdpbnliQVRkYzNVWUU0TkhMQlF1T3lsV09ZT0stdkdYWGZqTG5SMlVUV2RrQ3Q3dVItNG5oLTBpUHVGbWh40gFsQVVfeXFMTXJ2bmE2cXlLSmhDNi00VDdlT1ZOd3VXV042MURlUVppV2pCUXA0WDV3NW95ZzN2WlBKUmZxUVVmU2tiUDBoU3hDYkRhalNkQnhmZDhhVEsxSHBkVkItZDR2Skg1dmltbUNCM1dP?oc=5",
+    "published": "2026-12-09T00:41:29+00:00",
+    "lang": "kr"
+   }
+  ],
+  "rates": [
+   {
+    "title": "미 연준, 기준금리 0.25%p 인상…“내년 인상 2회 전망”",
+    "source": "KBS 뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTFBEcDg0SVFYXy1ZVlBVRGMzMEpGX3lFLXVlMlBMVHRqem5zSVhiZk5ZR3JpeVBQbzNka1dvdEJJVkU1T2h4VGhUUXlTcy1lOGlBakl0NWJ0NndxTWRTdTN5X3J2bHZuZw?oc=5",
+    "published": "2026-12-09T21:03:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[속보] 미국 연준, 기준금리 4.00~4.25%로 0.25%p 인상‥내년 두 차례 추가 인상 시사",
+    "source": "MBC 뉴스",
+    "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFBkWDdwcGpHQ0lMWmhyWnc0S0VPQVctZkJVendrMk02Qkk5RFBUUjJuZXNnZFZrQW5FZzRBbkphbUpHYkZrTnNuSnVrLTFPd3dveXQxMUF6WmVReFdPbnVHa014clJoMkRveWNSS2ltM0prVnpu0gF0QVVfeXFMUHl1TEZVWUxuTWRkMFl3ajVaTWpXUDdrVlVpR0wtaGdtY0hNbC10MUVDakxFUXlZaGYwdFRVV2lUbmhwanBMakRkQURHeExCUlEyWmljUDJndFpUVkhJUElMZnRoSHJVWjlIamhoU3BBRW9ZMUw?oc=5",
+    "published": "2026-12-09T19:09:24+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "美연준, 기준금리 0.25%p 인상…내년 2차례 추가 인상 시사(종합)",
+    "source": "연합뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFByS0VwZW1pVkpkWGlTTjZUVktLamJsNmRHYW9ESm82Wm9mOGdBQjExajFDRmxzV0oxaG9aTUNERllRNWdTV1JULUYxaGlRZF9venNISTdsN1l5UlnSAWBBVV95cUxNRnVyV3lsczh3OTc4ZHo2TVZkeGQ5WTZXN0RTYmtLajBkQUZYSWtnbjFORHdLSmt4eXB3dEVEWjl2ajZ1MHNKSUttU0NlYWNRZ0J6Nmk0QWFCZjlHelJCYnI?oc=5",
+    "published": "2026-12-09T19:38:03+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "美 연준, 트럼프 압박에도 기준금리 또 인상",
+    "source": "연합뉴스TV",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE94YTNPR3Zlb3pPSWVUUWx4dXVxOTVabnNPeTVqVGVrTVJvbHdEN0tSQjJkX09sSzRuVVdNajctcnoxa3VHSnJ2SThWUFpJbE10S3JQOUxwX2JzWXc1RmstdEtlWGJFSTg?oc=5",
+    "published": "2026-12-09T21:01:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "연준, 기준금리 0.25%포인트 인상···내년 두 차례 추가인상 예고",
+    "source": "경향신문",
+    "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9iUTdJd3NwR3l6dVpRWkhrUTctLTJtLWZLUjNFMFRxNTFiRWtuTERNNUVXZDZ1QjM2UWJPSVlFZ3JkZWxDNTRrcnlnQkFsUnhoX3FBVWhmWVdqdw?oc=5",
+    "published": "2026-12-09T19:43:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "美연준, 기준금리 0.25%p 인상…내년 2차례 추가 인상 시사",
+    "source": "중앙일보",
+    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE41WG9DZFpJSkh6cjhhS0EtR3NuM2ZjTXJFWEdSbnZKY1FCUDc3ejhELUxHbTVicnM3a1pfbVJfZ29DcG5hVm9TbFhEYzlyaW9UNlBYQ0tR?oc=5",
+    "published": "2026-12-09T19:53:32+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "美 연준, 기준금리 0.25%p 인상 '4~4.25%'…내년 2회 추가인상 시사",
+    "source": "한국금융신문",
+    "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE12ZHBQUVNXVWRqTk5UX09ISkRDQTZsa3FlUE1oOTdHcVdtZU5nM1JhdnF1eERFXzYyX2F4aU9tRzR3OGdhYmFMVEVybUdwUHR6Uzd0el9mbVpzajRPTFVNWmE0ODhkdlk1dUV1M3oxdVYwdWc5RVlTZkltS1Y?oc=5",
+    "published": "2026-12-09T20:59:09+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "美 내년에도 두 번 더 올릴 듯…한은 금리 3.75% 가나",
+    "source": "PRESS9",
+    "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE9DYzZCYU5yc0owNVpyaWkyaV81anlranFQLWdNU3V4QnpoLTRheEhPWDdpMDlNLU9EcmZGZVlXRTIzVTJUcF9IbE5aanBBcFpHczdrNVc4TDVnX205Z29kbUhJTF8?oc=5",
+    "published": "2026-12-09T21:01:22+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "美 연준 12월 금리 인상 전망 우세…국내 증시·한은 통화정책 영향은",
+    "source": "한양경제",
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFAxVGxlZFB3eWZZNmRhUG55eFp2MFdMcHhoMDBXaUhfUGJLZ1BMTk41dFRLMTg3XzloQzNNTHlEM3BnSWVjbDVMUTJzamxqUmY4UVFIS3hSYVpidWRiSlk0a1hwb09yT3JWYzNkanNVYUtCdw?oc=5",
+    "published": "2026-12-09T13:56:50+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[N2 포커스] 금통위 전후 ETF 거래 보니…'KODEX 코스닥150' 4위 → 2위",
+    "source": "뉴스투데이",
+    "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9uYTJveks0RHJwdWpqY2ZrVVA2cFM0UC1QN0h0S3FqRUxPb3NxVHZxQlZPa3RHb0IweUMwSU5mZDdQQlZ3RjhNam9sVWJLOENMT3hNOWYxRi1ybkdmemc?oc=5",
+    "published": "2026-12-09T20:41:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "기준금리 3.25%로 인상, 주담대 금리 6.5% 넘었다",
+    "source": "네이버페이 머니스토리",
+    "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE1PUHJoTkg2RHFNNnZJVUpseGkxZmVmbmg0b2RCeW1LUGVwQnNxMWRhOU91TkRCX0lnempIQWUzMkEtdjV6Qk5hUWMwN0lacG94eVBGRVVPSjQ?oc=5",
+    "published": "2026-12-09T01:47:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "금리 상승에 투자손익 '뚝'…보험사 자산·부채 관리 '딜레마'",
+    "source": "뉴스1",
+    "link": "https://news.google.com/rss/articles/CBMiYEFVX3lxTFBQRkM5bzBUTG9aRjd2eV96TkltSHBRdG9Wb3NDTlVtdVFPaHpiY2RhQXRndlhBRHl6dGJnU2VoMmdIRzBRQmdVVzRvSVFwS0xoYW9BVHhCSndFMjRQbExiaA?oc=5",
+    "published": "2026-12-09T21:00:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[채권-마감] 제한된 거래량 속 주가 주시…국고 10년 6.7bp↓",
+    "source": "연합인포맥스",
+    "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTE15ZGp5VlZieVlBQmJoeFJjUlFmc1RjX3hkbGJBRHBVN3F5WWJrbkVxRmIyWFBXS0xCTlBoN0ZPSmg1aUw3VHZtM1hRdjhXTlFZMHktNE0wRE5MandheXRfQTBNQk10TXczSTQ0TExmM0U?oc=5",
+    "published": "2026-12-09T09:55:08+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "코스피 하락 속 국고채 금리 혼조…매파 FOMC 경계",
+    "source": "KB Think",
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTFBsb2hZWGhOa25zQmYtV29rN3VodWczRzhPeUF5WjZrTUl0dnFvRXo3OFpXbGxjem9xcEgxWm1qYmRPTERNMVdMRjNvRXVYZVdtR2JxSVRzQkVTZVVfZDNnVThpTTJRbmJ0NkVXdkROYWppdw?oc=5",
+    "published": "2026-12-09T02:04:21+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[채권마감] 20년 금리 7개월만 최저, 한은·재경부발 수급 호재",
+    "source": "이투데이",
+    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1ybTdfbDlZdWNzY3lZSHFXTUJqLXMxY293SEVERjc4VC11Y3FIWTVzNHZ5WVpPYURmZ2JTczBFU0xCMExOaXNSMFpZd3JTcUdDRUlESA?oc=5",
+    "published": "2026-12-09T08:31:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[노현우의 채권분석] 신현송에 머스크까지…딜러들도 바라는 시나리오",
+    "source": "KB Think",
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9SaV9JWS0xWXdXZnpmV01OdUZHcHFDSXpaTnAyZGkzak8wUzAzYTBld0lxSFJwMW4wOE9NcEJDZG5QekozWlJfc3drY1k5OEJ4dVEzbWI4bklWVjg2ZkkwbkFXTFRrb3U0RjB4NXotcXlhdw?oc=5",
+    "published": "2026-12-08T22:54:36+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "미래대응기금 '반짝 기대감'…채권시장은 '안갯속'",
+    "source": "데일리안",
+    "link": "https://news.google.com/rss/articles/CBMirgJBVV95cUxPREF0VVVWcDNOZjhQWG4yWGpCMnRWUG52QzN0REd0QmhCejdOc2lRb1h3QTNORU10S0hscUh2NFY4cElfZTRqVkRxN0JiOUJISEY1d2xRMWtIcjRpdkxnRXpxQ0RiMlF3eWllVHVBMUdKczVHQlFGVWNQTkwxWVF4YzlOQVVnSlVCYzhnNVFpcFpsdHRNWGk1ZUVoWkhTVzRXTjZ2dkNDU2xKYkpsdHdlSzV5cTBVQTcxaG44c0JwNWZER2ZhS3hya0RjbEVqQ0VFdi1ZWVZfTDhhQzhDWU41bVVmMW1FTnhSQXFQbW8xMVR1d0J1YzhzTldkYnhBYk5YSEZrbWg4NmQtd2QxM2J1T3k5OVNFOXpNS3NOU01zTGVUa2dfdEdqUE1pQkJiZw?oc=5",
+    "published": "2026-12-08T22:04:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "FOMC 경계감에도 소프트웨어주 반등…MS 4%·차터 11% 급등에 뉴욕 3대 지수 상승",
+    "source": "콕스뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE8xVlhvOURET1R4QXgzTDgzZEg0aUF3RXNuNFE3Y1R3TUtrSmdjZHdoTldsM0M3VjBSam1SVDJVOEJNN3B4eHBBR0Z3clJuZ2J2Wkg3clVqeDhfRzFQN1REajU0MzFrZVhzUGc?oc=5",
+    "published": "2026-12-09T00:00:33+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "Trump aide Natalie Harp emailed Fed board members to demand interest rate cuts",
+    "source": "CNBC",
+    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5BRUstVHctSk5KTGNkMEpFSGZ4c05kSm5KQUNXSU5Fc3B3X3RyNWRkbDZ0N1g0bWZ2NVdmY19DYjNHa0xROWs2eVlZUVA3Z3hadm1PMTRzRHhXQnJPSkN2NHpBRmtRQl90Q2NDSlNVY1FFMjJOZkd1MXpVYUZoM03SAYQBQVVfeXFMTVhDMy1Uck9JQmpjdmhWUXVINGo5d3ZrbFdPQWE3UHAyaXlTcEc2bTRKanlHNWgzemQwQWZtblFGWXhtSmF0emNqcHpzd042d1dlUE5GOVdSS1pzdDRRdUMwRm1Pall5QlNEQ0JQUjdIbnNkMGF6MjQ0cTNRdWxsNVpxX0VG?oc=5",
+    "published": "2026-12-09T02:55:00+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "U.S. Treasury Yields Fall Ahead of Expected Fed Rate Hike",
+    "source": "WSJ",
+    "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxNdU5VV2diQXRWNmFXUHZZZnZLUEJXU1dKMUlWcVAzUHB4eDlibTNSb0ptdDFvOGI1UjVrejRtMlc0UEM2Z2tGVEpVWGVUYVNWNXVDMUFIRy1nM282MDZnRVp1SE1INHJtSnJmWTh3Q0VZSGtaT3NSbHR4M3UxMFphbV8wUEEyZUk2NXB1Z2JvV2FkV3FtdDJJZ2Z3ckdlb01zM0xjaDYtZVRhQkVueFo4al8xdUVvaXpWX0UyanA5NENyZEVkRGVvUFZvaWpqcGc2bnc?oc=5",
+    "published": "2026-12-09T09:20:00+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Fed unanimously raises rates; Treasury yields pull back",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQYXV0enZIZDVXUW92REREdWRhVXJJSXh1OEtFZ1hlMG1OUUpFUVF1aEhZWHQ1bUQ2WUozWndrM0hLendReTZjLTFyQlpDdHRweGVXOTd4Rk1xVlYzajd0MFdndk9RbFpWZDZFNnVNMlhmQkZkbFJTN3FYOEQ2NE1oZkFEQlhrWnJadzhWZjcyX2l6cFhvOTNEWlpDWEZKSzVpWnc?oc=5",
+    "published": "2026-12-09T21:07:41+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Fed raises rates by quarter percentage point, sees multiple hikes next year",
+    "source": "Reuters",
+    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNa0RHcS00ZkNJeWRWMlpTN1kzUnpYT1U1WHJtLWtmdDVKcEpyVXl0dk1xUllKajVtMjNhbmI1ZGlWX1RIVEpYQmppWGpVaThGaXQ1aEtKVTdnWG1ONDR0UGJfYmhick56NmZXdHd0OTBCbDFLZnU0aS1ZUDZ4OG1PMnFKUjZqMTFzR3oxdU1saU5mOFJZS1cwWnhFd2liVUhtQXBZT3EzQQ?oc=5",
+    "published": "2026-12-09T21:34:05+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "U.S. Treasury Yields Choppy After Fed Rate Hike",
+    "source": "Moomoo",
+    "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxPY2ZiOXk1akh0VmV6SU1rSkdpWDNCTUNON2pRZUdUeU92d0dsTXZqQ2hNSzBOeU0yNmxEOGZqRWdjQ0tJVWFBUGhaU21Wa0JQUGxMM0M1T0pvT3lTMGdibUZLdWNtTlZMZ2pDd0MyN0VvYXJKVmJuSVJnRVJuQzdWa09VeXpvTE9qQXNWTEk0QkhUMnc?oc=5",
+    "published": "2026-12-09T21:05:53+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "The Fed is poised to hike interest rates as Trump ramps up pressure for a cut",
+    "source": "NBC News",
+    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNQi16NEhEbktQSjFHNmcwRVdPOVUzTUpaMzRKcE9JY1hTX1pfZUpIODVNdWJQWURYaDRzTFZXenNtQWNTeWM3QXplT3Jrdlo1RE5MQnNqN0xEY1VJYTRlU1pwaDNvZXpLMURqdS0tTzgwQl9rVUFLYzI1ckEyVXQyVzRwY2tzcXRXYjZiSzRndHdWdVFQa3FuV2pVUC0tdk0?oc=5",
+    "published": "2026-12-09T13:58:00+00:00",
+    "lang": "us"
+   }
+  ],
+  "oil": [
+   {
+    "title": "[속보] 국제유가, 美 원유 재고 급증에 하락⋯WTI 0.34%↓",
+    "source": "이투데이",
+    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTFByRmNTczNRNDBEcE1zTWFud0QxRENjUk5zMmpJc3VnZFVPQWR5RFJRUEdvX1pQUHFLVWxBTzROdTZGbWV6TFdpald1Q3A2RXBCYl9PMw?oc=5",
+    "published": "2026-12-09T21:04:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "美 원유 생산 4년 연속 사상 최대 전망…내년 브렌트유 85달러 예상",
+    "source": "글로벌이코노믹",
+    "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPTjZSM1NXYlR2M19UdkFoMHlHWDhraUxTUmhUd3dmUW1hekl1WUYyZjl3SWlqbU15SkxaRUZYSFRDdEo0alozcWt2M3FjLWlEODMxSTFfb0lOVW15WF9qejV5MFRhRFhsaFZrN2F5dHRXQ0JwbkRkemMyamJWajFiQUFn?oc=5",
+    "published": "2026-12-09T17:00:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[분석] 호르무즈 LNG 운반선·유조선 피격…국제유가 반등·천연가스 공급 불안 확대",
+    "source": "에너지데일리",
+    "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE1TRXd0T2twQ0ZZVG5pWWJWT1FsV2FycDhfYXRGUHR0R1M4TU9FM0RGbFRISkJmR3RiWXJDSDdiTDZtcThKX1BRcVhIV3lheldINlJsQ1ZWTno2T0EwVk8tMTZMQkFzbjFaWUVzMVBkUHc5QQ?oc=5",
+    "published": "2026-12-09T04:26:40+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "모건스탠리, 내년 1분기 브렌트유 가격 전망치 100→95弗로 하향",
+    "source": "블루밍비트",
+    "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE5HR3B1YXhVOHNYOWlnTnNfeVAzblhORG1WNmpsMEZXbHRhSFNCbG41NVo1SnExaENFTTA0QnBQZ3BZdDZBS3BCYUxHQ1Y4Y3VX?oc=5",
+    "published": "2026-12-09T11:25:09+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "모간스탠리, 내년 1분기 브렌트유 전망치 '100달러→ 95달러' 하향",
+    "source": "뉴스핌",
+    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTE9uZC05eHViS1JVWnMxWE5lZUlScDI2eG05YmY3bnM5eXB4alJqTzI4MHZHVG9NZ3JId1NIMXJSMWFXSlRVU0RoR01UcjRWb3U0VUFZRFU5aUxnSk9R?oc=5",
+    "published": "2026-12-09T05:53:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "美 이란산 석유 운송 제재에 브렌트유·WTI 가격 상승",
+    "source": "이투뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTFBoa2V4UzNqWUJscVRRWl8zYjhvVThscTMzM1FPUFhCZ1ZPOWh5RTlrTDY2cFJOVVdxeGc1WWRtSWRDdml2aGk0aHgwdUdJcldVRzJhSjBuSjdyQUdlT1FfQVgydm45TkHSAWtBVV95cUxPTHQ0YnhqaUdXRHdocU83RDRtWnFoLXR3TWljTk1fUklaWkU3V2kzQ3Y4TkE1QjRQajEtWGNLRGJWMkVHUWhITjNkTUNRZDZHaUU2Qkg1SkR4NllkRk9xOVRGdjAxaUVvSXZ3RQ?oc=5",
+    "published": "2026-12-09T01:47:40+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "Oil Rises Despite Growing Supply Buffer Against Middle East Disruptions",
+    "source": "WSJ",
+    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOckJjSE5rQ2p3VFQ4RURQLW1ISVRjdHZmaXhBM0JVUUQwZm5zY2twQlppSDByWEZfVkttTEt1WFdfb1VIU0hNWG1GTEp3SnhtMlNDdEIzLVpxWXBoa2VsOEljVzBYcUlUM3lmcVU1WXpmX2JrclF4QVE3TDZfOFBXa2pPSEFiSXFYdkFiaVV3cVB1aENXblhOaThoMkxMUTdxNTktOXZTXzhyRXZSLVE?oc=5",
+    "published": "2026-12-09T06:40:17+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Current price of oil as of December 9, 2026",
+    "source": "Fortune",
+    "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTE9ETEdrLXBFbk5sNzdnVVdEblgyR1JJMzF0cm12Y2Itd3NwVWRLeFB3VHUzR1M1ZHNlRUM4a0dGWEtmRS1iUjZObFNjQXExYUwtWGFvOFBvVjJkX0tTZ2hFNGVR?oc=5",
+    "published": "2026-12-09T12:45:00+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Oil falls on larger-than-expected build in US crude stockpiles",
+    "source": "Reuters",
+    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNZndrLXIzbmtIUEwzMjNsdzZmbUtfeFAxYjZZNDE5WUcyRHF0TU82QU9fVHpnZWctM0dORjhGemVWSW1jOFh0UkdHbHlxUWxuSVRjTWgtay04WWxFUFowVnZsa0NaN1pWUzcxbzhIZlY2ekw4X0xfZGdweFBZTmNsQ1dLbTFYVXdsQjZvNmFVYlNsNmpuVHdMRWlNZFoyWjA?oc=5",
+    "published": "2026-12-09T18:46:32+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Oil Prices Hold Steady as Middle East Supply Threats Offset Larger-Than-Expected U.S. Inventory Builds",
+    "source": "EnergyNow.com",
+    "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZEZ6dHNJZ0JQc3BYRzVHOHhOLWZobGwyNnMxa1JGUUVzUy1aZjdaSEpmWHhfWTNVVzNsWlVYU2RrMGF1OXBaajBQRXN3VjZPYU5zSWczNG9takNjSUZ4SG9QZm45b2VmQTRVN0lOXzdzOWd4U19hdjNlWjBWQjhyVGphRzl0YUtYQzlmanB0UW9ILUNXZVB5X3cwS2FaZElMbDBjd2tha1NfRnRzcG5mLVJnR0lYQ0hra1ZqTGM2RmhtWUd6RFp5VUR6N0c?oc=5",
+    "published": "2026-12-09T11:29:00+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Why Oil Prices Could Fall Below $90 a Barrel in 2027",
+    "source": "Caspian Post",
+    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxQRlRnUzNERTl3UHNzZ3Q2eE8wMkZ5S0kzX0hfbHpYb2hMMVpQN3VxVjRTNHcxRXhEOVpBbGVlY3lDR3gwYVRoZDFnTlVfLVpJLTZtVlR5WVVXUEV6eWZjNG1DSlNwWE9Ibld4VmEyUG00bExvZEJZdjZoVWhPYzBaX3ZMQ0JpMktXM2c?oc=5",
+    "published": "2026-12-09T20:45:11+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "U.S. Oil Inventories Climb Again",
+    "source": "Crude Oil Prices Today | OilPrice.com",
+    "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE55eS05ZDJ6d0FRRldnY1F4UEV0YlY4cmE2NG01Y1FKX2luQUl0SUpVSEV4MUhYc01vMXNrT0YwVDFHeTVuV0o3OHhTZVpMUFFMMGx3cEpXbE92MkF3Qkh0c1FUZFFlOXU5S1FUNU51NUFKM3hUck1QaTgzWTZUQdIBgwFBVV95cUxOd1F1eEV0ZHFtZDNPdzlhRFhZV3NtbUkyZHM3SXNSdkg0ci1YNmE2VDBINjJidmlJdTFvV2dOazJVaUU5MzBNNGJZdHdLT2Q4SnFsai1CNXd6SV83LXlNTm9fOHlTRU1id2JKYTd2RllMSmhNMWZUNmZxMVcyQk1jSVAyUQ?oc=5",
+    "published": "2026-12-09T15:44:00+00:00",
+    "lang": "us"
+   }
+  ],
+  "gold": [
+   {
+    "title": "오늘 금시세(금값) 다시 하락세... 국제 금가격은 올랐는데 대체 왜?",
+    "source": "위키트리",
+    "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBURHY5cEJobFFDNm9HWWItTE83WVNWNktlVTZKbDdnZ0NfY2gyWjBJYjlyZ2hhSlJQcHdwU1JSV1JpLU85RHFwLUF1SFdkb2F1XzNrbVJ3?oc=5",
+    "published": "2026-12-09T05:27:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[금 시세] 국제시세 하락세… 중동전쟁·위안화 절하 등 변수 주목",
+    "source": "센머니",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE92QTBxczZuRkdjQkZDZ3d6SlhBYWltXzBpTi1reTNEWmhCYXg3NFNwX1phZFdxYVFzUnVCX1dDQXY0ZkRnMlJORU9PbE55MTltYU1PTDVDcmcwSDNPeC1xejlhbGkxRkxZb3RzeA?oc=5",
+    "published": "2026-12-09T03:00:47+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "금(금값, 금시세) 18K 14K 팔 때 얼마?…영향 미칠 변수는",
+    "source": "CBC뉴스",
+    "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBWZ1BGck5GalZTOFNBLUFUMnlLWTNqa2R5QjZJcHhBSTUtOEJDVmVrYXpFeHVVbUtjWDZVZkpkOXZpMV9zQmVVS2g0R2tJbXFFYnItT3lFVGQwUFVtM2taTXh6ZVplSm1l?oc=5",
+    "published": "2026-12-09T15:00:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "숨 고른 국제 금값…국내 금시세는?",
+    "source": "이투데이",
+    "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1LR1NmcFI2VV9ZeTFfNGVaVFI4MFlQR1oyNjcwM3cwb0R6VWJfLVFZRldVeElHd3FBRnc0aWRya0tSUjIzbkNFOTl4cHF6cFA0Q0ZxOA?oc=5",
+    "published": "2026-12-08T22:52:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[오늘 금시세]美 올해 마지막 금리 결정 앞두고 금값 ‘주춤’",
+    "source": "남도일보",
+    "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE5MaXgwUmdPeDlsdWFhRnNpdlJkSExGbjdpNTVwQ0FKdWpvS3ZiS2dGNWZhdmdOa1ItVGYxWktrU0JNX3JEY2xXV2ZOSWRzdnNNXzFjNllWczlURTVQWnh6aXEwRXNndi1MdC1qYtIBcEFVX3lxTFBMdl9CNG9PSl9aYnpOVWJkbGRNLUpDd1Itb0hQWTd4OXVYZnBmaWJmeTNvTkhEZlU3VmFEckpoOU16RlROOW11N09jaFB2QmdaSndkNUMyZ3RIcGJ3enotWi1MVXlBOGhvWHI4d1JqVXY?oc=5",
+    "published": "2026-12-09T00:14:00+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "[오늘 금시세] 12월 9일 순금 1돈 얼마?",
+    "source": "금강일보",
+    "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBsMThkV0hMU0I4VUl1dzdNbHA3NDVnMG5jdU9GcTl2aWF6bnhYZGxha2hXUlB0N1FYc2RlTUlUWGswMzVPczAwa0h0UlRsUzdZWHVCc1lNNEJaQWRuRmk5ZHJuNVpMRC1SZ0E?oc=5",
+    "published": "2026-12-09T02:02:18+00:00",
+    "lang": "kr"
+   },
+   {
+    "title": "Gold prices hit with wave of selling as Fed raises rates signals two more hikes in 2027",
+    "source": "Kitco",
+    "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM25MNExRckVWNGdGVnBuRUNFM2R6Wmo4cmJFNXFJZndqVXVELWd0ZExjckNrRkMyc2p6THh1Y0U3MUlwZFM3bmV6WXdKNmdmLVRtd2MzV0dtQkpmcTZSc0dVV2pLemNUQlZwdGdXNmxXejF5dkc0c0k3dnR2TVpTUzJmSlFnZXp6WVVkTTdlLVQta0hhZlRGXzUwRTNfeVIzQXJXX3NGWC1SOGhTVy0yRlhoTmdQbWhOdXFv?oc=5",
+    "published": "2026-12-09T19:11:23+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Gold turns negative as Fed hikes rates, signals more increases in 2027",
+    "source": "Reuters",
+    "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPdDZnZV9vOHJ6R3l6NXlzZXIwU0dXd2xxRlJWb3MtUDcxWXp6Z1RXck9mUS1kZmJFbXlxcTQ1WDBCR2g4MWVLTEhLajd6aTlOLWd2dk5kZnd6dVdtZ0pDNkhpNk1IcE9pN1NHZ3JzdXJIZFotTnU2Sjk4c0NweTBRa1RkQzFiLXZrbkRoWkowSGs?oc=5",
+    "published": "2026-12-09T19:46:48+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Fed Could Trigger Gold Price Rally Even If Interest Rates Rise, Analysts Say",
+    "source": "Forbes",
+    "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNRGFWSEFwd3hRdHZtaEFhVjVHQWVnTkkyZnB0U2kyMm5FZHQ4Yk1kenVxai1SVmxOQXlObDJOME5lMHVTYmszeldJZC1mMnJ2LTI5a0dmY0gzRkxhYW5XdnVMcG9JMk9oMkVjRHJvcUpJNXM0Yml1ekE1YWdtTUp0UWlxZEtJTlNBZG0yTUJHN05MaTI4MUNrMTd4SXdIbnJRTnlpOUtDTnN3QQ?oc=5",
+    "published": "2026-12-09T15:40:02+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Gold Gains Ahead Of Fed Rate Decision — Strategist Says It’s Making Him ‘A Little Nervous’",
+    "source": "Yahoo Finance",
+    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPUTJUVThJZndjaFdBNS11b0xxZlVFNW43ZlFkZWZVTWUyWFhoMkNOWEl4NnB5Ulh5dWVPRzRQWXBQeHl2WkJ5d0lEcmNSc3hmbnlua1ZWbVlqUzEzaHh3ZFd4Y3FBNXI3YkNMeUZwN1JTMTNINWF0WnRlNDc1SjlVZUJzc1BUTkxGNTJNc05jdGZRbVVha0hHQXExdw?oc=5",
+    "published": "2026-12-09T17:31:51+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Gold Price Today on December 09, 2026",
+    "source": "USA Today",
+    "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNZnpQUF9tUGdJVFA3ci0tVWxic1Z2eW9rVHhtVEN2WGF0QjhYaFFCbjBmTkpEUGNuQmRPc2JlMHBUN182RXFjUzA5OTVDZ0E4bXFYdVdoQUlCOFg3MjdBamt6a1A4R1k5ZkI5dTh3TVpMRmJSUzZLclZVTUpyc1FJZXZ0Vm9YeGVqQWxjSTFrTmNrQmNXRUQzeWdlVjk5RkowUDlz?oc=5",
+    "published": "2026-12-09T21:04:00+00:00",
+    "lang": "us"
+   },
+   {
+    "title": "Gold Price Forecast: Gold Rebounds as Treasury Yields Ease",
+    "source": "FXEmpire",
+    "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUVdjb1RpWF9uREEya0hOVUx6VHhfRnJxWVlxMEpERjhIY25yQU9YbDdabEhESGtZVUZ2NGJVWWtnRDVadENvMHo1X1RDRGJyN0hmUjRBbi1zNERXZjFuY3Fud3ZRUDltMHAyODNVWjJpTTlkWloyZ0QtSjk5NmNIN1hRS0d0YkZHVmt5Y19TVWpwSHRCUGVLel9HYlh2dUttOWdtV21lNDZuenFH?oc=5",
+    "published": "2026-12-09T19:37:44+00:00",
+    "lang": "us"
+   }
+  ]
+ }
+}
