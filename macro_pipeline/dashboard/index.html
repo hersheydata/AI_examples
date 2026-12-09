@@ -1,12 +1,39 @@
 <meta name="dash-one-writer">
-<meta name="dash-form" content="dashboard">
+<meta name="dash-form" content="freeform">
 <link rel="stylesheet" href="style.css">
 <div class="mt">
   <header class="mt-head">
     <h1 class="mt-title" id="title">Daily Macro Tracker</h1>
+    <nav class="mt-pages" role="tablist" aria-label="페이지">
+      <button type="button" role="tab" data-page="report" aria-selected="true">요약 리포트</button>
+      <button type="button" role="tab" data-page="dashboard" aria-selected="false">대시보드</button>
+    </nav>
+  </header>
+
+  <section class="mt-page" id="report" aria-label="요약 리포트">
+    <article class="mt-article" data-read lang="ko">
+      <p class="mt-eyebrow">매크로 데일리 노트 · <span data-draw="txt" data-source="article" data-field="as_of" data-row="0">—</span></p>
+      <h2 class="mt-art-title" id="report-title" data-draw="txt" data-source="article" data-field="text" data-where="id=title">—</h2>
+      <p class="mt-art-dek" data-draw="txt" data-source="article" data-field="text" data-where="id=dek">—</p>
+      <dl class="mt-glance" id="glance" aria-label="한눈에 보기: 최신 값과 1주 변화">
+        <div class="mt-glance-item"><dt>USD/KRW</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=usdkrw" data-digits="1">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=usdkrw">—</dd></div>
+        <div class="mt-glance-item"><dt>달러인덱스</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=dxy" data-digits="2">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=dxy">—</dd></div>
+        <div class="mt-glance-item"><dt>미국채 10년</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=ust_10y" data-digits="2" data-unit="%">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=ust_10y">—</dd></div>
+        <div class="mt-glance-item"><dt>10Y-2Y 금리차</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=spread_10y_2y" data-digits="0" data-unit="bp">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=spread_10y_2y">—</dd></div>
+        <div class="mt-glance-item"><dt>WTI ($/bbl)</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=wti" data-digits="2">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=wti">—</dd></div>
+        <div class="mt-glance-item"><dt>금 ($/oz)</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=gold" data-digits="1">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=gold">—</dd></div>
+      </dl>
+      <p class="mt-note">한눈에 보기의 증감은 1주 전 대비입니다. 금리와 금리차는 bp, 나머지는 %.</p>
+      <div class="mt-art-body" id="report-body" data-draw="art-body" data-source="article"></div>
+      <p class="mt-note mt-art-foot">이 글은 Claude가 매일 아침 수집된 데이터와 뉴스 헤드라인만 읽고 씁니다. '필자 해석'이라고 적은 부분은 의견이며, 수치의 출처와 세부 표·차트는 대시보드 탭에 있습니다.</p>
+    </article>
+  </section>
+
+  <section class="mt-page mt-dash" id="dashboard" aria-label="대시보드" hidden>
+  <div class="mt-head">
     <p class="mt-lede"><span data-draw="txt" data-source="meta" data-field="as_of" data-row="0">—</span> 기준 · USD/KRW <b data-draw="num" data-source="kpis" data-field="value" data-where="key=usdkrw" data-digits="1">—</b> (<span class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=usdkrw">—</span>) · 미국채 10년 <b data-draw="num" data-source="kpis" data-field="value" data-where="key=ust_10y" data-unit="%">—</b> (<span class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=ust_10y">—</span>) · WTI <b data-draw="num" data-source="kpis" data-field="value" data-where="key=wti">—</b> (<span class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=wti">—</span>) · 금 <b data-draw="num" data-source="kpis" data-field="value" data-where="key=gold" data-digits="1">—</b> (<span class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=gold">—</span>). 괄호 안은 전일 대비.</p>
     <p class="mt-note" id="mt-err" hidden>오늘 수집에 실패한 소스: <span data-draw="txt" data-source="meta" data-field="errors" data-row="0">—</span> — 해당 지표는 직전 수집값입니다.</p>
-  </header>
+  </div>
 
   <section class="mt-card mt-brief" id="brief">
     <div class="mt-card-head">
@@ -123,6 +150,7 @@
       <thead><tr><th data-field="label">자산</th><th data-field="value">종가</th><th data-field="chg_1d">1D</th><th data-field="chg_1w">1W</th><th data-field="chg_1m">1M</th><th data-field="chg_ytd">YTD</th><th data-field="chg_1y">1Y</th></tr></thead>
       <tbody data-draw="kpi-rows" data-section="gold"></tbody>
     </table></div>
+  </section>
   </section>
 </div>
 <script src="app.js"></script>

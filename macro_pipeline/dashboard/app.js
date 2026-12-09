@@ -8,6 +8,7 @@ dash.loader('curve', {description: '파일의 curve 키: 미국 국채 수익률
 dash.loader('history', {description: '파일의 history 키: 최근 1년 일별 값', fn: ({answer}) => answer.history});
 dash.loader('news', {description: '파일의 news 키: 섹션별 헤드라인', fn: ({answer}) => answer.news});
 dash.loader('brief', {description: '파일의 brief 키: 헤드라인 요약', fn: ({answer}) => answer.brief});
+dash.loader('article', {description: '파일의 article 키: 요약 리포트 본문 (제목·리드·소제목·문단 순서대로)', fn: ({answer}) => answer.article || []});
 
 dash.calc('rebased', {
   title: 'Rebase 100 (1년 전 = 100)',
@@ -139,6 +140,51 @@ document.querySelectorAll('[data-range]').forEach((btn) => btn.addEventListener(
 dash.onData(() => {
   const meta = rows('meta');
   document.querySelectorAll('#mt-err').forEach((p) => { p.hidden = !(meta && meta[0] && meta[0].errors); });
+});
+
+// ---- report (narrative article) -------------------------------------------
+dash.draw('art-body', (el) => {
+  const data = rows('article');
+  const body = data ? data.filter((r) => r.kind === 'h2' || r.kind === 'p') : [];
+  if (!body.length) {
+    const p = document.createElement('p');
+    p.className = 'mt-note';
+    p.textContent = data ? '오늘 작성된 요약 리포트가 없습니다. 대시보드 탭에서 수치를 확인하세요.' : stateWord('article');
+    el.classList.toggle('dash-skeleton', dash.data('article').status === 'loading');
+    return el.replaceChildren(p);
+  }
+  el.classList.remove('dash-skeleton');
+  el.replaceChildren(...body.map((r) => {
+    const node = document.createElement(r.kind === 'h2' ? 'h3' : 'p');
+    node.className = r.kind === 'h2' ? 'mt-art-h' : 'mt-art-p';
+    node.textContent = r.text;
+    Object.assign(node.dataset, {source: 'article', field: 'text', where: `id=${encodeURIComponent(r.id)}`});
+    return node;
+  }));
+});
+
+// ---- pages: 요약 리포트 / 대시보드 ------------------------------------------
+const showPage = (name, link = true) => {
+  document.querySelectorAll('[data-page]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.page === name)));
+  document.querySelectorAll('.mt-page').forEach((sec) => { sec.hidden = sec.id !== name; });
+  if (link) dash.setLink(name);
+};
+document.querySelectorAll('[data-page]').forEach((btn) => btn.addEventListener('click', () => showPage(btn.dataset.page)));
+{
+  const hash = decodeURIComponent(location.hash.slice(1));
+  const target = hash && document.getElementById(hash);
+  if (target && target.closest('#dashboard')) showPage('dashboard', false);
+}
+let printOpen = null;
+window.addEventListener('beforeprint', () => {
+  if (printOpen) return;
+  printOpen = [...document.querySelectorAll('.mt-page')].filter((sec) => !sec.hidden).map((sec) => sec.id);
+  document.querySelectorAll('.mt-page').forEach((sec) => { sec.hidden = false; });
+});
+window.addEventListener('afterprint', () => {
+  if (!printOpen) return;
+  document.querySelectorAll('.mt-page').forEach((sec) => { sec.hidden = !printOpen.includes(sec.id); });
+  printOpen = null;
 });
 
 // ---- charts ---------------------------------------------------------------

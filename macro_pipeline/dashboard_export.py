@@ -1,6 +1,6 @@
 """Build the data file behind the daily dashboard.
 
-    python -m macro_pipeline.dashboard_export [--date YYYY-MM-DD] [--out path]
+    python -m macro_pipeline.dashboard_export [--date YYYY-MM-DD] [--out path] [--article-only]
 
 Reads the latest daily snapshots (falling back to an older one per source when
 today's fetch failed), adds one year of daily history for the charts, and the
@@ -9,6 +9,12 @@ whose top-level keys are the dashboard's datasets, each a list of flat rows.
 
 The brief file is written by whoever runs the daily job (it is a reading of
 the headlines, not data): ``{"top": ["...", ...], "price": ["..."], ...}``.
+
+The article file ``data/article/<date>.json`` is the narrative summary shown on
+the dashboard's "요약 리포트" tab, also written by the daily job after reading
+``dashboard.json``: ``{"title": "...", "dek": "...", "sections":
+[{"heading": "...", "paragraphs": ["...", ...]}, ...]}``. ``--article-only``
+re-reads it into an existing ``dashboard.json`` without fetching anything.
 """
 
 from __future__ import annotations
@@ -23,6 +29,7 @@ from .collect import today_kst
 from .report import latest, load_snapshots, merged_news
 
 BRIEF_DIR = config.ROOT / "data" / "brief"
+ARTICLE_DIR = config.ROOT / "data" / "article"
 DEFAULT_OUT = config.ROOT / "data" / "dashboard.json"
 HISTORY_DAYS = 370
 HISTORY_KEYS = ["usdkrw", "dxy", "wti", "brent", "gold", "tlt", "ief"]
@@ -129,6 +136,32 @@ def brief_rows(day: date) -> list:
     return []
 
 
+def article_rows(day: date) -> list:
+    """Latest narrative article within the last 3 days, as ordered rows [{id, kind, text, as_of}].
+
+    kind is title, dek, h2 or p; rows keep the reading order.
+    """
+    for i in range(3):
+        d = day - timedelta(days=i)
+        path = ARTICLE_DIR / f"{d.isoformat()}.json"
+        if not path.exists():
+            continue
+        art = json.loads(path.read_text(encoding="utf-8"))
+        rows = [{"id": "title", "kind": "title", "text": art["title"], "as_of": d.isoformat()}]
+        if art.get("dek"):
+            rows.append({"id": "dek", "kind": "dek", "text": art["dek"], "as_of": d.isoformat()})
+        for s, sec in enumerate(art.get("sections", []), 1):
+            if sec.get("heading"):
+                rows.append({"id": f"s{s}", "kind": "h2", "text": sec["heading"], "as_of": d.isoformat()})
+            paras = sec.get("paragraphs") or []
+            if isinstance(paras, str):
+                paras = [p for p in paras.split("\n\n") if p.strip()]
+            rows += [{"id": f"s{s}-p{n}", "kind": "p", "text": text, "as_of": d.isoformat()}
+                     for n, text in enumerate(paras, 1)]
+        return rows
+    return []
+
+
 def build(day: date) -> dict:
     snaps = load_snapshots(day)
     if not snaps:
@@ -179,6 +212,7 @@ def build(day: date) -> dict:
         "history": history_rows(day),
         "news": news,
         "brief": brief_rows(day),
+        "article": article_rows(day),
     }
 
 
@@ -186,9 +220,16 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--date", help="date (KST), default today")
     parser.add_argument("--out", default=str(DEFAULT_OUT))
+    parser.add_argument("--article-only", action="store_true",
+                        help="only refresh the article key of an existing output file (no network)")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else today_kst()
-    data = build(day)
+    if args.article_only:
+        with open(args.out, encoding="utf-8") as fh:
+            data = json.load(fh)
+        data["article"] = article_rows(day)
+    else:
+        data = build(day)
     with open(args.out, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
     print(f"wrote {args.out}: " + ", ".join(f"{k}={len(v)}" for k, v in data.items()))

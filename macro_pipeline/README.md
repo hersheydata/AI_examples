@@ -39,13 +39,19 @@ python -m macro_pipeline.report --commentary commentary.json
 ```bash
 # 스냅샷(+ data/brief/<날짜>.json 요약) -> data/dashboard.json
 python -m macro_pipeline.dashboard_export
+# data/article/<날짜>.json 을 쓴 뒤, 네트워크 없이 article 키만 다시 넣기
+python -m macro_pipeline.dashboard_export --article-only
 ```
 
 - `dashboard/` (`index.html`, `style.css`, `app.js`): Claude 아티팩트 "Daily Macro Tracker"의
-  화면 파일. 데이터는 `dashboard.json` 하나를 첨부 파일로 올려 9개 데이터셋
-  (`meta, kpis, macro, policy, futures, curve, history, news, brief`)이 나눠 읽는다.
+  화면 파일. "요약 리포트"(기본으로 열림)와 "대시보드" 두 탭으로 나뉜다. 데이터는
+  `dashboard.json` 하나를 첨부 파일로 올려 10개 데이터셋
+  (`meta, kpis, macro, policy, futures, curve, history, news, brief, article`)이 나눠 읽는다.
 - `data/brief/<날짜>.json`: 주요 뉴스 요약. 키는 `top, price, employment, fx, rates, oil, gold`,
   값은 불릿 문자열 목록. 수집된 헤드라인을 읽고 Claude가 작성한다.
+- `data/article/<날짜>.json`: "요약 리포트" 탭의 서술형 글.
+  `{"title", "dek", "sections": [{"heading", "paragraphs": [...]}]}`. `dashboard.json`의 수치와
+  헤드라인만 근거로 Claude가 사람이 쓴 칼럼처럼 작성하고, 해석에는 '(필자 해석)'을 붙인다.
 - `design_system/`: 대시보드 UI의 디자인 시스템 원본 (`tokens.json`, `components/bundle.css`,
   컴포넌트별 `preview.html` = 스토리, `README.md` = 가이드). 아티팩트
   "Macro Tracker Design System"에 같은 파일이 게시돼 있다.
@@ -73,6 +79,7 @@ Claude Code 예약 작업 "Daily Macro Dashboard"가 매일 06:47 KST에 이 저
 있는 세션을 깨워 실행한다.
 
 1. 매일: `collect` -> 헤드라인 요약(`data/brief`) 작성 -> `dashboard_export` ->
+   요약 리포트(`data/article`) 작성 -> `dashboard_export --article-only` ->
    대시보드 아티팩트의 데이터 파일 교체 -> 이 브랜치에 커밋·푸시
 2. 월요일: 웹 검색으로 코멘터리(한국 PPI 등 API 미제공 지표, 최신 발표치, 주간 일정
    포함)를 작성해 `report`를 실행하고 `Weekly Macro Tracker_YYMMDD` Google Doc으로 발행
