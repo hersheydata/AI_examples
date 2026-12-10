@@ -52,6 +52,11 @@ python -m macro_pipeline.dashboard_export --article-only
 - `data/article/<날짜>.json`: "요약 리포트" 탭의 서술형 글.
   `{"title", "dek", "sections": [{"heading", "paragraphs": [...]}]}`. `dashboard.json`의 수치와
   헤드라인만 근거로 Claude가 사람이 쓴 칼럼처럼 작성하고, 해석에는 '(필자 해석)'을 붙인다.
+- `data/tech/<날짜>.json`: "테크 트렌드" 탭. `python -m macro_pipeline.tech_news` 가 만든다.
+  TechCrunch 토픽을 13개 기술 분야(MECE)와 3개 렌즈(기업·비즈니스 이벤트·정책)로 정리한 스키마,
+  분야별 최근 7일 최신 기사 3건. 한 기사는 한 분야에만 들어간다(구체적 분야 우선, AI는 마지막).
+  `title_ko`(한국어 제목)는 비어 있으면 Claude가 채운다. 소스는 TechCrunch RSS, 접속이 막히면
+  Google News `site:techcrunch.com` 으로 대체한다.
 - `design_system/`: 대시보드 UI의 디자인 시스템 원본 (`tokens.json`, `components/bundle.css`,
   컴포넌트별 `preview.html` = 스토리, `README.md` = 가이드). 아티팩트
   "Macro Tracker Design System"에 같은 파일이 게시돼 있다.
@@ -79,7 +84,8 @@ Claude Code 예약 작업 "Daily Macro Dashboard"가 매일 06:47 KST에 이 저
 있는 세션을 깨워 실행한다.
 
 1. 매일: `collect` -> 헤드라인 요약(`data/brief`) 작성 -> `dashboard_export` ->
-   요약 리포트(`data/article`) 작성 -> `dashboard_export --article-only` ->
+   요약 리포트(`data/article`) 작성 -> `tech_news` 후 한국어 제목 채우기 ->
+   `dashboard_export --article-only` ->
    대시보드 아티팩트의 데이터 파일 교체 -> 이 브랜치에 커밋·푸시
 2. 월요일: 웹 검색으로 코멘터리(한국 PPI 등 API 미제공 지표, 최신 발표치, 주간 일정
    포함)를 작성해 `report`를 실행하고 `Weekly Macro Tracker_YYMMDD` Google Doc으로 발행
@@ -92,4 +98,4 @@ Claude Code 예약 작업 "Daily Macro Dashboard"가 매일 06:47 KST에 이 저
 - CME FedWatch 확률 자체는 수집하지 않고, 연방기금선물 내재금리로 대신한다.
 - 실행 환경의 네트워크 허용 목록에 다음 호스트가 필요하다:
   `query1.finance.yahoo.com`, `api.bls.gov`, `home.treasury.gov`, `sdmx.oecd.org`,
-  `stats.bis.org`, `news.google.com`.
+  `stats.bis.org`, `news.google.com`, (테크 트렌드를 TechCrunch에서 직접 받으려면) `techcrunch.com`.

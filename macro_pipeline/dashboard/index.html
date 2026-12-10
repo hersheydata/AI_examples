@@ -7,6 +7,7 @@
     <nav class="mt-pages" role="tablist" aria-label="페이지">
       <button type="button" role="tab" data-page="report" aria-selected="true">요약 리포트</button>
       <button type="button" role="tab" data-page="dashboard" aria-selected="false">대시보드</button>
+      <button type="button" role="tab" data-page="tech" aria-selected="false">테크 트렌드</button>
     </nav>
   </header>
 
@@ -151,6 +152,21 @@
       <tbody data-draw="kpi-rows" data-section="gold"></tbody>
     </table></div>
   </section>
+  </section>
+  <section class="mt-page mt-tech" id="tech" aria-label="테크 트렌드" hidden>
+    <div class="mt-head">
+      <h2 class="mt-h2">TechCrunch 기술 분야별 트렌드</h2>
+      <p class="mt-lede">TechCrunch가 다루는 주제를 서로 겹치지 않고 빠짐없이(MECE) 13개 기술 분야로 나누고, 분야마다 최근 기사 3건을 골랐습니다. 기준일 <span data-draw="txt" data-source="tech_news" data-field="as_of" data-row="0">—</span>.</p>
+    </div>
+    <div class="mt-tech-grid" id="tech-grid" data-draw="tech-grid" data-source="tech_schema tech_news"></div>
+    <details class="mt-card mt-tech-schema" id="tech-schema">
+      <summary class="mt-h3">분류 기준 보기: MECE 스키마</summary>
+      <p class="mt-note">TechCrunch의 토픽 메뉴에는 기술 분야(AI, 우주 등), 기업(Google, Meta 등), 비즈니스 이벤트(투자, 감원 등)가 섞여 있습니다. 이 중 기술 분야만 서로 배타적인 분류가 되므로 13개 분야로 나누고, 기업·비즈니스 이벤트·정책은 분야가 아닌 '렌즈'로 기사에 태그만 붙였습니다. 한 기사는 한 분야에만 들어갑니다. 여러 토픽이 붙은 기사는 더 구체적인 분야가 먼저 가져가고, AI 분야에는 다른 산업에 AI를 쓴 이야기가 아니라 AI 자체에 관한 기사만 남깁니다. '트렌딩'은 TechCrunch가 분야별 인기 순위를 공개하지 않아, 각 분야 피드의 최근 7일 최신 기사로 정했습니다.</p>
+      <div class="mt-scroll"><table class="mt-table mt-tech-table" data-source="tech_schema" data-row-key="id">
+        <thead><tr><th data-field="name_ko">분야 · 렌즈</th><th data-field="scope">범위</th><th data-field="tc_topics">TechCrunch 토픽</th></tr></thead>
+        <tbody data-draw="tech-schema-rows"></tbody>
+      </table></div>
+    </details>
   </section>
 </div>
 <script src="app.js"></script>

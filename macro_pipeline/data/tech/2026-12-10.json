@@ -1,0 +1,543 @@
+{
+ "as_of": "2026-12-10",
+ "source": "TechCrunch 토픽 페이지 (12/10 수동 수집)",
+ "errors": [],
+ "schema": [
+  {
+   "id": "ai",
+   "type": "domain",
+   "order": 1,
+   "name_ko": "인공지능",
+   "name_en": "AI",
+   "scope": "AI 모델·에이전트·AI 기업과 AI 규제. 다른 산업에 AI를 쓴 이야기는 그 산업으로 분류",
+   "tc_topics": "artificial-intelligence"
+  },
+  {
+   "id": "enterprise",
+   "type": "domain",
+   "order": 2,
+   "name_ko": "엔터프라이즈 SW·클라우드",
+   "name_en": "Enterprise & Cloud",
+   "scope": "기업용 소프트웨어, 개발 도구, 클라우드·데이터센터 인프라",
+   "tc_topics": "enterprise, cloud-computing"
+  },
+  {
+   "id": "security",
+   "type": "domain",
+   "order": 3,
+   "name_ko": "보안·프라이버시",
+   "name_en": "Security & Privacy",
+   "scope": "해킹·유출·취약점, 개인정보와 감시",
+   "tc_topics": "security, privacy"
+  },
+  {
+   "id": "consumer",
+   "type": "domain",
+   "order": 4,
+   "name_ko": "컨슈머 앱·소셜",
+   "name_en": "Apps & Social",
+   "scope": "모바일·웹 앱, 소셜 네트워크, 크리에이터 플랫폼",
+   "tc_topics": "apps, social"
+  },
+  {
+   "id": "media",
+   "type": "domain",
+   "order": 5,
+   "name_ko": "미디어·게임",
+   "name_en": "Media & Gaming",
+   "scope": "음악·영상·출판 등 콘텐츠 산업과 게임",
+   "tc_topics": "media-entertainment, gaming"
+  },
+  {
+   "id": "hardware",
+   "type": "domain",
+   "order": 6,
+   "name_ko": "반도체·하드웨어·기기",
+   "name_en": "Hardware & Devices",
+   "scope": "반도체, 스마트폰·웨어러블 등 기기, 가전",
+   "tc_topics": "hardware, gadgets"
+  },
+  {
+   "id": "robotics",
+   "type": "domain",
+   "order": 7,
+   "name_ko": "로보틱스",
+   "name_en": "Robotics",
+   "scope": "산업·서비스·휴머노이드 로봇과 로봇용 AI",
+   "tc_topics": "robotics"
+  },
+  {
+   "id": "mobility",
+   "type": "domain",
+   "order": 8,
+   "name_ko": "모빌리티·EV",
+   "name_en": "Transportation & EVs",
+   "scope": "전기차, 자율주행, 승차 공유·배달·드론 물류",
+   "tc_topics": "transportation, evs"
+  },
+  {
+   "id": "space",
+   "type": "domain",
+   "order": 9,
+   "name_ko": "우주",
+   "name_en": "Space",
+   "scope": "발사체, 위성, 우주 인프라",
+   "tc_topics": "space"
+  },
+  {
+   "id": "climate",
+   "type": "domain",
+   "order": 10,
+   "name_ko": "기후·에너지",
+   "name_en": "Climate & Energy",
+   "scope": "에너지 생산·저장(배터리·핵융합·지열), 탄소 감축 기술",
+   "tc_topics": "climate"
+  },
+  {
+   "id": "health",
+   "type": "domain",
+   "order": 11,
+   "name_ko": "바이오·헬스케어",
+   "name_en": "Biotech & Health",
+   "scope": "바이오테크, 디지털 헬스, 의료 기기",
+   "tc_topics": "biotech-health"
+  },
+  {
+   "id": "fintech",
+   "type": "domain",
+   "order": 12,
+   "name_ko": "핀테크·크립토",
+   "name_en": "Fintech & Crypto",
+   "scope": "결제·은행·투자 서비스와 가상자산",
+   "tc_topics": "fintech, cryptocurrency"
+  },
+  {
+   "id": "commerce",
+   "type": "domain",
+   "order": 13,
+   "name_ko": "커머스",
+   "name_en": "Commerce",
+   "scope": "전자상거래, 리테일, 음식 배달·마켓플레이스",
+   "tc_topics": "commerce"
+  },
+  {
+   "id": "business",
+   "type": "lens",
+   "order": 1,
+   "name_ko": "비즈니스 이벤트",
+   "name_en": "Business events",
+   "scope": "투자·창업·감원 등 기업 활동. 어느 기술 분야에서든 일어남",
+   "tc_topics": "Startups, Venture, Fundraising, Layoffs"
+  },
+  {
+   "id": "company",
+   "type": "lens",
+   "order": 2,
+   "name_ko": "기업",
+   "name_en": "Companies",
+   "scope": "빅테크 개별 기업. 한 기업이 여러 기술 분야에 걸침",
+   "tc_topics": "Amazon, Google, Meta, Microsoft, Instagram, TikTok, Apple, Nvidia, OpenAI, Anthropic"
+  },
+  {
+   "id": "policy",
+   "type": "lens",
+   "order": 3,
+   "name_ko": "정책·규제",
+   "name_en": "Government & Policy",
+   "scope": "정부·법원·규제. 대상 기술의 분야로 분류하고 정책은 태그로 표시",
+   "tc_topics": "Government & Policy, Policy"
+  }
+ ],
+ "news": [
+  {
+   "id": "ai-1",
+   "domain": "ai",
+   "rank": 1,
+   "title": "Google launches Gemini minis, cute assistants like Dots and Muse meant to help you with work",
+   "title_ko": "구글, 업무를 돕는 소형 비서 'Gemini minis'(Dots·Muse) 출시",
+   "link": "https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/",
+   "published": "2026-12-09",
+   "lenses": "company"
+  },
+  {
+   "id": "ai-2",
+   "domain": "ai",
+   "rank": 2,
+   "title": "Microsoft calls for AI laws, warning that agents are slipping out of human control",
+   "title_ko": "마이크로소프트, 'AI 에이전트가 인간 통제를 벗어나고 있다'며 AI 법제화 촉구",
+   "link": "https://techcrunch.com/2026/12/08/microsoft-ai-agents-evade-humans-invented-their-own-language-calls-for-laws-to-restrict-dangers/",
+   "published": "2026-12-08",
+   "lenses": "company, policy"
+  },
+  {
+   "id": "ai-3",
+   "domain": "ai",
+   "rank": 3,
+   "title": "Anthropic bans use of Claude to research vulnerabilities in widely used encryption",
+   "title_ko": "앤트로픽, 널리 쓰이는 암호 체계의 취약점 연구에 Claude 사용 금지",
+   "link": "https://techcrunch.com/2026/12/08/anthropic-bans-use-of-claude-to-research-vulnerabilities-in-widely-used-encryption/",
+   "published": "2026-12-08",
+   "lenses": "company"
+  },
+  {
+   "id": "enterprise-1",
+   "domain": "enterprise",
+   "rank": 1,
+   "title": "Concept raises $18M to teach AI agents how to be good coworkers",
+   "title_ko": "Concept, 'AI 에이전트를 좋은 동료로' 만드는 업무 툴로 1,800만 달러 유치",
+   "link": "https://techcrunch.com/2026/12/08/concept-raises-18m-to-teach-ai-agents-how-to-be-good-coworkers/",
+   "published": "2026-12-08",
+   "lenses": "business"
+  },
+  {
+   "id": "enterprise-2",
+   "domain": "enterprise",
+   "rank": 2,
+   "title": "AWS is making Anthropic Claude available on-premises for the first time",
+   "title_ko": "AWS, 앤트로픽 Claude를 처음으로 기업 자체 서버(온프레미스)에 제공",
+   "link": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+   "published": "2026-12-02",
+   "lenses": "company"
+  },
+  {
+   "id": "enterprise-3",
+   "domain": "enterprise",
+   "rank": 3,
+   "title": "Amazon releases its first open-weight model, Ergo, to protect enterprise 'exhaust'",
+   "title_ko": "아마존, 기업 데이터 보호용 첫 오픈웨이트 모델 'Ergo' 공개",
+   "link": "https://techcrunch.com/2026/12/01/amazon-releases-its-first-open-weight-model-ergo-to-protect-enterprise-exhaust/",
+   "published": "2026-12-01",
+   "lenses": "company"
+  },
+  {
+   "id": "security-1",
+   "domain": "security",
+   "rank": 1,
+   "title": "Making sense of Silicon Valley's fears of broken web encryption",
+   "title_ko": "웹 암호화가 뚫릴 수 있다는 실리콘밸리의 우려, 무엇이 문제인가",
+   "link": "https://techcrunch.com/2026/12/08/making-sense-of-silicon-valleys-fears-of-broken-web-encryption/",
+   "published": "2026-12-08",
+   "lenses": null
+  },
+  {
+   "id": "security-2",
+   "domain": "security",
+   "rank": 2,
+   "title": "TeamViewer urges immediate software update after new bug allows hackers to take control of users' devices",
+   "title_ko": "TeamViewer, 기기 원격 장악이 가능한 버그 발견에 즉시 업데이트 권고",
+   "link": "https://techcrunch.com/2026/12/08/teamviewer-urges-immediate-software-update-after-new-bug-allows-hackers-to-take-control-of-users-devices/",
+   "published": "2026-12-08",
+   "lenses": null
+  },
+  {
+   "id": "security-3",
+   "domain": "security",
+   "rank": 3,
+   "title": "DoorDash data breach leaks over 273M users' addresses",
+   "title_ko": "도어대시 데이터 유출, 2억 7,300만 명 이상 주소 노출",
+   "link": "https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/",
+   "published": "2026-12-07",
+   "lenses": null
+  },
+  {
+   "id": "consumer-1",
+   "domain": "consumer",
+   "rank": 1,
+   "title": "Canva launches Cora, a new AI assistant, after layoffs and slowing growth",
+   "title_ko": "캔바, 감원·성장 둔화 이후 새 AI 비서 'Cora' 출시",
+   "link": "https://techcrunch.com/2026/12/08/canva-launches-cora-a-new-ai-assistant-after-layoffs-and-slowing-growth/",
+   "published": "2026-12-08",
+   "lenses": "business"
+  },
+  {
+   "id": "consumer-2",
+   "domain": "consumer",
+   "rank": 2,
+   "title": "Quiver debuts a newsreader that uses AI to organize articles by topic",
+   "title_ko": "Quiver, AI가 기사를 주제별로 정리하는 뉴스 리더 공개",
+   "link": "https://techcrunch.com/2026/12/08/quiver-debuts-a-newsreader-that-uses-ai-to-organize-articles-by-topic/",
+   "published": "2026-12-08",
+   "lenses": null
+  },
+  {
+   "id": "consumer-3",
+   "domain": "consumer",
+   "rank": 3,
+   "title": "Reddit tightens teens' access to chat, mature content, and more",
+   "title_ko": "레딧, 10대의 채팅·성인 콘텐츠 접근 제한 강화",
+   "link": "https://techcrunch.com/2026/12/07/reddit-tightens-teens-access-to-certain-features-and-mature-content/",
+   "published": "2026-12-07",
+   "lenses": "policy"
+  },
+  {
+   "id": "media-1",
+   "domain": "media",
+   "rank": 1,
+   "title": "Spotify lays off 400 people as part of broad restructuring exercise",
+   "title_ko": "스포티파이, 대규모 구조조정으로 400명 감원",
+   "link": "https://techcrunch.com/2026/12/09/spotify-lays-off-400-people-as-part-of-broad-restructuring-exercise/",
+   "published": "2026-12-09",
+   "lenses": "business"
+  },
+  {
+   "id": "media-2",
+   "domain": "media",
+   "rank": 2,
+   "title": "Vevo is shutting down in 2027",
+   "title_ko": "뮤직비디오 플랫폼 Vevo, 2027년 서비스 종료",
+   "link": "https://techcrunch.com/2026/12/08/vevo-is-shutting-down-in-2027/",
+   "published": "2026-12-08",
+   "lenses": null
+  },
+  {
+   "id": "media-3",
+   "domain": "media",
+   "rank": 3,
+   "title": "The New York Times is acquiring Letterboxd for $330M",
+   "title_ko": "뉴욕타임스, 영화 리뷰 앱 Letterboxd를 3억 3,000만 달러에 인수",
+   "link": "https://techcrunch.com/2026/12/07/the-new-york-times-is-acquiring-letterboxd-for-330m/",
+   "published": "2026-12-07",
+   "lenses": "business"
+  },
+  {
+   "id": "hardware-1",
+   "domain": "hardware",
+   "rank": 1,
+   "title": "Oura faces U.S. patent setback in smart ring battle with Ultrahuman",
+   "title_ko": "오우라, 울트라휴먼과의 스마트링 특허 분쟁에서 미국 내 패소",
+   "link": "https://techcrunch.com/2026/12/09/oura-faces-u-s-patent-setback-in-smart-ring-battle-with-ultrahuman/",
+   "published": "2026-12-09",
+   "lenses": "policy"
+  },
+  {
+   "id": "hardware-2",
+   "domain": "hardware",
+   "rank": 2,
+   "title": "You might be able to get an iPhone Duo for the holidays after all",
+   "title_ko": "결국 연휴 시즌에 'iPhone Duo'를 살 수 있을지도",
+   "link": "https://techcrunch.com/2026/12/09/you-might-be-able-to-get-an-iphone-duo-for-the-holidays-after-all/",
+   "published": "2026-12-09",
+   "lenses": "company"
+  },
+  {
+   "id": "hardware-3",
+   "domain": "hardware",
+   "rank": 3,
+   "title": "Nothing's $199 notetaking earbuds are the company's first bet at AI productivity",
+   "title_ko": "낫싱, 199달러 메모 기능 이어버드로 첫 AI 생산성 기기 도전",
+   "link": "https://techcrunch.com/2026/12/08/nothings-199-notetaking-earbuds-are-the-companys-first-bet-at-ai-productivity/",
+   "published": "2026-12-08",
+   "lenses": null
+  },
+  {
+   "id": "robotics-1",
+   "domain": "robotics",
+   "rank": 1,
+   "title": "Reflection Robotics' new model aims to one-shot electronics manufacturing",
+   "title_ko": "Reflection Robotics, 한 번 보고 전자제품 조립을 해내는 로봇 모델 공개",
+   "link": "https://techcrunch.com/2026/12/09/reflection-robotics-new-model-aims-to-one-shot-electronics-manufacturing/",
+   "published": "2026-12-09",
+   "lenses": null
+  },
+  {
+   "id": "robotics-2",
+   "domain": "robotics",
+   "rank": 2,
+   "title": "Robotics startup Mecka raises $126M at $1.4B valuation just 2 months after last round",
+   "title_ko": "로봇 스타트업 Mecka, 직전 투자 두 달 만에 기업가치 14억 달러로 1억 2,600만 달러 유치",
+   "link": "https://techcrunch.com/2026/12/08/robotics-startup-mecka-raises-126m-at-1-4b-valuation-just-2-months-after-last-round/",
+   "published": "2026-12-08",
+   "lenses": "business"
+  },
+  {
+   "id": "robotics-3",
+   "domain": "robotics",
+   "rank": 3,
+   "title": "There's a lot of open-source robotics data all of a sudden",
+   "title_ko": "갑자기 쏟아지는 오픈소스 로봇 학습 데이터",
+   "link": "https://techcrunch.com/2026/12/01/theres-a-lot-of-open-source-robotics-data-all-of-a-sudden/",
+   "published": "2026-12-01",
+   "lenses": null
+  },
+  {
+   "id": "mobility-1",
+   "domain": "mobility",
+   "rank": 1,
+   "title": "Rivian's answer to Tesla FSD will unlock another $250M investment from Uber",
+   "title_ko": "리비안의 'FSD 대항마'가 우버의 2억 5,000만 달러 추가 투자 조건",
+   "link": "https://techcrunch.com/2026/12/09/rivians-answer-to-tesla-fsd-unlocks-an-investment-from-uber/",
+   "published": "2026-12-09",
+   "lenses": "business"
+  },
+  {
+   "id": "mobility-2",
+   "domain": "mobility",
+   "rank": 2,
+   "title": "Elon Musk's Tesla-SpaceX mega-merger was never going to add up",
+   "title_ko": "테슬라-스페이스X 초대형 합병은 애초에 계산이 맞지 않았다",
+   "link": "https://techcrunch.com/2026/12/08/elon-musks-tesla-spacex-mega-merger-was-never-going-to-add-up/",
+   "published": "2026-12-08",
+   "lenses": "business"
+  },
+  {
+   "id": "mobility-3",
+   "domain": "mobility",
+   "rank": 3,
+   "title": "Wing and DoorDash ramp up as drone delivery goes mainstream",
+   "title_ko": "드론 배송이 주류로, Wing과 도어대시 확대",
+   "link": "https://techcrunch.com/2026/12/07/wing-and-doordash-ramp-up-as-drone-delivery-goes-mainstream/",
+   "published": "2026-12-07",
+   "lenses": null
+  },
+  {
+   "id": "space-1",
+   "domain": "space",
+   "rank": 1,
+   "title": "Bezos' Blue Origin raises $10B from a who's who of Silicon Valley and Wall Street",
+   "title_ko": "베이조스의 블루오리진, 실리콘밸리·월가 큰손에게서 100억 달러 유치",
+   "link": "https://techcrunch.com/2026/12/07/bezos-blue-origin-raises-10b-from-a-whos-who-of-silicon-valley-and-wall-street/",
+   "published": "2026-12-07",
+   "lenses": "business"
+  },
+  {
+   "id": "space-2",
+   "domain": "space",
+   "rank": 2,
+   "title": "SpaceX is planning to launch $19 billion of chips into space every year",
+   "title_ko": "스페이스X, 매년 190억 달러어치 칩을 우주로 쏘아 올릴 계획",
+   "link": "https://techcrunch.com/2026/12/01/spacex-is-planning-to-launch-19-billion-of-chips-into-space-every-year/",
+   "published": "2026-12-01",
+   "lenses": null
+  },
+  {
+   "id": "space-3",
+   "domain": "space",
+   "rank": 3,
+   "title": "India's Astrobase raises $75M to build SpaceX-style reusable rockets",
+   "title_ko": "인도 Astrobase, 스페이스X식 재사용 로켓 개발에 7,500만 달러 유치",
+   "link": "https://techcrunch.com/2026/11/29/indias-astrobase-raises-75m-to-build-spacex-style-reusable-rockets/",
+   "published": "2026-11-29",
+   "lenses": "business"
+  },
+  {
+   "id": "climate-1",
+   "domain": "climate",
+   "rank": 1,
+   "title": "Fusion startup Realta clears a key heat threshold on the road to a power plant",
+   "title_ko": "핵융합 스타트업 Realta, 발전소로 가는 핵심 온도 기준 통과",
+   "link": "https://techcrunch.com/2026/12/09/fusion-startup-realta-clears-a-key-heat-threshold-on-the-road-to-a-power-plant/",
+   "published": "2026-12-09",
+   "lenses": null
+  },
+  {
+   "id": "climate-2",
+   "domain": "climate",
+   "rank": 2,
+   "title": "Move over lithium-ion. Thermal batteries are heating up.",
+   "title_ko": "리튬이온 다음은? 뜨거워지는 열 배터리",
+   "link": "https://techcrunch.com/2026/12/08/move-over-lithium-ion-thermal-batteries-are-heating-up/",
+   "published": "2026-12-08",
+   "lenses": null
+  },
+  {
+   "id": "climate-3",
+   "domain": "climate",
+   "rank": 3,
+   "title": "Data centers and startups face big changes with new permitting bill",
+   "title_ko": "새 인허가 법안으로 데이터센터·스타트업에 큰 변화",
+   "link": "https://techcrunch.com/2026/12/04/data-centers-and-startups-face-big-changes-with-new-permitting-bill/",
+   "published": "2026-12-04",
+   "lenses": "policy"
+  },
+  {
+   "id": "health-1",
+   "domain": "health",
+   "rank": 1,
+   "title": "Meet the quantum diamond microscope — it could soon peer inside your brain",
+   "title_ko": "뇌 속을 들여다볼 수 있는 '양자 다이아몬드 현미경'",
+   "link": "https://techcrunch.com/2026/12/07/meet-the-quantum-diamond-microscope-it-could-soon-peer-inside-your-brain/",
+   "published": "2026-12-07",
+   "lenses": null
+  },
+  {
+   "id": "health-2",
+   "domain": "health",
+   "rank": 2,
+   "title": "Flo expands into telehealth with Flo Clinic, acquisition of Elektra Health",
+   "title_ko": "Flo, Elektra Health 인수와 'Flo Clinic'으로 원격진료 진출",
+   "link": "https://techcrunch.com/2026/12/03/flo-expands-into-telehealth-with-flo-clinic-acquisition-of-elektra-health/",
+   "published": "2026-12-03",
+   "lenses": "business"
+  },
+  {
+   "id": "health-3",
+   "domain": "health",
+   "rank": 3,
+   "title": "FoodMarble raises $8.9M to use breath tests and AI to decode the gut microbiome",
+   "title_ko": "FoodMarble, 호흡 검사와 AI로 장내 미생물 분석, 890만 달러 유치",
+   "link": "https://techcrunch.com/2026/12/01/foodmarble-raises-8-9m-to-use-breath-tests-and-ai-to-decode-the-gut-microbiome/",
+   "published": "2026-12-01",
+   "lenses": "business"
+  },
+  {
+   "id": "fintech-1",
+   "domain": "fintech",
+   "rank": 1,
+   "title": "The plummeting price of bitcoin has put Trump Media in a difficult spot",
+   "title_ko": "비트코인 급락에 곤경에 빠진 트럼프 미디어",
+   "link": "https://techcrunch.com/2026/12/07/the-plummeting-price-of-bitcoin-has-put-trump-media-in-a-difficult-spot/",
+   "published": "2026-12-07",
+   "lenses": null
+  },
+  {
+   "id": "fintech-2",
+   "domain": "fintech",
+   "rank": 2,
+   "title": "Tiger Global in talks to back India's BharatPe at a steep valuation cut",
+   "title_ko": "타이거글로벌, 기업가치 대폭 낮춘 인도 BharatPe 투자 협상",
+   "link": "https://techcrunch.com/2026/12/02/tiger-global-in-talks-to-back-indias-bharatpe-at-a-steep-valuation-cut/",
+   "published": "2026-12-02",
+   "lenses": "business"
+  },
+  {
+   "id": "fintech-3",
+   "domain": "fintech",
+   "rank": 3,
+   "title": "Trump-backed crypto token takes another dive",
+   "title_ko": "트럼프 후원 가상자산 토큰, 또다시 급락",
+   "link": "https://techcrunch.com/2026/11/29/trump-backed-crypto-token-takes-another-dive/",
+   "published": "2026-11-29",
+   "lenses": null
+  },
+  {
+   "id": "commerce-1",
+   "domain": "commerce",
+   "rank": 1,
+   "title": "Grubhub co-founder's AI-native food-ordering startup Bites raises $6M",
+   "title_ko": "그럽허브 공동창업자의 AI 음식 주문 스타트업 Bites, 600만 달러 유치",
+   "link": "https://techcrunch.com/2026/12/08/grubhub-co-founders-ai-native-food-ordering-startup-bites-raises-6-million/",
+   "published": "2026-12-08",
+   "lenses": "business"
+  },
+  {
+   "id": "commerce-2",
+   "domain": "commerce",
+   "rank": 2,
+   "title": "Amid reorganization, Automattic buys an AI design tool for WordPress",
+   "title_ko": "조직 개편 중인 Automattic, 워드프레스용 AI 디자인 툴 인수",
+   "link": "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress/",
+   "published": "2026-12-03",
+   "lenses": "business"
+  },
+  {
+   "id": "commerce-3",
+   "domain": "commerce",
+   "rank": 3,
+   "title": "Want to buy your kid an AI toy this Christmas? Not in New York",
+   "title_ko": "올 크리스마스 AI 장난감 선물? 뉴욕에선 안 된다",
+   "link": "https://techcrunch.com/2026/11/25/want-to-buy-your-kid-an-ai-toy-this-christmas-not-in-new-york/",
+   "published": "2026-11-25",
+   "lenses": "policy"
+  }
+ ]
+}

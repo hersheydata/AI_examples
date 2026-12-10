@@ -8,6 +8,8 @@ dash.loader('curve', {description: '파일의 curve 키: 미국 국채 수익률
 dash.loader('history', {description: '파일의 history 키: 최근 1년 일별 값', fn: ({answer}) => answer.history});
 dash.loader('news', {description: '파일의 news 키: 섹션별 헤드라인', fn: ({answer}) => answer.news});
 dash.loader('brief', {description: '파일의 brief 키: 헤드라인 요약', fn: ({answer}) => answer.brief});
+dash.loader('tech_schema', {description: '파일의 tech_schema 키: TechCrunch 기술 분야(MECE)와 렌즈 정의', fn: ({answer}) => answer.tech_schema || []});
+dash.loader('tech_news', {description: '파일의 tech_news 키: 분야별 최근 기사 3건', fn: ({answer}) => answer.tech_news || []});
 dash.loader('article', {description: '파일의 article 키: 요약 리포트 본문 (제목·리드·소제목·문단 순서대로)', fn: ({answer}) => answer.article || []});
 
 dash.calc('rebased', {
@@ -163,7 +165,57 @@ dash.draw('art-body', (el) => {
   }));
 });
 
-// ---- pages: 요약 리포트 / 대시보드 ------------------------------------------
+// ---- tech trends ----------------------------------------------------------
+const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+dash.draw('tech-grid', (grid) => {
+  const schema = rows('tech_schema'), news = rows('tech_news');
+  const domains = (schema || []).filter((r) => r.type === 'domain').sort((a, b) => a.order - b.order);
+  if (!domains.length) {
+    grid.classList.toggle('dash-skeleton', dash.data('tech_schema').status === 'loading');
+    return grid.replaceChildren(el('p', 'mt-note', schema ? '분야 정의가 없습니다.' : stateWord('tech_schema')));
+  }
+  grid.classList.remove('dash-skeleton');
+  const lensName = Object.fromEntries((schema || []).filter((r) => r.type === 'lens').map((r) => [r.id, r.name_ko]));
+  grid.replaceChildren(...domains.map((d) => {
+    const card = el('article', 'mt-card mt-tech-card');
+    card.id = `tech-${d.id}`;
+    const head = el('div', 'mt-tech-head');
+    const name = el('h3', 'mt-h3', d.name_ko);
+    Object.assign(name.dataset, {source: 'tech_schema', field: 'name_ko', where: `id=${d.id}`});
+    head.append(name, el('span', 'mt-tech-en', d.name_en));
+    const scope = el('p', 'mt-note', d.scope);
+    Object.assign(scope.dataset, {source: 'tech_schema', field: 'scope', where: `id=${d.id}`});
+    const items = (news || []).filter((n) => n.domain === d.id).sort((a, b) => a.rank - b.rank);
+    const list = el('ol', 'mt-tech-list');
+    if (!items.length) list.append(el('li', 'mt-note', news ? '최근 7일 기사가 없습니다.' : stateWord('tech_news')));
+    for (const n of items) {
+      const li = el('li');
+      const safe = /^https?:\/\//.test(n.link || '');
+      const title = el(safe ? 'a' : 'span', 'mt-tech-title', n.title_ko || n.title);
+      if (safe) Object.assign(title, {href: n.link, target: '_blank', rel: 'noopener noreferrer'});
+      Object.assign(title.dataset, {source: 'tech_news', field: n.title_ko ? 'title_ko' : 'title', where: `id=${n.id}`});
+      li.append(title);
+      if (n.title_ko) li.append(el('span', 'mt-tech-orig', n.title));
+      const lenses = (n.lenses || '').split(',').map((s) => lensName[s.trim()]).filter(Boolean);
+      li.append(el('span', 'mt-news-meta', [n.published ? n.published.slice(5).replace('-', '/') : '', ...lenses].filter(Boolean).join(' · ')));
+      list.append(li);
+    }
+    card.append(head, scope, list);
+    return card;
+  }));
+});
+dash.draw('tech-schema-rows', (tbody) => {
+  const data = rows('tech_schema');
+  if (!data) return message(tbody, stateWord('tech_schema'));
+  const sorted = [...data].sort((a, b) => (a.type === b.type ? a.order - b.order : a.type === 'domain' ? -1 : 1));
+  tbody.replaceChildren(...sorted.map((r) => {
+    const row = tr(r.id, [r.type === 'lens' ? `렌즈: ${r.name_ko}` : `${r.order}. ${r.name_ko}`, r.scope, r.tc_topics]);
+    if (r.type === 'lens') row.className = 'mt-tech-lens';
+    return row;
+  }));
+});
+
+// ---- pages: 요약 리포트 / 대시보드 / 테크 트렌드 ------------------------------
 const showPage = (name, link = true) => {
   document.querySelectorAll('[data-page]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.page === name)));
   document.querySelectorAll('.mt-page').forEach((sec) => { sec.hidden = sec.id !== name; });
@@ -173,7 +225,8 @@ document.querySelectorAll('[data-page]').forEach((btn) => btn.addEventListener('
 {
   const hash = decodeURIComponent(location.hash.slice(1));
   const target = hash && document.getElementById(hash);
-  if (target && target.closest('#dashboard')) showPage('dashboard', false);
+  const page = target && target.closest('.mt-page');
+  if (page && page.id !== 'report') showPage(page.id, false);
 }
 let printOpen = null;
 window.addEventListener('beforeprint', () => {

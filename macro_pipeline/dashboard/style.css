@@ -87,7 +87,23 @@
 .mt-art-p { margin: 0; line-height: 1.9; }
 .mt-art-foot { border-top: 1px solid var(--color-border-line); padding-top: var(--cds-gap-md); }
 
+/* tech trends */
+.mt-tech-grid { display: grid; gap: var(--cds-gap-md); grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); min-height: 240px; align-items: start; }
+.mt-tech-card { display: grid; gap: var(--cds-gap-sm); min-width: 0; }
+.mt-tech-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--cds-gap-xs); }
+.mt-tech-en { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.mt-tech-list { margin: 0; padding-left: 1.2em; display: grid; gap: var(--cds-gap-sm); }
+.mt-tech-list li { display: grid; gap: 2px; line-height: 1.5; }
+.mt-tech-title { color: var(--color-fg); text-decoration: underline; text-decoration-color: var(--color-border-line); text-underline-offset: 3px; overflow-wrap: anywhere; }
+a.mt-tech-title:hover { text-decoration-color: currentColor; }
+.mt-tech-orig { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); overflow-wrap: anywhere; }
+.mt-tech-schema { display: grid; gap: var(--cds-gap-md); }
+.mt-tech-schema summary { cursor: pointer; }
+.mt-tech-table td { white-space: normal; text-align: left; vertical-align: top; min-width: 120px; }
+.mt-tech-table th { text-align: left; }
+.mt-tech-lens td { color: var(--color-fg-muted); }
+
 @media print {
   .mt-range, .mt-tabs, .mt-pages { display: none; }
-  .mt-dash { break-before: page; }
+  .mt-dash, .mt-tech { break-before: page; }
 }

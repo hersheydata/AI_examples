@@ -30,6 +30,7 @@ from .report import latest, load_snapshots, merged_news
 
 BRIEF_DIR = config.ROOT / "data" / "brief"
 ARTICLE_DIR = config.ROOT / "data" / "article"
+TECH_DIR = config.ROOT / "data" / "tech"
 DEFAULT_OUT = config.ROOT / "data" / "dashboard.json"
 HISTORY_DAYS = 370
 HISTORY_KEYS = ["usdkrw", "dxy", "wti", "brent", "gold", "tlt", "ief"]
@@ -162,6 +163,17 @@ def article_rows(day: date) -> list:
     return []
 
 
+def tech_rows(day: date) -> tuple[list, list]:
+    """Latest TechCrunch trends file (``python -m macro_pipeline.tech_news``) within 3 days: (schema, news)."""
+    for i in range(3):
+        path = TECH_DIR / f"{(day - timedelta(days=i)).isoformat()}.json"
+        if path.exists():
+            tech = json.loads(path.read_text(encoding="utf-8"))
+            meta = {"as_of": tech.get("as_of"), "source": tech.get("source")}
+            return tech.get("schema", []), [{**row, **meta} for row in tech.get("news", [])]
+    return [], []
+
+
 def build(day: date) -> dict:
     snaps = load_snapshots(day)
     if not snaps:
@@ -213,6 +225,7 @@ def build(day: date) -> dict:
         "news": news,
         "brief": brief_rows(day),
         "article": article_rows(day),
+        **dict(zip(("tech_schema", "tech_news"), tech_rows(day))),
     }
 
 
@@ -221,13 +234,14 @@ def main() -> None:
     parser.add_argument("--date", help="date (KST), default today")
     parser.add_argument("--out", default=str(DEFAULT_OUT))
     parser.add_argument("--article-only", action="store_true",
-                        help="only refresh the article key of an existing output file (no network)")
+                        help="only refresh the article and tech keys of an existing output file (no network)")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else today_kst()
     if args.article_only:
         with open(args.out, encoding="utf-8") as fh:
             data = json.load(fh)
         data["article"] = article_rows(day)
+        data["tech_schema"], data["tech_news"] = tech_rows(day)
     else:
         data = build(day)
     with open(args.out, "w", encoding="utf-8") as fh:
