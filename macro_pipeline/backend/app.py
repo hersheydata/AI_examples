@@ -43,8 +43,8 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         tasks = []
         if settings.schedule_daily:
             tasks.append(asyncio.create_task(scheduler.loop(runner, settings)))
-        if settings.news_refresh_min:
-            tasks.append(asyncio.create_task(scheduler.news_loop(runner, settings)))
+        for tier, minutes in settings.refresh.items():
+            tasks.append(asyncio.create_task(scheduler.tier_loop(runner, tier, minutes)))
         yield
         for task in tasks:
             task.cancel()
@@ -79,7 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "latest_snapshot": snaps[0] if snaps else None,
             "dashboard": dash_meta,
             "schedule_daily": settings.schedule_daily,
-            "news_refresh_min": settings.news_refresh_min,
+            "refresh_min": settings.refresh,
             "auth": bool(settings.api_token),
         }
 
@@ -178,7 +178,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # --- jobs -------------------------------------------------------------------------
     @app.post("/api/jobs/{name}", tags=["jobs"], status_code=202, dependencies=write,
-              summary="Run a pipeline step: collect | tech | geo | dashboard | report | daily (=collect+tech+geo+dashboard) | news (=tech+geo+dashboard refresh, no market data)")
+              summary="Run a pipeline step: collect | tech | geo | dashboard | report | daily (=collect+tech+geo+dashboard) | live-markets | live-news | live-macro (partial refresh, see MACRO_REFRESH)")
     def run_job(name: JobName, body: JobRequest | None = None):
         return runner.submit(name, body or JobRequest())
 

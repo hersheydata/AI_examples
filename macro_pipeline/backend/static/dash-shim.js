@@ -44,7 +44,8 @@
       }
       const meta = (answer.meta || [])[0] || {};
       const tech = (answer.tech_news || [])[0] || {};
-      setBar(`로컬 백엔드 · 시장 데이터 ${meta.as_of || '—'} · 뉴스 갱신 ${(tech.fetched_at || tech.as_of || '—').replace('T', ' ').slice(0, 16)} · 실시간 연결`);
+      const t = (v) => (v ? v.replace('T', ' ').slice(5, 16) : '—');
+      setBar(`실시간 · 시장 ${t(meta.markets_at)} · 뉴스 ${t(meta.news_at)} · 테크 ${t(tech.fetched_at || tech.as_of)} · 월간지표 ${t(meta.macro_at)} 갱신 (KST) · 실시간 연결`);
     } catch (e) {
       for (const id of [...loaders.keys(), ...calcs.keys()]) store.set(id, {status: 'error', data: null, error: e});
       setBar(`데이터를 불러오지 못했습니다 (${e.message}). /api/health 를 확인하세요.`, 'error');

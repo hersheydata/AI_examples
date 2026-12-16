@@ -85,7 +85,7 @@ def test_token_protects_writes(monkeypatch):
     from macro_pipeline.backend.app import create_app
     from macro_pipeline.backend.settings import Settings
 
-    app = create_app(Settings(schedule_daily=None, schedule_weekly_report=True, api_token="s3cret", news_refresh_min=0))
+    app = create_app(Settings(schedule_daily=None, schedule_weekly_report=True, api_token="s3cret", refresh={}))
     with TestClient(app) as c:
         assert c.put("/api/briefs/2026-01-01", json={}).status_code == 401
         assert c.put("/api/briefs/2026-01-01", json={}, headers={"Authorization": "Bearer s3cret"}).status_code == 200
@@ -128,10 +128,42 @@ def test_stale_tech_file_still_shown(client, data_dir):
     assert news[0]["stale_days"] >= 1
 
 
-def test_news_job_and_stream(client):
-    job = client.post("/api/jobs/news", json={}).json()
+def test_live_news_job_offline_keeps_data(client, data_dir):
+    day = client.get("/api/snapshots").json()[0]
+    before = client.get("/api/dashboard/news").json()
+    job = client.post("/api/jobs/live-news", json={"date": day}).json()
     done = client.app.state.runner.wait(job["id"], timeout=60)
-    assert any(line.startswith("dashboard(news):") for line in done["log"]), done
+    # offline: every fetch fails, but the dashboard is still rebuilt from the kept data
+    assert any(line.startswith("dashboard(light):") for line in done["log"]), done
+    assert client.get("/api/dashboard/news").json() == before
+
+
+def test_refresh_merges_only_given_sources(data_dir, monkeypatch):
+    import json as _json
+    from datetime import date
+    from macro_pipeline import collect
+
+    day = sorted(p.stem for p in (data_dir / "daily").glob("*.json"))[-1]
+    old = _json.loads((data_dir / "daily" / f"{day}.json").read_text())
+    monkeypatch.setattr(collect.sources, "fetch_markets", lambda: {"usdkrw": {"last": 1.0}})
+    _, snap, result = collect.refresh(date.fromisoformat(day), ["markets", "oecd"])
+    assert result["markets"] is None and result["oecd"]  # oecd failed offline
+    assert snap["markets"] == {"usdkrw": {"last": 1.0}}
+    assert snap["oecd"] == old["oecd"]  # failed source keeps its previous value
+    assert snap["ust"] == old["ust"]  # untouched source
+    assert "markets" in snap["refreshed_at"]
+    (data_dir / "daily" / f"{day}.json").write_text(_json.dumps(old))  # restore for other tests
+
+
+def test_parse_refresh():
+    import pytest
+    from macro_pipeline.backend.settings import parse_refresh
+
+    assert parse_refresh(None) == {"markets": 15, "news": 30, "macro": 360}
+    assert parse_refresh("markets=5,news=0") == {"markets": 5, "macro": 360}
+    assert parse_refresh("off") == {}
+    with pytest.raises(ValueError):
+        parse_refresh("macro=10")
 
 
 def test_stream_emits_update(monkeypatch):
@@ -140,7 +172,7 @@ def test_stream_emits_update(monkeypatch):
 
     monkeypatch.setattr(app_mod, "STREAM_POLL_S", 0.01)
     application = app_mod.create_app(app_mod.Settings(schedule_daily=None, schedule_weekly_report=False,
-                                                      api_token=None, news_refresh_min=0))
+                                                      api_token=None, refresh={}))
     route = next(r for r in application.routes if getattr(r, "path", "") == "/api/stream")
 
     class Req:

@@ -31,7 +31,7 @@ class Article(BaseModel):
     sections: list[ArticleSection] = Field(default_factory=list)
 
 
-JobName = Literal["collect", "tech", "geo", "dashboard", "report", "daily", "news"]
+JobName = Literal["collect", "tech", "geo", "dashboard", "report", "daily", "live-markets", "live-news", "live-macro"]
 
 
 class JobRequest(BaseModel):

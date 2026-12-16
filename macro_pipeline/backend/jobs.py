@@ -59,10 +59,26 @@ def step_report(day: date, req: JobRequest, log) -> None:
     log(f"report: {title} -> {md_path.name}")
 
 
-def step_dashboard_news(day: date, req: JobRequest, log) -> None:
-    """Re-read article/brief/tech/geo into dashboard.json without fetching market data."""
-    _, data = dashboard_export.run(day, article_only=True)
-    log(f"dashboard(news): tech_news={len(data['tech_news'])}, geo_news={len(data['geo_news'])}")
+def _live(keys: list[str], tier: str):
+    def step(day: date, req: JobRequest, log) -> None:
+        _, _, result = collect.refresh(day, keys)
+        failed = {k: v for k, v in result.items() if v}
+        log(f"live-{tier}: refreshed {', '.join(k for k in keys if k not in failed) or 'nothing'}")
+        if failed and len(failed) == len(keys):
+            raise RuntimeError("; ".join(f"{k}: {v}" for k, v in failed.items()))
+        for k, v in failed.items():
+            log(f"  WARN {k}: {v} (kept previous value)")
+    step.__name__ = f"step_live_{tier}"
+    return step
+
+
+def step_dashboard_light(day: date, req: JobRequest, log) -> None:
+    """Rebuild dashboard.json from files, keeping the existing chart history (no Yahoo history fetch)."""
+    _, data = dashboard_export.run(day, reuse_history=True)
+    log(f"dashboard(light): kpis={len(data['kpis'])}, news={len(data['news'])}, tech_news={len(data['tech_news'])}, geo_news={len(data['geo_news'])}")
+
+
+TIERS = dashboard_export.REFRESH_TIERS
 
 
 PIPELINES = {
@@ -72,7 +88,10 @@ PIPELINES = {
     "dashboard": [step_dashboard],
     "report": [step_report],
     "daily": [step_collect, step_tech, step_geo, step_dashboard],
-    "news": [step_tech, step_geo, step_dashboard_news],
+    # live tiers (backend.scheduler): partial snapshot refresh, then dashboard rebuild
+    "live-markets": [_live(TIERS["markets"], "markets"), step_dashboard],
+    "live-news": [_live(TIERS["news"], "news"), step_tech, step_geo, step_dashboard_light],
+    "live-macro": [_live(TIERS["macro"], "macro"), step_dashboard_light],
 }
 
 

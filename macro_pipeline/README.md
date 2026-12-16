@@ -86,13 +86,16 @@ python -m macro_pipeline.backend --offline       # 네트워크 없이 캐시로
 | `PUT /api/{briefs,articles}/{날짜}` | 요약·서술형 글 저장 (스키마 검증) |
 | `GET /api/reports/weekly[/{날짜}?format=md\|html]` | 주간 리포트 |
 | `GET /api/stream` | 실시간 스트림(SSE). `dashboard.json`이 바뀌면 `update` 이벤트 → 대시보드가 자동으로 다시 그림 |
-| `POST /api/jobs/{collect,tech,geo,dashboard,report,daily}` | 파이프라인 실행 (`daily` = collect→tech→geo→dashboard, `news` = tech→geo→대시보드 갱신), `GET /api/jobs/{id}`로 로그 확인 |
+| `POST /api/jobs/{collect,tech,geo,dashboard,report,daily}` | 파이프라인 실행 (`daily` = collect→tech→geo→dashboard, `live-markets`·`live-news`·`live-macro` = 소스 묶음별 부분 갱신), `GET /api/jobs/{id}`로 로그 확인 |
 
 - **HTTP 캐시와 오프라인 모드** (`net.py`): 모든 외부 요청 응답을 `data/cache/http/`에 저장한다.
   `MACRO_NET_MODE=online`(기본)은 실패 시 마지막 캐시로 대체, `offline`은 캐시만 사용, `refresh`는 캐시 대체 없음.
   모든 소스가 실패하면 기존 스냅샷을 덮어쓰지 않고, 차트용 history를 못 받으면 직전 값을 유지한다.
-- **뉴스 탭 실시간 갱신**: 서버가 떠 있는 동안 테크 트렌드·지정학 뉴스를 `MACRO_NEWS_REFRESH_MIN`분(기본 30, 0=끔)마다
-  다시 수집하고, 열린 대시보드는 SSE로 즉시 갱신된다. 수집이 실패하면 직전 결과를 'N일 전 데이터' 경고와 함께 보여 줘 탭이 비지 않는다.
+- **실시간 갱신 (모든 탭)**: 서버가 떠 있는 동안 소스 묶음별로 다시 수집해 오늘 스냅샷에 합치고 `dashboard.json`을 다시 만든다.
+  열린 대시보드는 `/api/stream`(SSE)으로 즉시 다시 그린다. 주기는 `MACRO_REFRESH`(기본 `markets=15,news=30,macro=360`, `off`로 끔):
+  시장(Yahoo 가격·미 국채 곡선·연방기금선물·차트) 15분, 뉴스(헤드라인·테크·지정학) 30분, 월간지표(BIS·BLS·OECD) 6시간
+  (키 없는 BLS는 IP당 하루 25회라 60분 미만은 거부). 실패한 소스는 직전 값을 유지하고, 화면 상단에 소스별 마지막 갱신 시각을 보여 준다.
+  요약 리포트의 '한눈에 보기' 수치는 실시간이지만, 본문 글은 Claude가 쓰는 것이라 예약 작업이 돌 때 갱신된다.
 - **환경 변수**: `MACRO_DATA_DIR`·`MACRO_REPORT_DIR`(데이터 위치 변경), `MACRO_SCHEDULE_DAILY=06:47`(서버 안에서 매일
   KST 실행, 월요일엔 주간 리포트도), `MACRO_API_TOKEN`(설정 시 쓰기 요청에 `Authorization: Bearer` 필요).
 - **오프라인 설치**: 인터넷 되는 곳에서 `pip download -r macro_pipeline/requirements.txt -d wheels` 후

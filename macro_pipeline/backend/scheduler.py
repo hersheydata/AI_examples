@@ -1,9 +1,9 @@
 """In-process schedule (no cron, no extra package):
 
 * ``loop``: the daily job at ``MACRO_SCHEDULE_DAILY`` KST, plus the weekly report on Mondays.
-* ``news_loop``: the ``news`` job (tech + geopolitics + dashboard refresh) every
-  ``MACRO_NEWS_REFRESH_MIN`` minutes, starting right after the server starts, so the
-  news tabs stay current while the server is up."""
+* ``tier_loop``: live refresh per tier (``MACRO_REFRESH``, default markets 15 min,
+  news 30 min, macro 6 h), starting right after the server starts. Each run rewrites
+  ``dashboard.json`` and the open dashboards update through ``/api/stream``."""
 
 from __future__ import annotations
 
@@ -32,8 +32,9 @@ async def loop(runner: JobRunner, settings: Settings) -> None:
             runner.submit("report", req, trigger="schedule")  # queued after daily (single worker)
 
 
-async def news_loop(runner: JobRunner, settings: Settings) -> None:
+async def tier_loop(runner: JobRunner, tier: str, minutes: int) -> None:
+    """Run ``live-<tier>`` now and then every ``minutes``; skip a beat while a daily job or the same tier runs."""
     while True:
-        if not runner.busy("news") and not runner.busy("daily"):
-            runner.submit("news", JobRequest(), trigger="schedule")
-        await asyncio.sleep(settings.news_refresh_min * 60)
+        if not runner.busy("daily") and not runner.busy(f"live-{tier}"):
+            runner.submit(f"live-{tier}", JobRequest(), trigger="live")
+        await asyncio.sleep(minutes * 60)

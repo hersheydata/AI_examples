@@ -41,6 +41,18 @@ UST_LABELS = {"3 Mo": "미국채 3개월", "1 Yr": "미국채 1년", "2 Yr": "�
               "10 Yr": "미국채 10년", "30 Yr": "미국채 30년"}
 UST_YEARS = {"3 Mo": 0.25, "1 Yr": 1, "2 Yr": 2, "5 Yr": 5, "10 Yr": 10, "30 Yr": 30}
 NEWS_PER_SECTION = 6
+# snapshot keys refreshed together during the day (see backend.scheduler); meta shows <tier>_at
+REFRESH_TIERS = {"markets": ["markets", "ust", "fed_funds_futures"], "news": ["news"],
+                 "macro": ["policy_rates", "us_macro", "oecd"]}
+
+
+def _refreshed(snaps: list, keys: list) -> str | None:
+    """When the data of these snapshot keys was last fetched (older snapshots: their generated_at)."""
+    for snap in snaps:
+        if any(snap.get(k) for k in keys):
+            stamps = [(snap.get("refreshed_at") or {}).get(k) for k in keys]
+            return max((s for s in stamps if s), default=snap.get("generated_at"))
+    return None
 
 
 def r(value, digits=2):
@@ -194,7 +206,7 @@ def geo_rows(day: date) -> tuple[list, list]:
     return _latest_feed(GEO_DIR, day)
 
 
-def build(day: date) -> dict:
+def build(day: date, history: list | None = None) -> dict:
     snaps = load_snapshots(day)
     if not snaps:
         raise SystemExit("no daily snapshots - run `python -m macro_pipeline.collect` first")
@@ -227,6 +239,7 @@ def build(day: date) -> dict:
         "meta": [{
             "as_of": snaps[0]["as_of"], "generated_at": datetime.now(ZoneInfo(config.TIMEZONE)).isoformat(timespec="seconds"),
             "snapshots": len(snaps), "errors": "; ".join(e.split(":")[0] for e in snaps[0].get("errors", [])),
+            **{f"{tier}_at": _refreshed(snaps, keys) for tier, keys in REFRESH_TIERS.items()},
         }],
         "kpis": kpi_rows(markets, ust),
         "macro": macro_rows(latest(snaps, "us_macro") or {}, latest(snaps, "oecd") or {}),
@@ -241,7 +254,7 @@ def build(day: date) -> dict:
             for f in futures
         ],
         "curve": curve,
-        "history": history_rows(day),
+        "history": history if history is not None else history_rows(day),
         "news": news,
         "brief": brief_rows(day),
         "article": article_rows(day),
@@ -250,7 +263,7 @@ def build(day: date) -> dict:
     }
 
 
-def run(day: date, out=DEFAULT_OUT, article_only: bool = False) -> tuple:
+def run(day: date, out=DEFAULT_OUT, article_only: bool = False, reuse_history: bool = False) -> tuple:
     """Write the dashboard file; ``article_only`` refreshes article/tech keys of an existing file
     without any network access. Returns (path, data)."""
     if article_only:
@@ -261,7 +274,11 @@ def run(day: date, out=DEFAULT_OUT, article_only: bool = False) -> tuple:
         data["tech_schema"], data["tech_news"] = tech_rows(day)
         data["geo_schema"], data["geo_news"] = geo_rows(day)
     else:
-        data = build(day)
+        history = None
+        if reuse_history and os.path.exists(out):  # light rebuild: keep charts, re-read snapshots
+            with open(out, encoding="utf-8") as fh:
+                history = json.load(fh).get("history") or None
+        data = build(day, history)
         if not data["history"] and os.path.exists(out):
             # history is fetched live; if that failed (offline, no cache) keep yesterday's charts
             with open(out, encoding="utf-8") as fh:

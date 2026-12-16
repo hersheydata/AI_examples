@@ -14,7 +14,7 @@ os.environ.update(
     MACRO_DATA_DIR=str(_tmp / "data"),
     MACRO_REPORT_DIR=str(_tmp / "reports"),
     MACRO_NET_MODE="offline",
-    MACRO_NEWS_REFRESH_MIN="0",
+    MACRO_REFRESH="off",
 )
 os.environ.pop("MACRO_SCHEDULE_DAILY", None)
 os.environ.pop("MACRO_API_TOKEN", None)
