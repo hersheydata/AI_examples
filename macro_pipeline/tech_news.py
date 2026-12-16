@@ -35,10 +35,12 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from zoneinfo import ZoneInfo
 
 from . import config
 from .collect import today_kst
 from .sources import _get
+KST = ZoneInfo(config.TIMEZONE)
 
 TECH_DIR = config.DATA_DIR / "tech"
 PER_DOMAIN = 3
@@ -176,7 +178,7 @@ def schema_rows() -> list:
 def run(day: date, days: int = 7) -> tuple:
     """Write ``data/tech/<day>.json``; returns (path, data)."""
     per_domain, source, errors = fetch(days)
-    out = {"as_of": day.isoformat(), "source": source, "errors": errors,
+    out = {"as_of": day.isoformat(), "fetched_at": datetime.now(KST).isoformat(timespec="seconds"), "source": source, "errors": errors,
            "schema": schema_rows(), "news": assign(per_domain)}
     TECH_DIR.mkdir(parents=True, exist_ok=True)
     path = TECH_DIR / f"{day.isoformat()}.json"

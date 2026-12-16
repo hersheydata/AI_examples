@@ -59,6 +59,12 @@ def step_report(day: date, req: JobRequest, log) -> None:
     log(f"report: {title} -> {md_path.name}")
 
 
+def step_dashboard_news(day: date, req: JobRequest, log) -> None:
+    """Re-read article/brief/tech/geo into dashboard.json without fetching market data."""
+    _, data = dashboard_export.run(day, article_only=True)
+    log(f"dashboard(news): tech_news={len(data['tech_news'])}, geo_news={len(data['geo_news'])}")
+
+
 PIPELINES = {
     "collect": [step_collect],
     "tech": [step_tech],
@@ -66,6 +72,7 @@ PIPELINES = {
     "dashboard": [step_dashboard],
     "report": [step_report],
     "daily": [step_collect, step_tech, step_geo, step_dashboard],
+    "news": [step_tech, step_geo, step_dashboard_news],
 }
 
 
@@ -74,6 +81,10 @@ class JobRunner:
         self._pool = ThreadPoolExecutor(max_workers=1, thread_name_prefix="macro-job")
         self._lock = threading.Lock()
         self._jobs: dict[str, dict] = {}
+
+    def busy(self, name: str) -> bool:
+        with self._lock:
+            return any(j["name"] == name and j["status"] in ("queued", "running") for j in self._jobs.values())
 
     def submit(self, name: str, req: JobRequest, trigger: str = "api") -> dict:
         day = req.date or collect.today_kst()

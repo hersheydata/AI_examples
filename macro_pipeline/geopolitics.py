@@ -30,10 +30,12 @@ import re
 import xml.etree.ElementTree as ET
 from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
+from zoneinfo import ZoneInfo
 
 from . import config
 from .collect import today_kst
 from .sources import _get
+KST = ZoneInfo(config.TIMEZONE)
 
 GEO_DIR = config.DATA_DIR / "geo"
 PER_REGION = 4
@@ -200,7 +202,7 @@ def schema_rows() -> list:
 def run(day: date, days: int = 3) -> tuple:
     """Write ``data/geo/<day>.json``; returns (path, data)."""
     per_region, errors = fetch(days)
-    out = {"as_of": day.isoformat(), "source": f"Google News RSS (한국어·영어판, 최근 {days}일)", "errors": errors,
+    out = {"as_of": day.isoformat(), "fetched_at": datetime.now(KST).isoformat(timespec="seconds"), "source": f"Google News RSS (한국어·영어판, 최근 {days}일)", "errors": errors,
            "schema": schema_rows(), "news": assign(per_region)}
     GEO_DIR.mkdir(parents=True, exist_ok=True)
     path = GEO_DIR / f"{day.isoformat()}.json"

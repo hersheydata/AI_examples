@@ -1,5 +1,9 @@
-"""Optional in-process schedule (no cron, no extra package): the daily job at
-``MACRO_SCHEDULE_DAILY`` KST, plus the weekly report on Mondays."""
+"""In-process schedule (no cron, no extra package):
+
+* ``loop``: the daily job at ``MACRO_SCHEDULE_DAILY`` KST, plus the weekly report on Mondays.
+* ``news_loop``: the ``news`` job (tech + geopolitics + dashboard refresh) every
+  ``MACRO_NEWS_REFRESH_MIN`` minutes, starting right after the server starts, so the
+  news tabs stay current while the server is up."""
 
 from __future__ import annotations
 
@@ -26,3 +30,10 @@ async def loop(runner: JobRunner, settings: Settings) -> None:
         runner.submit("daily", req, trigger="schedule")
         if settings.schedule_weekly_report and at.weekday() == 0:
             runner.submit("report", req, trigger="schedule")  # queued after daily (single worker)
+
+
+async def news_loop(runner: JobRunner, settings: Settings) -> None:
+    while True:
+        if not runner.busy("news") and not runner.busy("daily"):
+            runner.submit("news", JobRequest(), trigger="schedule")
+        await asyncio.sleep(settings.news_refresh_min * 60)

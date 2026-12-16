@@ -165,26 +165,33 @@ def article_rows(day: date) -> list:
     return []
 
 
+def _latest_feed(folder, day: date) -> tuple[list, list]:
+    """Newest non-empty news file on or before ``day`` (any age, so a tab is never blank):
+    (schema, news rows). Each row carries as_of, fetched_at, source and stale_days."""
+    files = sorted((p for p in folder.glob("*.json") if p.stem <= day.isoformat()), reverse=True) if folder.exists() else []
+    schema = []
+    for path in files:
+        try:
+            feed = json.loads(path.read_text(encoding="utf-8"))
+            stale = (day - date.fromisoformat(feed.get("as_of") or path.stem)).days
+        except (ValueError, OSError):
+            continue
+        schema = schema or feed.get("schema", [])
+        if feed.get("news"):
+            meta = {"as_of": feed.get("as_of"), "fetched_at": feed.get("fetched_at"),
+                    "source": feed.get("source"), "stale_days": stale}
+            return feed.get("schema") or schema, [{**row, **meta} for row in feed["news"]]
+    return schema, []
+
+
 def tech_rows(day: date) -> tuple[list, list]:
-    """Latest TechCrunch trends file (``python -m macro_pipeline.tech_news``) within 3 days: (schema, news)."""
-    for i in range(3):
-        path = TECH_DIR / f"{(day - timedelta(days=i)).isoformat()}.json"
-        if path.exists():
-            tech = json.loads(path.read_text(encoding="utf-8"))
-            meta = {"as_of": tech.get("as_of"), "source": tech.get("source")}
-            return tech.get("schema", []), [{**row, **meta} for row in tech.get("news", [])]
-    return [], []
+    """Latest TechCrunch trends file (``python -m macro_pipeline.tech_news``): (schema, news)."""
+    return _latest_feed(TECH_DIR, day)
 
 
 def geo_rows(day: date) -> tuple[list, list]:
-    """Latest geopolitics file (``python -m macro_pipeline.geopolitics``) within 3 days: (schema, news)."""
-    for i in range(3):
-        path = GEO_DIR / f"{(day - timedelta(days=i)).isoformat()}.json"
-        if path.exists():
-            geo = json.loads(path.read_text(encoding="utf-8"))
-            meta = {"as_of": geo.get("as_of"), "source": geo.get("source")}
-            return geo.get("schema", []), [{**row, **meta} for row in geo.get("news", [])]
-    return [], []
+    """Latest geopolitics file (``python -m macro_pipeline.geopolitics``): (schema, news)."""
+    return _latest_feed(GEO_DIR, day)
 
 
 def build(day: date) -> dict:

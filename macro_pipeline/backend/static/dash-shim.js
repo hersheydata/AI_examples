@@ -43,7 +43,8 @@
         store.set(id, ins.every((s) => s.status === 'ok') ? {status: 'ok', data: fn(...ins.map((s) => s.data))} : {status: 'error', data: null});
       }
       const meta = (answer.meta || [])[0] || {};
-      setBar(`로컬 백엔드 · 데이터 기준일 ${meta.as_of || '—'} · 생성 ${meta.generated_at || '—'}`);
+      const tech = (answer.tech_news || [])[0] || {};
+      setBar(`로컬 백엔드 · 시장 데이터 ${meta.as_of || '—'} · 뉴스 갱신 ${(tech.fetched_at || tech.as_of || '—').replace('T', ' ').slice(0, 16)} · 실시간 연결`);
     } catch (e) {
       for (const id of [...loaders.keys(), ...calcs.keys()]) store.set(id, {status: 'error', data: null, error: e});
       setBar(`데이터를 불러오지 못했습니다 (${e.message}). /api/health 를 확인하세요.`, 'error');
@@ -51,10 +52,22 @@
     redrawAll();
   }
 
+  // Live updates: the server sends an 'update' event whenever dashboard.json changes
+  // (scheduled news refresh, a job, or a manual export). EventSource reconnects by itself.
+  function live() {
+    if (!window.EventSource) return;
+    const es = new EventSource('/api/stream');
+    let first = true;
+    es.addEventListener('update', () => { if (first) { first = false; return; } load(); });
+    es.onerror = () => setBar(`${bar() ? bar().textContent.replace(/ · 실시간 연결.*$/, '') : ''} · 실시간 연결 끊김, 재시도 중`, 'error');
+    es.onopen = () => { const b = bar(); if (b && b.dataset.state === 'error') load(); };
+  }
+
   window.dash = dash;
   document.addEventListener('DOMContentLoaded', () => {
     redrawAll();  // skeletons while loading
     load();
+    live();
     let t = null;
     window.addEventListener('resize', () => { clearTimeout(t); t = setTimeout(redrawAll, 150); });
   });

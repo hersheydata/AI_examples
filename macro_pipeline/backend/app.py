@@ -10,12 +10,13 @@ from __future__ import annotations
 
 import asyncio
 import contextlib
+import json
 import secrets
 from datetime import date
 from pathlib import Path
 
 from fastapi import Depends, FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse
+from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, RedirectResponse, StreamingResponse
 from fastapi.staticfiles import StaticFiles
 
 from .. import config, net
@@ -26,6 +27,7 @@ from .settings import Settings
 
 STATIC = Path(__file__).parent / "static"
 DASHBOARD_DIR = config.ROOT / "dashboard"
+STREAM_POLL_S = 2.0
 
 
 def _not_found(what: str):
@@ -38,9 +40,13 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     @contextlib.asynccontextmanager
     async def lifespan(app: FastAPI):
-        task = asyncio.create_task(scheduler.loop(runner, settings)) if settings.schedule_daily else None
+        tasks = []
+        if settings.schedule_daily:
+            tasks.append(asyncio.create_task(scheduler.loop(runner, settings)))
+        if settings.news_refresh_min:
+            tasks.append(asyncio.create_task(scheduler.news_loop(runner, settings)))
         yield
-        if task:
+        for task in tasks:
             task.cancel()
         runner.shutdown()
 
@@ -73,6 +79,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
             "latest_snapshot": snaps[0] if snaps else None,
             "dashboard": dash_meta,
             "schedule_daily": settings.schedule_daily,
+            "news_refresh_min": settings.news_refresh_min,
             "auth": bool(settings.api_token),
         }
 
@@ -91,6 +98,30 @@ def create_app(settings: Settings | None = None) -> FastAPI:
         if dataset not in data:
             raise HTTPException(404, f"unknown dataset; one of {sorted(data)}")
         return data[dataset]
+
+    @app.get("/api/stream", tags=["dashboard"],
+             summary="Server-sent events: an 'update' event whenever dashboard.json changes")
+    async def stream(request: Request):
+        async def events():
+            last, idle = None, 0.0
+            yield "retry: 5000\n\n"
+            while not await request.is_disconnected():
+                try:
+                    mtime = storage.DASHBOARD_FILE.stat().st_mtime_ns
+                except OSError:
+                    mtime = None
+                if mtime != last:
+                    if last is not None or mtime is not None:
+                        yield f"event: update\ndata: {json.dumps({'version': mtime})}\n\n"
+                    last, idle = mtime, 0.0
+                elif idle >= 15:
+                    yield ": keep-alive\n\n"
+                    idle = 0.0
+                await asyncio.sleep(STREAM_POLL_S)
+                idle += STREAM_POLL_S
+
+        return StreamingResponse(events(), media_type="text/event-stream",
+                                 headers={"Cache-Control": "no-cache", "X-Accel-Buffering": "no"})
 
     # --- dated files ----------------------------------------------------------------
     def dated(kind: str, tag: str, label: str):
@@ -147,7 +178,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # --- jobs -------------------------------------------------------------------------
     @app.post("/api/jobs/{name}", tags=["jobs"], status_code=202, dependencies=write,
-              summary="Run a pipeline step: collect | tech | geo | dashboard | report | daily (=collect+tech+geo+dashboard)")
+              summary="Run a pipeline step: collect | tech | geo | dashboard | report | daily (=collect+tech+geo+dashboard) | news (=tech+geo+dashboard refresh, no market data)")
     def run_job(name: JobName, body: JobRequest | None = None):
         return runner.submit(name, body or JobRequest())
 

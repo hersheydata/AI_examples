@@ -217,6 +217,16 @@ dash.draw('tech-schema-rows', (tbody) => {
   }));
 });
 
+// ---- freshness line for the news tabs ----------------------------------------
+dash.draw('fresh', (p) => {
+  const r = (rows(p.dataset.source) || [])[0];
+  if (!r) { p.textContent = ''; p.hidden = true; return; }
+  p.hidden = false;
+  const at = r.fetched_at ? `마지막 수집 ${r.fetched_at.replace('T', ' ').slice(0, 16)} KST` : `마지막 수집 ${r.as_of}`;
+  p.dataset.stale = String((r.stale_days || 0) > 1);
+  p.textContent = (r.stale_days || 0) > 1 ? `${at} · ${r.stale_days}일 전 데이터입니다. 최신 수집이 실패해 직전 결과를 보여 줍니다.` : at;
+});
+
 // ---- geopolitics -----------------------------------------------------------
 dash.draw('geo-grid', (grid) => {
   const schema = rows('geo_schema'), news = rows('geo_news');

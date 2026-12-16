@@ -85,7 +85,7 @@ def test_token_protects_writes(monkeypatch):
     from macro_pipeline.backend.app import create_app
     from macro_pipeline.backend.settings import Settings
 
-    app = create_app(Settings(schedule_daily=None, schedule_weekly_report=True, api_token="s3cret"))
+    app = create_app(Settings(schedule_daily=None, schedule_weekly_report=True, api_token="s3cret", news_refresh_min=0))
     with TestClient(app) as c:
         assert c.put("/api/briefs/2026-01-01", json={}).status_code == 401
         assert c.put("/api/briefs/2026-01-01", json={}, headers={"Authorization": "Bearer s3cret"}).status_code == 200
@@ -112,3 +112,48 @@ def test_daily_job_continues_after_failed_step(client):
     assert any(line.startswith("dashboard:") for line in done["log"])
     assert any(line.startswith("geo:") for line in done["log"])  # no earlier file: empty file written
     assert client.get("/api/dashboard/history").json()  # charts kept from the previous file
+
+
+def test_stale_tech_file_still_shown(client, data_dir):
+    import json as _json
+    (data_dir / "tech").mkdir(exist_ok=True)
+    old = {"as_of": "2026-11-01", "source": "t", "schema": [{"id": "ai", "type": "domain", "order": 1}],
+           "news": [{"id": "ai-1", "domain": "ai", "rank": 1, "title": "old story"}]}
+    (data_dir / "tech" / "2026-11-01.json").write_text(_json.dumps(old))
+    from datetime import date
+    from macro_pipeline import dashboard_export
+    day = client.get("/api/dashboard/meta").json()[0]["as_of"]
+    schema, news = dashboard_export.tech_rows(date.fromisoformat(day))
+    assert news, "a stale file must still fill the tab"
+    assert news[0]["stale_days"] >= 1
+
+
+def test_news_job_and_stream(client):
+    job = client.post("/api/jobs/news", json={}).json()
+    done = client.app.state.runner.wait(job["id"], timeout=60)
+    assert any(line.startswith("dashboard(news):") for line in done["log"]), done
+
+
+def test_stream_emits_update(monkeypatch):
+    import asyncio
+    from macro_pipeline.backend import app as app_mod
+
+    monkeypatch.setattr(app_mod, "STREAM_POLL_S", 0.01)
+    application = app_mod.create_app(app_mod.Settings(schedule_daily=None, schedule_weekly_report=False,
+                                                      api_token=None, news_refresh_min=0))
+    route = next(r for r in application.routes if getattr(r, "path", "") == "/api/stream")
+
+    class Req:
+        n = 0
+
+        async def is_disconnected(self):
+            Req.n += 1
+            return Req.n > 3
+
+    async def collect():
+        resp = await route.endpoint(Req())
+        return [chunk async for chunk in resp.body_iterator]
+
+    chunks = asyncio.run(collect())
+    assert chunks[0].startswith("retry:")
+    assert any(c.startswith("event: update") for c in chunks)
