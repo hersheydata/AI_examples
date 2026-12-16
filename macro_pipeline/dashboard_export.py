@@ -32,6 +32,7 @@ from .report import latest, load_snapshots, merged_news
 BRIEF_DIR = config.DATA_DIR / "brief"
 ARTICLE_DIR = config.DATA_DIR / "article"
 TECH_DIR = config.DATA_DIR / "tech"
+GEO_DIR = config.DATA_DIR / "geo"
 DEFAULT_OUT = config.DATA_DIR / "dashboard.json"
 HISTORY_DAYS = 370
 HISTORY_KEYS = ["usdkrw", "dxy", "wti", "brent", "gold", "tlt", "ief"]
@@ -175,6 +176,17 @@ def tech_rows(day: date) -> tuple[list, list]:
     return [], []
 
 
+def geo_rows(day: date) -> tuple[list, list]:
+    """Latest geopolitics file (``python -m macro_pipeline.geopolitics``) within 3 days: (schema, news)."""
+    for i in range(3):
+        path = GEO_DIR / f"{(day - timedelta(days=i)).isoformat()}.json"
+        if path.exists():
+            geo = json.loads(path.read_text(encoding="utf-8"))
+            meta = {"as_of": geo.get("as_of"), "source": geo.get("source")}
+            return geo.get("schema", []), [{**row, **meta} for row in geo.get("news", [])]
+    return [], []
+
+
 def build(day: date) -> dict:
     snaps = load_snapshots(day)
     if not snaps:
@@ -227,6 +239,7 @@ def build(day: date) -> dict:
         "brief": brief_rows(day),
         "article": article_rows(day),
         **dict(zip(("tech_schema", "tech_news"), tech_rows(day))),
+        **dict(zip(("geo_schema", "geo_news"), geo_rows(day))),
     }
 
 
@@ -239,6 +252,7 @@ def run(day: date, out=DEFAULT_OUT, article_only: bool = False) -> tuple:
         data["article"] = article_rows(day)
         data["brief"] = brief_rows(day)
         data["tech_schema"], data["tech_news"] = tech_rows(day)
+        data["geo_schema"], data["geo_news"] = geo_rows(day)
     else:
         data = build(day)
         if not data["history"] and os.path.exists(out):
@@ -258,7 +272,7 @@ def main() -> None:
     parser.add_argument("--date", help="date (KST), default today")
     parser.add_argument("--out", default=str(DEFAULT_OUT))
     parser.add_argument("--article-only", action="store_true",
-                        help="only refresh the article, brief and tech keys of an existing output file (no network)")
+                        help="only refresh the article, brief, tech and geo keys of an existing output file (no network)")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else today_kst()
     _, data = run(day, args.out, args.article_only)

@@ -10,6 +10,8 @@ dash.loader('news', {description: '파일의 news 키: 섹션별 헤드라인', 
 dash.loader('brief', {description: '파일의 brief 키: 헤드라인 요약', fn: ({answer}) => answer.brief});
 dash.loader('tech_schema', {description: '파일의 tech_schema 키: TechCrunch 기술 분야(MECE)와 렌즈 정의', fn: ({answer}) => answer.tech_schema || []});
 dash.loader('tech_news', {description: '파일의 tech_news 키: 분야별 최근 기사 3건', fn: ({answer}) => answer.tech_news || []});
+dash.loader('geo_schema', {description: '파일의 geo_schema 키: 지정학 지역(MECE)과 렌즈 정의', fn: ({answer}) => answer.geo_schema || []});
+dash.loader('geo_news', {description: '파일의 geo_news 키: 지역별 주요 기사 4건', fn: ({answer}) => answer.geo_news || []});
 dash.loader('article', {description: '파일의 article 키: 요약 리포트 본문 (제목·리드·소제목·문단 순서대로)', fn: ({answer}) => answer.article || []});
 
 dash.calc('rebased', {
@@ -215,7 +217,65 @@ dash.draw('tech-schema-rows', (tbody) => {
   }));
 });
 
-// ---- pages: 요약 리포트 / 대시보드 / 테크 트렌드 ------------------------------
+// ---- geopolitics -----------------------------------------------------------
+dash.draw('geo-grid', (grid) => {
+  const schema = rows('geo_schema'), news = rows('geo_news');
+  const regions = (schema || []).filter((r) => r.type === 'region').sort((a, b) => a.order - b.order);
+  if (!regions.length) {
+    grid.classList.toggle('dash-skeleton', dash.data('geo_schema').status === 'loading');
+    return grid.replaceChildren(el('p', 'mt-note', schema ? '아직 수집된 지정학 데이터가 없습니다.' : stateWord('geo_schema')));
+  }
+  grid.classList.remove('dash-skeleton');
+  const lensName = Object.fromEntries((schema || []).filter((r) => r.type === 'lens').map((r) => [r.id, r.name_ko]));
+  grid.replaceChildren(...regions.map((d) => {
+    const card = el('article', 'mt-card mt-tech-card');
+    card.id = `geo-${d.id}`;
+    const head = el('div', 'mt-tech-head');
+    const name = el('h3', 'mt-h3', d.name_ko);
+    Object.assign(name.dataset, {source: 'geo_schema', field: 'name_ko', where: `id=${d.id}`});
+    head.append(name, el('span', 'mt-tech-en', d.name_en));
+    const items = (news || []).filter((n) => n.region === d.id).sort((a, b) => a.rank - b.rank);
+    const list = el('ol', 'mt-tech-list');
+    if (!items.length) list.append(el('li', 'mt-note', news ? '최근 기사가 없습니다.' : stateWord('geo_news')));
+    for (const n of items) {
+      const li = el('li');
+      const safe = /^https?:\/\//.test(n.link || '');
+      const title = el(safe ? 'a' : 'span', 'mt-tech-title', n.title);
+      if (safe) Object.assign(title, {href: n.link, target: '_blank', rel: 'noopener noreferrer'});
+      Object.assign(title.dataset, {source: 'geo_news', field: 'title', where: `id=${n.id}`});
+      li.append(title);
+      const lenses = (n.lenses || '').split(',').map((s) => lensName[s.trim()]).filter(Boolean);
+      const cover = n.coverage ? `관련 보도 ${n.coverage}건` : '';
+      li.append(el('span', 'mt-news-meta', [n.source, n.published ? n.published.slice(5).replace('-', '/') : '', cover, ...lenses].filter(Boolean).join(' · ')));
+      if (n.markets) li.append(el('span', 'mt-geo-mkt', `시장 연결: ${n.markets}`));
+      list.append(li);
+    }
+    card.append(head, el('p', 'mt-note', d.scope), list);
+    return card;
+  }));
+});
+dash.draw('geo-lens-counts', (box) => {
+  const schema = rows('geo_schema'), news = rows('geo_news');
+  const lenses = (schema || []).filter((r) => r.type === 'lens').sort((a, b) => a.order - b.order);
+  if (!lenses.length || !news || !news.length) return box.replaceChildren();
+  box.replaceChildren(el('span', 'mt-note', '렌즈별 기사 수'), ...lenses.map((l) => {
+    const count = news.filter((n) => (n.lenses || '').split(',').map((s) => s.trim()).includes(l.id)).length;
+    return el('span', 'mt-tag', `${l.name_ko} ${count} · ${l.market}`);
+  }));
+});
+dash.draw('geo-schema-rows', (tbody) => {
+  const data = rows('geo_schema');
+  if (!data) return message(tbody, stateWord('geo_schema'));
+  if (!data.length) return message(tbody, '아직 수집된 지정학 데이터가 없습니다.');
+  const sorted = [...data].sort((a, b) => (a.type === b.type ? a.order - b.order : a.type === 'region' ? -1 : 1));
+  tbody.replaceChildren(...sorted.map((r) => {
+    const row = tr(r.id, [r.type === 'lens' ? `렌즈: ${r.name_ko}` : `${r.order}. ${r.name_ko}`, r.scope, r.market || '—']);
+    if (r.type === 'lens') row.className = 'mt-tech-lens';
+    return row;
+  }));
+});
+
+// ---- pages: 요약 리포트 / 대시보드 / 테크 트렌드 / 지정학 ------------------------------
 const showPage = (name, link = true) => {
   document.querySelectorAll('[data-page]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.page === name)));
   document.querySelectorAll('.mt-page').forEach((sec) => { sec.hidden = sec.id !== name; });

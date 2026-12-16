@@ -8,6 +8,7 @@
       <button type="button" role="tab" data-page="report" aria-selected="true">요약 리포트</button>
       <button type="button" role="tab" data-page="dashboard" aria-selected="false">대시보드</button>
       <button type="button" role="tab" data-page="tech" aria-selected="false">테크 트렌드</button>
+      <button type="button" role="tab" data-page="geo" aria-selected="false">지정학·국제관계</button>
     </nav>
   </header>
 
@@ -165,6 +166,23 @@
       <div class="mt-scroll"><table class="mt-table mt-tech-table" data-source="tech_schema" data-row-key="id">
         <thead><tr><th data-field="name_ko">분야 · 렌즈</th><th data-field="scope">범위</th><th data-field="tc_topics">TechCrunch 토픽</th></tr></thead>
         <tbody data-draw="tech-schema-rows"></tbody>
+      </table></div>
+    </details>
+  </section>
+
+  <section class="mt-page mt-geo" id="geo" aria-label="지정학·국제관계" hidden>
+    <div class="mt-head">
+      <h2 class="mt-h2">주요 지정학·국제관계 이슈</h2>
+      <p class="mt-lede">국제 이슈를 서로 겹치지 않는 8개 지역(전장·관계)으로 나누고, 지역마다 최근 며칠간 가장 많이 보도된 기사 4건을 골랐습니다. 기사마다 통상·에너지·군사·제재 렌즈와 영향을 받는 시장(환율·유가·금·금리)을 표시합니다. 기준일 <span data-draw="txt" data-source="geo_news" data-field="as_of" data-row="0">—</span>.</p>
+    </div>
+    <div class="mt-geo-lenses" data-draw="geo-lens-counts" data-source="geo_schema geo_news"></div>
+    <div class="mt-tech-grid" id="geo-grid" data-draw="geo-grid" data-source="geo_schema geo_news"></div>
+    <details class="mt-card mt-tech-schema" id="geo-schema">
+      <summary class="mt-h3">분류 기준 보기: MECE 스키마</summary>
+      <p class="mt-note">국제 뉴스는 지역·주제·행위자가 섞여 있어, 서로 배타적으로 나뉘는 축인 '지역(전장·관계)'만 분류로 쓰고 통상·에너지·군사·제재는 기사에 붙이는 '렌즈'로 두었습니다. 한 기사는 한 지역에만 들어가며, 여러 지역에 걸리면 구체적인 양자 관계(미·중, 한반도 등)가 먼저 가져가고 '글로벌·기타'가 마지막입니다. '주요' 이슈는 같은 사건을 다룬 다른 헤드라인 수(보도량)로 정렬했습니다. 출처는 Google News 한국어·영어판입니다.</p>
+      <div class="mt-scroll"><table class="mt-table mt-tech-table" data-source="geo_schema" data-row-key="id">
+        <thead><tr><th data-field="name_ko">지역 · 렌즈</th><th data-field="scope">범위</th><th data-field="market">연결 시장</th></tr></thead>
+        <tbody data-draw="geo-schema-rows"></tbody>
       </table></div>
     </details>
   </section>

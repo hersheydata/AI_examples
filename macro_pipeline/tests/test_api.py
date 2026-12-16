@@ -110,4 +110,5 @@ def test_daily_job_continues_after_failed_step(client):
     # offline + empty cache: collect and tech keep their files and fail, dashboard still rebuilds
     assert done["status"] == "partial", done
     assert any(line.startswith("dashboard:") for line in done["log"])
+    assert any(line.startswith("geo:") for line in done["log"])  # no earlier file: empty file written
     assert client.get("/api/dashboard/history").json()  # charts kept from the previous file

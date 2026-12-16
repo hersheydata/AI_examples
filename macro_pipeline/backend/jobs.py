@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
-from .. import collect, config, dashboard_export, net, report, tech_news
+from .. import collect, config, dashboard_export, geopolitics, net, report, tech_news
 from .schemas import JobRequest
 
 KST = ZoneInfo(config.TIMEZONE)
@@ -42,6 +42,13 @@ def step_tech(day: date, req: JobRequest, log) -> None:
         log(f"  WARN {err}")
 
 
+def step_geo(day: date, req: JobRequest, log) -> None:
+    path, out = geopolitics.run(day, req.geo_days)
+    log(f"geo: {path.name} ({len(out['news'])} stories)")
+    for err in out["errors"]:
+        log(f"  WARN {err}")
+
+
 def step_dashboard(day: date, req: JobRequest, log) -> None:
     out, data = dashboard_export.run(day, article_only=req.article_only)
     log("dashboard: " + ", ".join(f"{k}={len(v)}" for k, v in data.items()))
@@ -55,9 +62,10 @@ def step_report(day: date, req: JobRequest, log) -> None:
 PIPELINES = {
     "collect": [step_collect],
     "tech": [step_tech],
+    "geo": [step_geo],
     "dashboard": [step_dashboard],
     "report": [step_report],
-    "daily": [step_collect, step_tech, step_dashboard],
+    "daily": [step_collect, step_tech, step_geo, step_dashboard],
 }
 
 
