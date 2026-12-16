@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -28,10 +29,11 @@ from . import config, sources
 from .collect import today_kst
 from .report import latest, load_snapshots, merged_news
 
-BRIEF_DIR = config.ROOT / "data" / "brief"
-ARTICLE_DIR = config.ROOT / "data" / "article"
-TECH_DIR = config.ROOT / "data" / "tech"
-DEFAULT_OUT = config.ROOT / "data" / "dashboard.json"
+BRIEF_DIR = config.DATA_DIR / "brief"
+ARTICLE_DIR = config.DATA_DIR / "article"
+TECH_DIR = config.DATA_DIR / "tech"
+GEO_DIR = config.DATA_DIR / "geo"
+DEFAULT_OUT = config.DATA_DIR / "dashboard.json"
 HISTORY_DAYS = 370
 HISTORY_KEYS = ["usdkrw", "dxy", "wti", "brent", "gold", "tlt", "ief"]
 UST_KEYS = {"3 Mo": "ust_3m", "1 Yr": "ust_1y", "2 Yr": "ust_2y", "5 Yr": "ust_5y", "10 Yr": "ust_10y", "30 Yr": "ust_30y"}
@@ -39,6 +41,18 @@ UST_LABELS = {"3 Mo": "미국채 3개월", "1 Yr": "미국채 1년", "2 Yr": "�
               "10 Yr": "미국채 10년", "30 Yr": "미국채 30년"}
 UST_YEARS = {"3 Mo": 0.25, "1 Yr": 1, "2 Yr": 2, "5 Yr": 5, "10 Yr": 10, "30 Yr": 30}
 NEWS_PER_SECTION = 6
+# snapshot keys refreshed together during the day (see backend.scheduler); meta shows <tier>_at
+REFRESH_TIERS = {"markets": ["markets", "ust", "fed_funds_futures"], "news": ["news"],
+                 "macro": ["policy_rates", "us_macro", "oecd"]}
+
+
+def _refreshed(snaps: list, keys: list) -> str | None:
+    """When the data of these snapshot keys was last fetched (older snapshots: their generated_at)."""
+    for snap in snaps:
+        if any(snap.get(k) for k in keys):
+            stamps = [(snap.get("refreshed_at") or {}).get(k) for k in keys]
+            return max((s for s in stamps if s), default=snap.get("generated_at"))
+    return None
 
 
 def r(value, digits=2):
@@ -163,18 +177,36 @@ def article_rows(day: date) -> list:
     return []
 
 
+def _latest_feed(folder, day: date) -> tuple[list, list]:
+    """Newest non-empty news file on or before ``day`` (any age, so a tab is never blank):
+    (schema, news rows). Each row carries as_of, fetched_at, source and stale_days."""
+    files = sorted((p for p in folder.glob("*.json") if p.stem <= day.isoformat()), reverse=True) if folder.exists() else []
+    schema = []
+    for path in files:
+        try:
+            feed = json.loads(path.read_text(encoding="utf-8"))
+            stale = (day - date.fromisoformat(feed.get("as_of") or path.stem)).days
+        except (ValueError, OSError):
+            continue
+        schema = schema or feed.get("schema", [])
+        if feed.get("news"):
+            meta = {"as_of": feed.get("as_of"), "fetched_at": feed.get("fetched_at"),
+                    "source": feed.get("source"), "stale_days": stale}
+            return feed.get("schema") or schema, [{**row, **meta} for row in feed["news"]]
+    return schema, []
+
+
 def tech_rows(day: date) -> tuple[list, list]:
-    """Latest TechCrunch trends file (``python -m macro_pipeline.tech_news``) within 3 days: (schema, news)."""
-    for i in range(3):
-        path = TECH_DIR / f"{(day - timedelta(days=i)).isoformat()}.json"
-        if path.exists():
-            tech = json.loads(path.read_text(encoding="utf-8"))
-            meta = {"as_of": tech.get("as_of"), "source": tech.get("source")}
-            return tech.get("schema", []), [{**row, **meta} for row in tech.get("news", [])]
-    return [], []
+    """Latest TechCrunch trends file (``python -m macro_pipeline.tech_news``): (schema, news)."""
+    return _latest_feed(TECH_DIR, day)
 
 
-def build(day: date) -> dict:
+def geo_rows(day: date) -> tuple[list, list]:
+    """Latest geopolitics file (``python -m macro_pipeline.geopolitics``): (schema, news)."""
+    return _latest_feed(GEO_DIR, day)
+
+
+def build(day: date, history: list | None = None) -> dict:
     snaps = load_snapshots(day)
     if not snaps:
         raise SystemExit("no daily snapshots - run `python -m macro_pipeline.collect` first")
@@ -207,6 +239,7 @@ def build(day: date) -> dict:
         "meta": [{
             "as_of": snaps[0]["as_of"], "generated_at": datetime.now(ZoneInfo(config.TIMEZONE)).isoformat(timespec="seconds"),
             "snapshots": len(snaps), "errors": "; ".join(e.split(":")[0] for e in snaps[0].get("errors", [])),
+            **{f"{tier}_at": _refreshed(snaps, keys) for tier, keys in REFRESH_TIERS.items()},
         }],
         "kpis": kpi_rows(markets, ust),
         "macro": macro_rows(latest(snaps, "us_macro") or {}, latest(snaps, "oecd") or {}),
@@ -221,12 +254,41 @@ def build(day: date) -> dict:
             for f in futures
         ],
         "curve": curve,
-        "history": history_rows(day),
+        "history": history if history is not None else history_rows(day),
         "news": news,
         "brief": brief_rows(day),
         "article": article_rows(day),
         **dict(zip(("tech_schema", "tech_news"), tech_rows(day))),
+        **dict(zip(("geo_schema", "geo_news"), geo_rows(day))),
     }
+
+
+def run(day: date, out=DEFAULT_OUT, article_only: bool = False, reuse_history: bool = False) -> tuple:
+    """Write the dashboard file; ``article_only`` refreshes article/tech keys of an existing file
+    without any network access. Returns (path, data)."""
+    if article_only:
+        with open(out, encoding="utf-8") as fh:
+            data = json.load(fh)
+        data["article"] = article_rows(day)
+        data["brief"] = brief_rows(day)
+        data["tech_schema"], data["tech_news"] = tech_rows(day)
+        data["geo_schema"], data["geo_news"] = geo_rows(day)
+    else:
+        history = None
+        if reuse_history and os.path.exists(out):  # light rebuild: keep charts, re-read snapshots
+            with open(out, encoding="utf-8") as fh:
+                history = json.load(fh).get("history") or None
+        data = build(day, history)
+        if not data["history"] and os.path.exists(out):
+            # history is fetched live; if that failed (offline, no cache) keep yesterday's charts
+            with open(out, encoding="utf-8") as fh:
+                data["history"] = json.load(fh).get("history", [])
+            data["meta"][0]["errors"] = "; ".join(filter(None, [data["meta"][0]["errors"], "history(이전 값 유지)"]))
+    tmp = f"{out}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, out)
+    return out, data
 
 
 def main() -> None:
@@ -234,18 +296,10 @@ def main() -> None:
     parser.add_argument("--date", help="date (KST), default today")
     parser.add_argument("--out", default=str(DEFAULT_OUT))
     parser.add_argument("--article-only", action="store_true",
-                        help="only refresh the article and tech keys of an existing output file (no network)")
+                        help="only refresh the article, brief, tech and geo keys of an existing output file (no network)")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else today_kst()
-    if args.article_only:
-        with open(args.out, encoding="utf-8") as fh:
-            data = json.load(fh)
-        data["article"] = article_rows(day)
-        data["tech_schema"], data["tech_news"] = tech_rows(day)
-    else:
-        data = build(day)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+    _, data = run(day, args.out, args.article_only)
     print(f"wrote {args.out}: " + ", ".join(f"{k}={len(v)}" for k, v in data.items()))
 
 

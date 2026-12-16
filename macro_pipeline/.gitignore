@@ -1,2 +1,4 @@
 reports/weekly/*.html
 __pycache__/
+data/cache/
+*.tmp

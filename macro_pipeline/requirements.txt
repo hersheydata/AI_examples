@@ -1,0 +1,6 @@
+# Runtime. Pinned to the versions tested; install offline with
+#   pip download -r requirements.txt -d wheels       (once, online)
+#   pip install --no-index --find-links wheels -r requirements.txt
+requests==2.34.2
+fastapi==0.168.1
+uvicorn==0.54.0

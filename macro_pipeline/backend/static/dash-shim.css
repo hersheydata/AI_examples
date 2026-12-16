@@ -1,0 +1,32 @@
+/* Host variables the dashboard expects from the Claude artifact runtime, filled from
+   design_system/tokens.json so the page renders identically when served by the local backend. */
+:root {
+  color-scheme: light dark;
+  --color-bg: #f9f9f7; --color-panel: #ffffff; --color-fg: #191919; --color-fg-muted: #5f5f5b;
+  --color-border-line: #e2e2dc; --cds-border: #e2e2dc;
+  --series-1: #257de0; --series-2: #f47230; --series-3: #00b894; --series-4: #f2a600;
+  --cds-chart-muted: #a9a9a3; --cds-chart-grid: #ecece6; --cds-chart-axis: #c9c9c2; --cds-chart-reference: #7d7d77;
+  --cds-text-secondary: #5f5f5b; --cds-surface-popover: #ffffff; --cds-shadow-popover: 0 4px 16px rgba(0,0,0,0.12);
+  --cds-font-size-title: 26px; --cds-font-size-heading: 17px; --cds-font-size-body: 14px; --cds-font-size-caption: 12px;
+  --cds-font-weight-medium: 600;
+  --cds-gap-xs: 4px; --cds-gap-sm: 8px; --cds-gap-md: 12px; --cds-gap-lg: 16px; --cds-gap-xl: 24px;
+  --cds-pad-sm: 8px; --cds-pad-md: 12px; --cds-pad-lg: 16px; --cds-radius: 8px;
+  --font-anthropic-sans: Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", system-ui, sans-serif;
+  --font-anthropic-serif: "Source Serif 4", "Noto Serif KR", Georgia, serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #111110; --color-panel: #191919; --color-fg: #efefef; --color-fg-muted: #a3a39d;
+    --color-border-line: #34342f; --cds-border: #34342f;
+    --series-1: #338ced; --series-2: #e76624; --series-3: #00a888; --series-4: #d28e05;
+    --cds-chart-muted: #6b6b66; --cds-chart-grid: #2a2a27; --cds-chart-axis: #55554f; --cds-chart-reference: #8f8f89;
+    --cds-text-secondary: #a3a39d; --cds-surface-popover: #191919; --cds-shadow-popover: 0 4px 16px rgba(0,0,0,0.5);
+  }
+}
+html, body { margin: 0; background: var(--color-bg); color: var(--color-fg); font-family: var(--font-anthropic-sans); }
+body { padding: 24px clamp(12px, 3vw, 40px); }
+.dash-skeleton { color: transparent !important; background: var(--color-border-line); border-radius: 4px; animation: dash-pulse 1.2s ease-in-out infinite; }
+@keyframes dash-pulse { 50% { opacity: 0.5; } }
+#dash-local-bar { font: 12px/1.5 var(--font-anthropic-sans); color: var(--color-fg-muted); margin: 0 0 12px; display: flex; gap: 12px; flex-wrap: wrap; }
+#dash-local-bar[data-state="error"] { color: #c62828; }
+@media print { #dash-local-bar { display: none; } }

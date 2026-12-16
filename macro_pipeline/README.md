@@ -44,9 +44,10 @@ python -m macro_pipeline.dashboard_export --article-only
 ```
 
 - `dashboard/` (`index.html`, `style.css`, `app.js`): Claude 아티팩트 "Daily Macro Tracker"의
-  화면 파일. "요약 리포트"(기본으로 열림)와 "대시보드" 두 탭으로 나뉜다. 데이터는
-  `dashboard.json` 하나를 첨부 파일로 올려 10개 데이터셋
-  (`meta, kpis, macro, policy, futures, curve, history, news, brief, article`)이 나눠 읽는다.
+  화면 파일. "요약 리포트"(기본으로 열림), "대시보드", "테크 트렌드", "지정학·국제관계" 네 탭으로 나뉜다.
+  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 14개 데이터셋
+  (`meta, kpis, macro, policy, futures, curve, history, news, brief, article, tech_schema, tech_news,
+  geo_schema, geo_news`)이 나눠 읽는다.
 - `data/brief/<날짜>.json`: 주요 뉴스 요약. 키는 `top, price, employment, fx, rates, oil, gold`,
   값은 불릿 문자열 목록. 수집된 헤드라인을 읽고 Claude가 작성한다.
 - `data/article/<날짜>.json`: "요약 리포트" 탭의 서술형 글.
@@ -57,9 +58,51 @@ python -m macro_pipeline.dashboard_export --article-only
   분야별 최근 7일 최신 기사 3건. 한 기사는 한 분야에만 들어간다(구체적 분야 우선, AI는 마지막).
   `title_ko`(한국어 제목)는 비어 있으면 Claude가 채운다. 소스는 TechCrunch RSS, 접속이 막히면
   Google News `site:techcrunch.com` 으로 대체한다.
+- `data/geo/<날짜>.json`: "지정학·국제관계" 탭. `python -m macro_pipeline.geopolitics` 가 만든다(daily 작업에 포함).
+  국제 이슈를 겹치지 않는 8개 지역(미·중, 한반도, 러·우, 중동, 일본·인도태평양, 유럽·NATO, 미주, 글로벌·기타)으로 나누고,
+  통상·에너지·군사·제재는 렌즈 태그(연결 시장: 환율·유가·금·금리)로 붙인다. 지역별로 최근 3일 보도량이 많은 사건 4건.
+  소스는 Google News RSS 한국어·영어판(키 불필요).
 - `design_system/`: 대시보드 UI의 디자인 시스템 원본 (`tokens.json`, `components/bundle.css`,
   컴포넌트별 `preview.html` = 스토리, `README.md` = 가이드). 아티팩트
   "Macro Tracker Design System"에 같은 파일이 게시돼 있다.
+
+## 로컬 백엔드 (FastAPI)
+
+수집·대시보드·리포트를 한 서버에서 돌리고, 대시보드 화면도 그대로 띄운다. 외부 의존성은
+`requests`, `fastapi`, `uvicorn` 세 개뿐이며 d3도 `backend/static/vendor/`에 들어 있어 인터넷 없이 열린다.
+
+```bash
+pip install -r macro_pipeline/requirements.txt
+python -m macro_pipeline.backend                 # http://127.0.0.1:8000/dashboard/ , API 문서 /docs
+python -m macro_pipeline.backend --offline       # 네트워크 없이 캐시로만 동작
+```
+
+| 경로 | 내용 |
+| --- | --- |
+| `GET /dashboard/` | 대시보드 (아티팩트와 같은 `dashboard/` 파일 + 로컬용 `dash` 셤) |
+| `GET /api/health` | 네트워크 모드, HTTP 캐시 현황, 최신 스냅샷·대시보드 기준일 |
+| `GET /api/dashboard[/{dataset}]` | `dashboard.json` 전체 또는 데이터셋 하나 |
+| `GET /api/{snapshots,briefs,articles,tech,geo}[/latest\|/{날짜}]` | 날짜별 파일 |
+| `PUT /api/{briefs,articles}/{날짜}` | 요약·서술형 글 저장 (스키마 검증) |
+| `GET /api/reports/weekly[/{날짜}?format=md\|html]` | 주간 리포트 |
+| `GET /api/stream` | 실시간 스트림(SSE). `dashboard.json`이 바뀌면 `update` 이벤트 → 대시보드가 자동으로 다시 그림 |
+| `POST /api/jobs/{collect,tech,geo,dashboard,report,daily}` | 파이프라인 실행 (`daily` = collect→tech→geo→dashboard, `live-markets`·`live-news`·`live-macro` = 소스 묶음별 부분 갱신), `GET /api/jobs/{id}`로 로그 확인 |
+
+- **HTTP 캐시와 오프라인 모드** (`net.py`): 모든 외부 요청 응답을 `data/cache/http/`에 저장한다.
+  `MACRO_NET_MODE=online`(기본)은 실패 시 마지막 캐시로 대체, `offline`은 캐시만 사용, `refresh`는 캐시 대체 없음.
+  모든 소스가 실패하면 기존 스냅샷을 덮어쓰지 않고, 차트용 history를 못 받으면 직전 값을 유지한다.
+- **실시간 갱신 (모든 탭)**: 서버가 떠 있는 동안 소스 묶음별로 다시 수집해 오늘 스냅샷에 합치고 `dashboard.json`을 다시 만든다.
+  열린 대시보드는 `/api/stream`(SSE)으로 즉시 다시 그린다. 주기는 `MACRO_REFRESH`(기본 `markets=15,news=30,macro=360`, `off`로 끔):
+  시장(Yahoo 가격·미 국채 곡선·연방기금선물·차트) 15분, 뉴스(헤드라인·테크·지정학) 30분, 월간지표(BIS·BLS·OECD) 6시간
+  (키 없는 BLS는 IP당 하루 25회라 60분 미만은 거부). 실패한 소스는 직전 값을 유지하고, 화면 상단에 소스별 마지막 갱신 시각을 보여 준다.
+  요약 리포트의 '한눈에 보기' 수치는 실시간이지만, 본문 글은 Claude가 쓰는 것이라 예약 작업이 돌 때 갱신된다.
+- **환경 변수**: `MACRO_DATA_DIR`·`MACRO_REPORT_DIR`(데이터 위치 변경), `MACRO_SCHEDULE_DAILY=06:47`(서버 안에서 매일
+  KST 실행, 월요일엔 주간 리포트도), `MACRO_API_TOKEN`(설정 시 쓰기 요청에 `Authorization: Bearer` 필요).
+- **오프라인 설치**: 인터넷 되는 곳에서 `pip download -r macro_pipeline/requirements.txt -d wheels` 후
+  `pip install --no-index --find-links wheels -r macro_pipeline/requirements.txt`.
+- **테스트**: `pip install -r macro_pipeline/requirements-dev.txt && python -m pytest macro_pipeline/tests`
+  (데이터 사본·오프라인 모드에서 돌아 실제 파일과 네트워크를 건드리지 않음).
+- 기존 CLI(`python -m macro_pipeline.collect` 등)는 그대로 쓸 수 있고, 서버 작업과 같은 `run()` 함수를 공유한다.
 
 ## PowerPoint 장표
 
