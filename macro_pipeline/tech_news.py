@@ -40,7 +40,7 @@ from . import config
 from .collect import today_kst
 from .sources import _get
 
-TECH_DIR = config.ROOT / "data" / "tech"
+TECH_DIR = config.DATA_DIR / "tech"
 PER_DOMAIN = 3
 
 # id, Korean name, English name, scope (what belongs here), TechCrunch topics, Google News fallback keywords
@@ -173,20 +173,32 @@ def schema_rows() -> list:
     return rows
 
 
+def run(day: date, days: int = 7) -> tuple:
+    """Write ``data/tech/<day>.json``; returns (path, data)."""
+    per_domain, source, errors = fetch(days)
+    out = {"as_of": day.isoformat(), "source": source, "errors": errors,
+           "schema": schema_rows(), "news": assign(per_domain)}
+    TECH_DIR.mkdir(parents=True, exist_ok=True)
+    path = TECH_DIR / f"{day.isoformat()}.json"
+    if not out["news"] and path.exists():
+        # every feed failed (e.g. offline with an empty cache): keep the good file
+        raise RuntimeError("no stories fetched; kept existing file. " + "; ".join(errors[:3]))
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return path, out
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--date", help="date (KST), default today")
     parser.add_argument("--days", type=int, default=7, help="look-back window in days")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else today_kst()
-    per_domain, source, errors = fetch(args.days)
-    out = {"as_of": day.isoformat(), "source": source, "errors": errors,
-           "schema": schema_rows(), "news": assign(per_domain)}
-    TECH_DIR.mkdir(parents=True, exist_ok=True)
-    path = TECH_DIR / f"{day.isoformat()}.json"
-    path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
-    print(f"wrote {path}: {len(out['news'])} stories from {source}")
-    for err in errors:
+    try:
+        path, out = run(day, args.days)
+    except RuntimeError as exc:
+        raise SystemExit(str(exc))
+    print(f"wrote {path}: {len(out['news'])} stories from {out['source']}")
+    for err in out["errors"]:
         print(f"  WARN {err}")
 
 

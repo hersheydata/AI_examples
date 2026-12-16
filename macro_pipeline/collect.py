@@ -17,6 +17,9 @@ from zoneinfo import ZoneInfo
 from . import config, sources
 
 
+SOURCE_KEYS = ("markets", "ust", "fed_funds_futures", "policy_rates", "us_macro", "oecd", "news")
+
+
 def today_kst() -> date:
     return datetime.now(ZoneInfo(config.TIMEZONE)).date()
 
@@ -52,6 +55,24 @@ def collect(day: date, news_window: str | None = None) -> dict:
     return snapshot
 
 
+def _empty(value) -> bool:
+    if isinstance(value, dict):
+        return all(_empty(v) for v in value.values())
+    return not value
+
+
+def run(day: date, news_window: str | None = None) -> tuple:
+    """Collect and write ``data/daily/<day>.json``; returns (path, snapshot)."""
+    snapshot = collect(day, news_window)
+    config.DAILY_DIR.mkdir(parents=True, exist_ok=True)
+    path = config.DAILY_DIR / f"{day.isoformat()}.json"
+    if path.exists() and all(_empty(snapshot.get(name)) for name in SOURCE_KEYS):
+        # every source failed (e.g. offline with an empty cache): keep the good file
+        raise RuntimeError("all sources failed; kept existing snapshot. " + " | ".join(e[:160] for e in snapshot["errors"]))
+    path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=1), encoding="utf-8")
+    return path, snapshot
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--date", help="snapshot date (KST), default today")
@@ -59,11 +80,7 @@ def main() -> None:
     args = parser.parse_args()
 
     day = date.fromisoformat(args.date) if args.date else today_kst()
-    snapshot = collect(day, args.news_window)
-
-    config.DAILY_DIR.mkdir(parents=True, exist_ok=True)
-    path = config.DAILY_DIR / f"{day.isoformat()}.json"
-    path.write_text(json.dumps(snapshot, ensure_ascii=False, indent=1), encoding="utf-8")
+    path, snapshot = run(day, args.news_window)
 
     n_news = sum(len(v) for v in (snapshot.get("news") or {}).values())
     print(f"wrote {path} ({n_news} headlines, news window {snapshot['news_window']})")

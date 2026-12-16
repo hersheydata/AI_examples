@@ -21,6 +21,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
@@ -28,10 +29,10 @@ from . import config, sources
 from .collect import today_kst
 from .report import latest, load_snapshots, merged_news
 
-BRIEF_DIR = config.ROOT / "data" / "brief"
-ARTICLE_DIR = config.ROOT / "data" / "article"
-TECH_DIR = config.ROOT / "data" / "tech"
-DEFAULT_OUT = config.ROOT / "data" / "dashboard.json"
+BRIEF_DIR = config.DATA_DIR / "brief"
+ARTICLE_DIR = config.DATA_DIR / "article"
+TECH_DIR = config.DATA_DIR / "tech"
+DEFAULT_OUT = config.DATA_DIR / "dashboard.json"
 HISTORY_DAYS = 370
 HISTORY_KEYS = ["usdkrw", "dxy", "wti", "brent", "gold", "tlt", "ief"]
 UST_KEYS = {"3 Mo": "ust_3m", "1 Yr": "ust_1y", "2 Yr": "ust_2y", "5 Yr": "ust_5y", "10 Yr": "ust_10y", "30 Yr": "ust_30y"}
@@ -229,23 +230,38 @@ def build(day: date) -> dict:
     }
 
 
+def run(day: date, out=DEFAULT_OUT, article_only: bool = False) -> tuple:
+    """Write the dashboard file; ``article_only`` refreshes article/tech keys of an existing file
+    without any network access. Returns (path, data)."""
+    if article_only:
+        with open(out, encoding="utf-8") as fh:
+            data = json.load(fh)
+        data["article"] = article_rows(day)
+        data["brief"] = brief_rows(day)
+        data["tech_schema"], data["tech_news"] = tech_rows(day)
+    else:
+        data = build(day)
+        if not data["history"] and os.path.exists(out):
+            # history is fetched live; if that failed (offline, no cache) keep yesterday's charts
+            with open(out, encoding="utf-8") as fh:
+                data["history"] = json.load(fh).get("history", [])
+            data["meta"][0]["errors"] = "; ".join(filter(None, [data["meta"][0]["errors"], "history(이전 값 유지)"]))
+    tmp = f"{out}.tmp"
+    with open(tmp, "w", encoding="utf-8") as fh:
+        json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+    os.replace(tmp, out)
+    return out, data
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--date", help="date (KST), default today")
     parser.add_argument("--out", default=str(DEFAULT_OUT))
     parser.add_argument("--article-only", action="store_true",
-                        help="only refresh the article and tech keys of an existing output file (no network)")
+                        help="only refresh the article, brief and tech keys of an existing output file (no network)")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else today_kst()
-    if args.article_only:
-        with open(args.out, encoding="utf-8") as fh:
-            data = json.load(fh)
-        data["article"] = article_rows(day)
-        data["tech_schema"], data["tech_news"] = tech_rows(day)
-    else:
-        data = build(day)
-    with open(args.out, "w", encoding="utf-8") as fh:
-        json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
+    _, data = run(day, args.out, args.article_only)
     print(f"wrote {args.out}: " + ", ".join(f"{k}={len(v)}" for k, v in data.items()))
 
 

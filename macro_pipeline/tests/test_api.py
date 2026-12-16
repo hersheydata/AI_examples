@@ -1,0 +1,113 @@
+import json
+
+
+def test_health(client):
+    body = client.get("/api/health").json()
+    assert body["status"] == "ok" and body["net_mode"] == "offline"
+    assert body["latest_snapshot"]
+
+
+def test_dashboard_data(client):
+    full = client.get("/api/dashboard").json()
+    for key in ("meta", "kpis", "macro", "history", "news", "article"):
+        assert key in full
+    assert client.get("/api/dashboard/kpis").json() == full["kpis"]
+    assert client.get("/api/dashboard/nope").status_code == 404
+
+
+def test_dated_files(client):
+    days = client.get("/api/snapshots").json()
+    assert days == sorted(days, reverse=True)
+    latest = client.get("/api/snapshots/latest").json()
+    assert latest["date"] == days[0]
+    assert client.get(f"/api/snapshots/{days[0]}").json()["as_of"] == days[0]
+    assert client.get("/api/snapshots/1999-01-01").status_code == 404
+    assert client.get("/api/snapshots/not-a-date").status_code == 422
+    assert client.get("/api/snapshots/..%2F..%2Fconfig").status_code in (404, 422)
+
+
+def test_put_article_then_article_only_dashboard_job(client, data_dir):
+    day = client.get("/api/dashboard/meta").json()[0]["as_of"]
+    article = {"title": "테스트 제목", "dek": "리드", "sections": [{"heading": "소제목", "paragraphs": ["문단 1", "문단 2"]}]}
+    assert client.put(f"/api/articles/{day}", json=article).status_code == 200
+    assert client.put(f"/api/articles/{day}", json={"dek": "no title"}).status_code == 422
+    assert json.loads((data_dir / "article" / f"{day}.json").read_text())["title"] == "테스트 제목"
+
+    job = client.post("/api/jobs/dashboard", json={"date": day, "article_only": True}).json()
+    done = client.app.state.runner.wait(job["id"], timeout=30)
+    assert done["status"] == "succeeded", done
+    rows = client.get("/api/dashboard/article").json()
+    assert rows[0] == {"id": "title", "kind": "title", "text": "테스트 제목", "as_of": day}
+    assert client.get(f"/api/jobs/{job['id']}").json()["http"]["network"] == 0
+
+
+def test_put_brief(client):
+    day = client.get("/api/dashboard/meta").json()[0]["as_of"]
+    assert client.put(f"/api/briefs/{day}", json={"top": ["a"], "fx": ["b"]}).status_code == 200
+    assert client.get(f"/api/briefs/{day}").json()["fx"] == ["b"]
+
+
+def test_weekly_report_job_offline(client):
+    day = client.get("/api/dashboard/meta").json()[0]["as_of"]
+    job = client.post("/api/jobs/report", json={"date": day, "commentary": {"summary": "요약"}}).json()
+    done = client.app.state.runner.wait(job["id"], timeout=30)
+    assert done["status"] == "succeeded", done
+    assert day in client.get("/api/reports/weekly").json()
+    md = client.get(f"/api/reports/weekly/{day}").text
+    assert "요약" in md
+    assert client.get(f"/api/reports/weekly/{day}?format=html").headers["content-type"].startswith("text/html")
+
+
+def test_collect_offline_empty_cache_keeps_existing_snapshot(client, data_dir):
+    day = client.get("/api/snapshots").json()[0]
+    before = (data_dir / "daily" / f"{day}.json").read_text()
+    job = client.post("/api/jobs/collect", json={"date": day}).json()
+    done = client.app.state.runner.wait(job["id"], timeout=60)
+    assert done["status"] == "failed" and "kept existing snapshot" in done["error"]
+    assert (data_dir / "daily" / f"{day}.json").read_text() == before
+
+
+def test_unknown_job_rejected(client):
+    assert client.post("/api/jobs/deploy").status_code == 422
+
+
+def test_dashboard_page_and_assets(client):
+    assert client.get("/", follow_redirects=False).status_code in (302, 307)
+    page = client.get("/dashboard/").text
+    assert "/static/dash-shim.js" in page and 'data-draw="art-body"' in page
+    for url in ("/dashboard/app.js", "/dashboard/style.css", "/static/vendor/d3.min.js", "/static/dash-shim.css"):
+        assert client.get(url).status_code == 200, url
+
+
+def test_token_protects_writes(monkeypatch):
+    from fastapi.testclient import TestClient
+
+    from macro_pipeline.backend.app import create_app
+    from macro_pipeline.backend.settings import Settings
+
+    app = create_app(Settings(schedule_daily=None, schedule_weekly_report=True, api_token="s3cret"))
+    with TestClient(app) as c:
+        assert c.put("/api/briefs/2026-01-01", json={}).status_code == 401
+        assert c.put("/api/briefs/2026-01-01", json={}, headers={"Authorization": "Bearer s3cret"}).status_code == 200
+        assert c.get("/api/health").status_code == 200
+
+
+def test_scheduler_next_run():
+    from datetime import datetime
+
+    from macro_pipeline.backend.jobs import KST
+    from macro_pipeline.backend.scheduler import next_run
+
+    now = datetime(2026, 12, 16, 7, 0, tzinfo=KST)
+    assert next_run(now, "06:47") == datetime(2026, 12, 17, 6, 47, tzinfo=KST)
+    assert next_run(now, "08:00") == datetime(2026, 12, 16, 8, 0, tzinfo=KST)
+
+
+def test_daily_job_continues_after_failed_step(client):
+    day = client.get("/api/snapshots").json()[0]
+    job = client.post("/api/jobs/daily", json={"date": day}).json()
+    done = client.app.state.runner.wait(job["id"], timeout=120)
+    # offline + empty cache: collect and tech keep their files and fail, dashboard still rebuilds
+    assert done["status"] == "partial", done
+    assert any(line.startswith("dashboard:") for line in done["log"])
+    assert client.get("/api/dashboard/history").json()  # charts kept from the previous file

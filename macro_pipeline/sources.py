@@ -14,25 +14,12 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from urllib.parse import quote
 
-import requests
-
-from . import config
-
-UA = {"User-Agent": "Mozilla/5.0 (X11; Linux x86_64) macro-pipeline/1.0"}
-TIMEOUT = 40
+from . import config, net
 
 
-def _get(url: str, **kwargs) -> requests.Response:
-    headers = {**UA, **kwargs.pop("headers", {})}
-    last_error = None
-    for _ in range(3):
-        try:
-            resp = requests.get(url, headers=headers, timeout=TIMEOUT, **kwargs)
-            resp.raise_for_status()
-            return resp
-        except requests.RequestException as exc:  # retry transient failures
-            last_error = exc
-    raise last_error
+def _get(url: str, **kwargs) -> net.Response:
+    """GET through the on-disk cache (see ``net``): retries, stale-if-error, offline mode."""
+    return net.get(url, **kwargs)
 
 
 # --- helpers on series -------------------------------------------------------
@@ -219,13 +206,12 @@ def fetch_bls(today: date) -> dict:
         "startyear": str(today.year - 2),
         "endyear": str(today.year),
     }
-    resp = requests.post(
-        "https://api.bls.gov/publicAPI/v1/timeseries/data/", json=payload, headers=UA, timeout=TIMEOUT
-    )
-    resp.raise_for_status()
-    body = resp.json()
-    if body.get("status") != "REQUEST_SUCCEEDED":
-        raise RuntimeError(f"BLS: {body.get('message')}")
+    def ok(resp):
+        status = resp.json().get("status")
+        if status != "REQUEST_SUCCEEDED":
+            raise RuntimeError(f"BLS: {resp.json().get('message')}")
+
+    body = net.post_json("https://api.bls.gov/publicAPI/v1/timeseries/data/", payload, validate=ok).json()
     by_id = {}
     for s in body["Results"]["series"]:
         values = {}

@@ -61,6 +61,38 @@ python -m macro_pipeline.dashboard_export --article-only
   컴포넌트별 `preview.html` = 스토리, `README.md` = 가이드). 아티팩트
   "Macro Tracker Design System"에 같은 파일이 게시돼 있다.
 
+## 로컬 백엔드 (FastAPI)
+
+수집·대시보드·리포트를 한 서버에서 돌리고, 대시보드 화면도 그대로 띄운다. 외부 의존성은
+`requests`, `fastapi`, `uvicorn` 세 개뿐이며 d3도 `backend/static/vendor/`에 들어 있어 인터넷 없이 열린다.
+
+```bash
+pip install -r macro_pipeline/requirements.txt
+python -m macro_pipeline.backend                 # http://127.0.0.1:8000/dashboard/ , API 문서 /docs
+python -m macro_pipeline.backend --offline       # 네트워크 없이 캐시로만 동작
+```
+
+| 경로 | 내용 |
+| --- | --- |
+| `GET /dashboard/` | 대시보드 (아티팩트와 같은 `dashboard/` 파일 + 로컬용 `dash` 셤) |
+| `GET /api/health` | 네트워크 모드, HTTP 캐시 현황, 최신 스냅샷·대시보드 기준일 |
+| `GET /api/dashboard[/{dataset}]` | `dashboard.json` 전체 또는 데이터셋 하나 |
+| `GET /api/{snapshots,briefs,articles,tech}[/latest\|/{날짜}]` | 날짜별 파일 |
+| `PUT /api/{briefs,articles}/{날짜}` | 요약·서술형 글 저장 (스키마 검증) |
+| `GET /api/reports/weekly[/{날짜}?format=md\|html]` | 주간 리포트 |
+| `POST /api/jobs/{collect,tech,dashboard,report,daily}` | 파이프라인 실행 (`daily` = collect→tech→dashboard), `GET /api/jobs/{id}`로 로그 확인 |
+
+- **HTTP 캐시와 오프라인 모드** (`net.py`): 모든 외부 요청 응답을 `data/cache/http/`에 저장한다.
+  `MACRO_NET_MODE=online`(기본)은 실패 시 마지막 캐시로 대체, `offline`은 캐시만 사용, `refresh`는 캐시 대체 없음.
+  모든 소스가 실패하면 기존 스냅샷을 덮어쓰지 않고, 차트용 history를 못 받으면 직전 값을 유지한다.
+- **환경 변수**: `MACRO_DATA_DIR`·`MACRO_REPORT_DIR`(데이터 위치 변경), `MACRO_SCHEDULE_DAILY=06:47`(서버 안에서 매일
+  KST 실행, 월요일엔 주간 리포트도), `MACRO_API_TOKEN`(설정 시 쓰기 요청에 `Authorization: Bearer` 필요).
+- **오프라인 설치**: 인터넷 되는 곳에서 `pip download -r macro_pipeline/requirements.txt -d wheels` 후
+  `pip install --no-index --find-links wheels -r macro_pipeline/requirements.txt`.
+- **테스트**: `pip install -r macro_pipeline/requirements-dev.txt && python -m pytest macro_pipeline/tests`
+  (데이터 사본·오프라인 모드에서 돌아 실제 파일과 네트워크를 건드리지 않음).
+- 기존 CLI(`python -m macro_pipeline.collect` 등)는 그대로 쓸 수 있고, 서버 작업과 같은 `run()` 함수를 공유한다.
+
 ## PowerPoint 장표
 
 ```bash

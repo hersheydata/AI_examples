@@ -390,6 +390,21 @@ def build(day: date, snaps: list, commentary: dict) -> Doc:
     return doc
 
 
+def run(day: date, commentary: dict | None = None) -> tuple:
+    """Write ``reports/weekly/<day>.md`` and ``.html``; returns (title, md_path, html_path)."""
+    snaps = load_snapshots(day)
+    if not snaps:
+        raise RuntimeError("no daily snapshots in the last 7 days - run `python -m macro_pipeline.collect` first")
+    doc = build(day, snaps, commentary or {})
+    config.REPORT_DIR.mkdir(parents=True, exist_ok=True)
+    title = f"Weekly Macro Tracker_{day:%y%m%d}"
+    md_path = config.REPORT_DIR / f"{day.isoformat()}.md"
+    html_path = config.REPORT_DIR / f"{day.isoformat()}.html"
+    md_path.write_text(doc.to_markdown(), encoding="utf-8")
+    html_path.write_text(doc.to_html(title), encoding="utf-8")
+    return title, md_path, html_path
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--date", help="report date (KST), default today")
@@ -397,21 +412,14 @@ def main() -> None:
     args = parser.parse_args()
 
     day = date.fromisoformat(args.date) if args.date else today_kst()
-    snaps = load_snapshots(day)
-    if not snaps:
-        raise SystemExit("no daily snapshots in the last 7 days - run `python -m macro_pipeline.collect` first")
     commentary = {}
     if args.commentary:
         with open(args.commentary, encoding="utf-8") as fh:
             commentary = json.load(fh)
-
-    doc = build(day, snaps, commentary)
-    config.REPORT_DIR.mkdir(parents=True, exist_ok=True)
-    title = f"Weekly Macro Tracker_{day:%y%m%d}"
-    md_path = config.REPORT_DIR / f"{day.isoformat()}.md"
-    html_path = config.REPORT_DIR / f"{day.isoformat()}.html"
-    md_path.write_text(doc.to_markdown(), encoding="utf-8")
-    html_path.write_text(doc.to_html(title), encoding="utf-8")
+    try:
+        title, md_path, html_path = run(day, commentary)
+    except RuntimeError as exc:
+        raise SystemExit(str(exc))
     print(f"title: {title}\nwrote {md_path}\nwrote {html_path}")
 
 

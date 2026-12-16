@@ -5,11 +5,14 @@ Every entry here maps to one of the headings of that section:
 Price Level / Employment / Exchange Rate / Interest Rate / Oil / Gold.
 """
 
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-DAILY_DIR = ROOT / "data" / "daily"
-REPORT_DIR = ROOT / "reports" / "weekly"
+# Overridable so a server (or a test) can keep data outside the repository.
+DATA_DIR = Path(os.environ.get("MACRO_DATA_DIR") or ROOT / "data")
+DAILY_DIR = DATA_DIR / "daily"
+REPORT_DIR = Path(os.environ.get("MACRO_REPORT_DIR") or ROOT / "reports" / "weekly")
 
 TIMEZONE = "Asia/Seoul"
 
