@@ -1,322 +1,652 @@
 {
- "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T15:54:18+09:00",
- "source": "TechCrunch RSS (일부 Google News site:techcrunch.com 대체)",
- "errors": [
-  "techcrunch category/artificial-intelligence: ProxyError",
-  "techcrunch category/enterprise: ProxyError",
-  "techcrunch tag/cloud-computing: ProxyError",
-  "techcrunch category/security: ProxyError",
-  "techcrunch category/privacy: ProxyError",
-  "techcrunch category/apps: ProxyError",
-  "techcrunch category/social: ProxyError",
-  "techcrunch category/media-entertainment: ProxyError",
-  "techcrunch category/gaming: ProxyError",
-  "techcrunch category/hardware: ProxyError",
-  "techcrunch category/gadgets: ProxyError",
-  "techcrunch category/robotics: ProxyError",
-  "techcrunch category/transportation: ProxyError",
-  "techcrunch tag/evs: ProxyError",
-  "techcrunch category/space: ProxyError",
-  "techcrunch category/climate: ProxyError",
-  "techcrunch category/biotech-health: ProxyError",
-  "techcrunch category/fintech: ProxyError",
-  "techcrunch category/cryptocurrency: ProxyError",
-  "techcrunch category/commerce: ProxyError"
- ],
- "schema": [
-  {
-   "id": "ai",
-   "type": "domain",
-   "order": 1,
-   "name_ko": "인공지능",
-   "name_en": "AI",
-   "scope": "AI 모델·에이전트·AI 기업과 AI 규제. 다른 산업에 AI를 쓴 이야기는 그 산업으로 분류",
-   "tc_topics": "artificial-intelligence"
-  },
-  {
-   "id": "enterprise",
-   "type": "domain",
-   "order": 2,
-   "name_ko": "엔터프라이즈 SW·클라우드",
-   "name_en": "Enterprise & Cloud",
-   "scope": "기업용 소프트웨어, 개발 도구, 클라우드·데이터센터 인프라",
-   "tc_topics": "enterprise, cloud-computing"
-  },
-  {
-   "id": "security",
-   "type": "domain",
-   "order": 3,
-   "name_ko": "보안·프라이버시",
-   "name_en": "Security & Privacy",
-   "scope": "해킹·유출·취약점, 개인정보와 감시",
-   "tc_topics": "security, privacy"
-  },
-  {
-   "id": "consumer",
-   "type": "domain",
-   "order": 4,
-   "name_ko": "컨슈머 앱·소셜",
-   "name_en": "Apps & Social",
-   "scope": "모바일·웹 앱, 소셜 네트워크, 크리에이터 플랫폼",
-   "tc_topics": "apps, social"
-  },
-  {
-   "id": "media",
-   "type": "domain",
-   "order": 5,
-   "name_ko": "미디어·게임",
-   "name_en": "Media & Gaming",
-   "scope": "음악·영상·출판 등 콘텐츠 산업과 게임",
-   "tc_topics": "media-entertainment, gaming"
-  },
-  {
-   "id": "hardware",
-   "type": "domain",
-   "order": 6,
-   "name_ko": "반도체·하드웨어·기기",
-   "name_en": "Hardware & Devices",
-   "scope": "반도체, 스마트폰·웨어러블 등 기기, 가전",
-   "tc_topics": "hardware, gadgets"
-  },
-  {
-   "id": "robotics",
-   "type": "domain",
-   "order": 7,
-   "name_ko": "로보틱스",
-   "name_en": "Robotics",
-   "scope": "산업·서비스·휴머노이드 로봇과 로봇용 AI",
-   "tc_topics": "robotics"
-  },
-  {
-   "id": "mobility",
-   "type": "domain",
-   "order": 8,
-   "name_ko": "모빌리티·EV",
-   "name_en": "Transportation & EVs",
-   "scope": "전기차, 자율주행, 승차 공유·배달·드론 물류",
-   "tc_topics": "transportation, evs"
-  },
-  {
-   "id": "space",
-   "type": "domain",
-   "order": 9,
-   "name_ko": "우주",
-   "name_en": "Space",
-   "scope": "발사체, 위성, 우주 인프라",
-   "tc_topics": "space"
-  },
-  {
-   "id": "climate",
-   "type": "domain",
-   "order": 10,
-   "name_ko": "기후·에너지",
-   "name_en": "Climate & Energy",
-   "scope": "에너지 생산·저장(배터리·핵융합·지열), 탄소 감축 기술",
-   "tc_topics": "climate"
-  },
-  {
-   "id": "health",
-   "type": "domain",
-   "order": 11,
-   "name_ko": "바이오·헬스케어",
-   "name_en": "Biotech & Health",
-   "scope": "바이오테크, 디지털 헬스, 의료 기기",
-   "tc_topics": "biotech-health"
-  },
-  {
-   "id": "fintech",
-   "type": "domain",
-   "order": 12,
-   "name_ko": "핀테크·크립토",
-   "name_en": "Fintech & Crypto",
-   "scope": "결제·은행·투자 서비스와 가상자산",
-   "tc_topics": "fintech, cryptocurrency"
-  },
-  {
-   "id": "commerce",
-   "type": "domain",
-   "order": 13,
-   "name_ko": "커머스",
-   "name_en": "Commerce",
-   "scope": "전자상거래, 리테일, 음식 배달·마켓플레이스",
-   "tc_topics": "commerce"
-  },
-  {
-   "id": "business",
-   "type": "lens",
-   "order": 1,
-   "name_ko": "비즈니스 이벤트",
-   "name_en": "Business events",
-   "scope": "투자·창업·감원 등 기업 활동. 어느 기술 분야에서든 일어남",
-   "tc_topics": "Startups, Venture, Fundraising, Layoffs"
-  },
-  {
-   "id": "company",
-   "type": "lens",
-   "order": 2,
-   "name_ko": "기업",
-   "name_en": "Companies",
-   "scope": "빅테크 개별 기업. 한 기업이 여러 기술 분야에 걸침",
-   "tc_topics": "Amazon, Google, Meta, Microsoft, Instagram, TikTok, Apple, Nvidia, OpenAI, Anthropic"
-  },
-  {
-   "id": "policy",
-   "type": "lens",
-   "order": 3,
-   "name_ko": "정책·규제",
-   "name_en": "Government & Policy",
-   "scope": "정부·법원·규제. 대상 기술의 분야로 분류하고 정책은 태그로 표시",
-   "tc_topics": "Government & Policy, Policy"
+  "as_of": "2026-12-21",
+  "fetched_at": "2026-12-21T16:29:01+09:00",
+  "source": "Google News (TechCrunch 우선, 부족한 분야는 주요 테크 매체·최근 14일)",
+  "errors": [
+    "techcrunch.com 접속 불가 (20개 피드)"
+  ],
+  "schema": [
+    {
+      "id": "ai",
+      "type": "domain",
+      "order": 1,
+      "name_ko": "인공지능",
+      "name_en": "AI",
+      "scope": "AI 모델·에이전트·AI 기업과 AI 규제. 다른 산업에 AI를 쓴 이야기는 그 산업으로 분류",
+      "tc_topics": "artificial-intelligence"
+    },
+    {
+      "id": "enterprise",
+      "type": "domain",
+      "order": 2,
+      "name_ko": "엔터프라이즈 SW·클라우드",
+      "name_en": "Enterprise & Cloud",
+      "scope": "기업용 소프트웨어, 개발 도구, 클라우드·데이터센터 인프라",
+      "tc_topics": "enterprise, cloud-computing"
+    },
+    {
+      "id": "security",
+      "type": "domain",
+      "order": 3,
+      "name_ko": "보안·프라이버시",
+      "name_en": "Security & Privacy",
+      "scope": "해킹·유출·취약점, 개인정보와 감시",
+      "tc_topics": "security, privacy"
+    },
+    {
+      "id": "consumer",
+      "type": "domain",
+      "order": 4,
+      "name_ko": "컨슈머 앱·소셜",
+      "name_en": "Apps & Social",
+      "scope": "모바일·웹 앱, 소셜 네트워크, 크리에이터 플랫폼",
+      "tc_topics": "apps, social"
+    },
+    {
+      "id": "media",
+      "type": "domain",
+      "order": 5,
+      "name_ko": "미디어·게임",
+      "name_en": "Media & Gaming",
+      "scope": "음악·영상·출판 등 콘텐츠 산업과 게임",
+      "tc_topics": "media-entertainment, gaming"
+    },
+    {
+      "id": "hardware",
+      "type": "domain",
+      "order": 6,
+      "name_ko": "반도체·하드웨어·기기",
+      "name_en": "Hardware & Devices",
+      "scope": "반도체, 스마트폰·웨어러블 등 기기, 가전",
+      "tc_topics": "hardware, gadgets"
+    },
+    {
+      "id": "robotics",
+      "type": "domain",
+      "order": 7,
+      "name_ko": "로보틱스",
+      "name_en": "Robotics",
+      "scope": "산업·서비스·휴머노이드 로봇과 로봇용 AI",
+      "tc_topics": "robotics"
+    },
+    {
+      "id": "mobility",
+      "type": "domain",
+      "order": 8,
+      "name_ko": "모빌리티·EV",
+      "name_en": "Transportation & EVs",
+      "scope": "전기차, 자율주행, 승차 공유·배달·드론 물류",
+      "tc_topics": "transportation, evs"
+    },
+    {
+      "id": "space",
+      "type": "domain",
+      "order": 9,
+      "name_ko": "우주",
+      "name_en": "Space",
+      "scope": "발사체, 위성, 우주 인프라",
+      "tc_topics": "space"
+    },
+    {
+      "id": "climate",
+      "type": "domain",
+      "order": 10,
+      "name_ko": "기후·에너지",
+      "name_en": "Climate & Energy",
+      "scope": "에너지 생산·저장(배터리·핵융합·지열), 탄소 감축 기술",
+      "tc_topics": "climate"
+    },
+    {
+      "id": "health",
+      "type": "domain",
+      "order": 11,
+      "name_ko": "바이오·헬스케어",
+      "name_en": "Biotech & Health",
+      "scope": "바이오테크, 디지털 헬스, 의료 기기",
+      "tc_topics": "biotech-health"
+    },
+    {
+      "id": "fintech",
+      "type": "domain",
+      "order": 12,
+      "name_ko": "핀테크·크립토",
+      "name_en": "Fintech & Crypto",
+      "scope": "결제·은행·투자 서비스와 가상자산",
+      "tc_topics": "fintech, cryptocurrency"
+    },
+    {
+      "id": "commerce",
+      "type": "domain",
+      "order": 13,
+      "name_ko": "커머스",
+      "name_en": "Commerce",
+      "scope": "전자상거래, 리테일, 음식 배달·마켓플레이스",
+      "tc_topics": "commerce"
+    },
+    {
+      "id": "business",
+      "type": "lens",
+      "order": 1,
+      "name_ko": "비즈니스 이벤트",
+      "name_en": "Business events",
+      "scope": "투자·창업·감원 등 기업 활동. 어느 기술 분야에서든 일어남",
+      "tc_topics": "Startups, Venture, Fundraising, Layoffs"
+    },
+    {
+      "id": "company",
+      "type": "lens",
+      "order": 2,
+      "name_ko": "기업",
+      "name_en": "Companies",
+      "scope": "빅테크 개별 기업. 한 기업이 여러 기술 분야에 걸침",
+      "tc_topics": "Amazon, Google, Meta, Microsoft, Instagram, TikTok, Apple, Nvidia, OpenAI, Anthropic"
+    },
+    {
+      "id": "policy",
+      "type": "lens",
+      "order": 3,
+      "name_ko": "정책·규제",
+      "name_en": "Government & Policy",
+      "scope": "정부·법원·규제. 대상 기술의 분야로 분류하고 정책은 태그로 표시",
+      "tc_topics": "Government & Policy, Policy"
+    }
+  ],
+  "news": [
+    {
+      "id": "ai-1",
+      "domain": "ai",
+      "rank": 1,
+      "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
+      "title_ko": "티모시 샬라메, SNL 마무리하며 AI 가드레일 필요성 호소",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOMTJHNkRJdjh5UzBDWDZNd2RON3k1UGFnYXhjdTNXbVVFT2NCT21KQWNQZkxIcVYyLTBJYnhmaGx5bF9zbFppYjlsbVBmWEJwZkkwSnpQTkNyT1htX3NYamZLQUpUT3JFZEdtdzF1aUxmckhFNC03T3J4TXJFMWpSZUdwT1l6YnlkaXBwQjVoaUZpUWxMTkh1YQ?oc=5",
+      "published": "2026-12-20",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "ai-2",
+      "domain": "ai",
+      "rank": 2,
+      "title": "a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld",
+      "title_ko": "AI로 크게 성공한 a16z 마틴 카사도, 자신만의 '웨스트월드' 구축 나서",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQNUdfVHR2a0VDSHJLanlsalVvdS1zY3M4UGZNZGRfX3U2b19PcFRNcHd6Nm1nNFhDQ3d4azdpeFNBeGw1b1d5b1NGTlV4TXJndkhDSkU1QWsxd1BCWGp6TXFtbUxJWWFiNFBfMS0zb0tkSmtnZm14TGxOb0tta2VpTVpGSy1GZVZTQWJIaE5qMTh0MmozVTJNUGhoVmM3bGZYZFV5eFhiOHdrYnVKYnVfbkprNG4?oc=5",
+      "published": "2026-12-20",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "ai-3",
+      "domain": "ai",
+      "rank": 3,
+      "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+      "title_ko": "FAA 내부고발자 \"AI 도입으로 항공관제사들 혼란·불만\"",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPQlVhWUE3alE3Y19jODZrYXN0MWpPSnBubFVGal9Qamt0ZmM5NW5ON3VvX0tCNVVJa0xvaGp5QzhRUzczN1FQWkRpTy1MWjE1dkhGYU9EaDVKaUgtaHdmNUZ0d0xGd25sSDZCOHB4VjNrR3ZEaGFyTTNfZ2lvX2tWMHp6Vlp6Y2ZmRUJ6Uk1fMTF5X2JoRGJWNkN5UkthQmxWRW9EazJYMGNjSG1mZ21YLUxESVpCUjNkSjZHY0JobC1XOE1QUVE?oc=5",
+      "published": "2026-12-19",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "enterprise-1",
+      "domain": "enterprise",
+      "rank": 1,
+      "title": "AWS Builder Center: Stop studying cloud. Start building on it.",
+      "title_ko": "AWS 빌더 센터: 클라우드 공부는 그만, 직접 만들어라",
+      "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQU3JJb3NtOElVR0hPX2h3bXVqSnplRktJSnhleGxXU2p3cmdTZkdXRDRqNUF3Mk54RDNkSS1GS19CUTQ1RFB0VVlaSHg2R19RcTcwZmdXcW9zWWg2ZnE2M25ZMXZiT0huS0JkTmZFYjlfVDJSVnVLTXNxd0lEUFlPY2JLWkhaTEo3elNrQTlBSlZJeFNyRnJZZWpxOXJOUnJjTTlldWRKR3N0WDVEVkZrWA?oc=5",
+      "published": "2026-12-18",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "enterprise-2",
+      "domain": "enterprise",
+      "rank": 2,
+      "title": "Oracle said it immediately sold Microsoft’s abandoned GPUs",
+      "title_ko": "오라클, 마이크로소프트가 포기한 GPU 즉시 판매했다고 밝혀",
+      "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPcG5CTFlDeW5QYXowQVRNWE5RNS1Eam9nMlZ6T0ZTZ21jUGhRVkZJcU54dERzdTFDSkwxY2hUcTJSNW96MGlNNS1NdU11NW1MYkl2dzhxN0NlLUpLYm4xRzZEZnpxRDBrdF8wTVVQUUZpd2Fxb0diejRQaDJ5V2lod3FOdmw2Unl4NDNnd3dVQ2JEQXdxcVdF?oc=5",
+      "published": "2026-12-15",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "enterprise-3",
+      "domain": "enterprise",
+      "rank": 3,
+      "title": "Oracle thumbs its nose at AI bears, says it’s ‘fully funded’ through 2030 for its AI build-out",
+      "title_ko": "오라클, AI 비관론 일축 \"2030년까지 AI 인프라 투자 자금 확보\"",
+      "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNRUhubVNodGduUENPUWt1QTFwamw3dDk5MWJuTy02Sm00RmFWQVY2VkMyckNoM1FBTFZHaldKcEg1d0NlY19iTWRkVXFLMjFiUGwxLUFMQ0VGS0tSemxsVTVjaVlPLS1Xcm1FSVpRdkxLR3VxUXJfWlhCY3dGUXdGOHpIcDZWSi1FV1VMSkVRdjlfY3hQTUczdmQzbE1nTWlHRFptMUNSdWZURk1tUEdDbXF4b0FLQ0VWTTNMcm5PVHRCRnM?oc=5",
+      "published": "2026-12-15",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "security-1",
+      "domain": "security",
+      "rank": 1,
+      "title": "Kathy Hochul’s veto looks like good news for NYC surveillance pricing ban",
+      "title_ko": "캐시 호컬 주지사 거부권, 뉴욕시 '감시 가격' 금지에 호재로 작용할 듯",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOMExueHR6SEkxbnJKeVlJWTRwei01d3FSci16TlFHN1IyX0l3NWFrdU5HeXJkQlE3WjM2aFRBZDkxVTdEUkx2Yzctc3ZOQldfeFJrY2pQc3U2MXNpTUJ1V21ta3ZyRkFFY0RQM3B2bTAwOVJGZlFLZ2VDVEZCa3AwdVhGVkh3c2NRZGpqckp3X0x5VFo4a0lEUWx1WlllZ3I3Yk85b2lKNmZaMm8?oc=5",
+      "published": "2026-12-19",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "security-2",
+      "domain": "security",
+      "rank": 2,
+      "title": "Cybersecurity leaders are not alright",
+      "title_ko": "사이버보안 리더들, 괜찮지 않다",
+      "link": "https://news.google.com/rss/articles/CBMifEFVX3lxTE9vdElIbGQySzBrbDlvT1JuVjhRWVhXc0NwbGNQcnVYMFlhNzBYVlRlUnliR0xpNHZTYUhxYU1objlKZ1BYLVpiRTNZRy03MjJDaV9PUTdVQUY5LVpSQ0Z0Z3BfMWFGLU5zM19WUnNrZHBMZ2VheVpqN2hOeVY?oc=5",
+      "published": "2026-12-19",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "security-3",
+      "domain": "security",
+      "rank": 3,
+      "title": "Google launches Titanium, its first dedicated frontier cyber model",
+      "title_ko": "구글, 첫 프런티어 사이버보안 전용 모델 '티타늄' 출시",
+      "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQTFNSalBoSUc3Nl9xSjF0UzVCT1BNWHVsN3E2Y213Q0tDam0yTExoaXVtSEhrX3UtM2gxbUxKcmhPcGFiWHZqREt4TUdYSDVsZ044VnMySjdDb0hqZGNNdTlrUkhvX3VaeTAzdkp3Y0dYc1NFc1h5eXR0V0FicnEtdlJFdEJySGRHZXp6Q1N1RURVanpyaC1SZ2VtRlE4YzR1WkE?oc=5",
+      "published": "2026-12-16",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "consumer-1",
+      "domain": "consumer",
+      "rank": 1,
+      "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
+      "title_ko": "인도서 점성술 앱이 데이트 앱 추월…AI가 성장 견인",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQU9aelRDYTY2QjVPaFJHYlNjcjV4TzBUUkQ3ZDU3N2pkdUNmek9FZVJqWFRISWpvSXlsRjZ1QVBJWHhma2NKSk1PNDhycU9Zejlnb2xkcXE2NnVFTl9scHhzUl9Wd19GMmtNekFidFR1c3lTTzZiQkhtMzZ5ejdpUS1OZ00xd3dFVW1zeDFzc0Q3Q1k4a1RCRlNPNldFeTF4R1JMN0RONGt1QQ?oc=5",
+      "published": "2026-12-21",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "consumer-2",
+      "domain": "consumer",
+      "rank": 2,
+      "title": "Agentic apps push enterprise software beyond the system of record",
+      "title_ko": "에이전트형 앱, 기업 소프트웨어를 기록 시스템 너머로 확장",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQZzMyOTdHak9vN21GTjdVZzBfYVg5cVJQb2xzeHlMT3Qtb0Vod3J0cmtwbXpIX0N3Vm5uc2pGTWhrb3BGTWtYLTMyQ3d1b3VWdHNRdlBkNjVRZHU1QU9Vb2FfY1lkSzRobWI1QVRkUWtlRzJHVWU3TGZSX1UtcHlJTHZ6c1NGUHFKYXk1dWpDOHZnRWF1clZNQ3pvNnNFR2N6TnQ2MHdidw?oc=5",
+      "published": "2026-12-18",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "consumer-3",
+      "domain": "consumer",
+      "rank": 3,
+      "title": "Lovable now lets you vibe-code native iOS and Android apps",
+      "title_ko": "러버블, 바이브 코딩으로 iOS·안드로이드 네이티브 앱 제작 지원",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNalZ4WkZYS3lxMjZ0ak1zWGVHMHJCMGYyUDcwY1QydEhJVXVKMHlwSGNFSHh0NmVreWFWOTczd2xhNnZOcVU2UzZXYnZBTjFfUHE1aE5kX0c3ekl0WHh3TlF4UmNwQmpSNHdzVEFGdzNOUnBjZGlVWE5KX3RwdHRLaGdEQ3RMYzhKVjhDVUxQdmpQX2daTWhlNw?oc=5",
+      "published": "2026-12-17",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "media-1",
+      "domain": "media",
+      "rank": 1,
+      "title": "‘Dune’ director says ‘there’s no AI in the film’",
+      "title_ko": "'듄' 감독 \"영화에 AI는 쓰지 않았다\"",
+      "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPS19GZVo4ZUpNY0ZEOVpRLUFsS2VvbmdaZEx5MXRNRF9wamlBZGRGMUg1alAta0lPcDhidEQ0dGRnX09icF9Rc2MydlZyaTF4eUQ2UTF4bXZQZUdreXFGRGt1XzNKRm1xSXBpNzRoREZ6TV83ckFTYkdPcG44VGlSUzVkSlc?oc=5",
+      "published": "2026-12-20",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "media-2",
+      "domain": "media",
+      "rank": 2,
+      "title": "Suno’s new Spin feature lets users remix AI music without writing prompts",
+      "title_ko": "수노, 프롬프트 없이 AI 음악 리믹스하는 '스핀' 기능 공개",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNaTltZ1NQR1Y1dGhrTlRpaGN1RE84VktCeWpydVE3R01FbFoxT1pYVnozbWRpM0JuR2VkYk9hckR2S2QtcXF3bEpyT3NleGh2NjE2NVVhTVJvV19qMG0yUEJuVUM0UWwzM3B1S0Z3aWZuaUpWdDZUd2g3UVRKSEtXUDVxamYxYmoxcWlqZE5MYmJQbTdQYVh6S19lU1RSdFhpNk9oQldCaUdOdUU?oc=5",
+      "published": "2026-12-17",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "media-3",
+      "domain": "media",
+      "rank": 3,
+      "title": "Spotify expands audiobook offerings with 30-hour add-on and unlimited listening catalog",
+      "title_ko": "스포티파이, 30시간 추가 요금제·무제한 카탈로그로 오디오북 확대",
+      "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxQZ1B4RV9GRWFnX2xCdGNYMldtUll2ak5yamNOREd5WklRSmJBcFd5Vkl2WDR3UGhTakNfR0FFMUZQUXI3X0pDSE94ZjBDTFlhbVNFWVE1X0c5ZmVCV3czRmpmVjRpbExYcHhwcFpkejBCVWsyNlR2NTk4Znh2RzAxMVdzbE5na0RPN2JTdUdPdjJLY1c1Ync1ZE5RRkdqYU9jZ0w4dDZRbi1tVUZ5SEFsUk0zYVFpTHRMLWM4WHdibw?oc=5",
+      "published": "2026-12-15",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "hardware-1",
+      "domain": "hardware",
+      "rank": 1,
+      "title": "US Senate passes new chip export controls",
+      "title_ko": "미 상원, 새 반도체 수출 통제 법안 통과",
+      "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNOGcyZFI3ZWJRUHNmd2ctU3JWM3RmN1ZYcEdVN09xRWdIUDhrN0lGM2x3LWlxQ3VJeXhaVHNNMVZTZGVSV2xwblpCVm9wQVVQR3ZZbjhOdHlLS29rVHZNNFpWcnlrT3pxajlEc3FoYk51VHZjTnJXNTRMb3VRa2ZKZ3l3?oc=5",
+      "published": "2026-12-20",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "hardware-2",
+      "domain": "hardware",
+      "rank": 2,
+      "title": "The materials stack will determine whether America’s semiconductor revival succeeds",
+      "title_ko": "미국 반도체 부활의 성패는 소재 공급망에 달렸다",
+      "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxNaUR5ZzhhUlZQek9CUm1ZWHhldlRWcUVpU3JtdEl3Y190dnBqSnlZblNIM05vVDZVcGxKeGpUN2d5eFhHNDNIMnpfU0tUNkk1eFNCcGxubXFLZ0h0M3EwQXd4WXFNQnA2SWUxMU1oYU9xMDBBTHg4Q0xsQmpGcWtqc1dXY045MGQxSGxMbU40Y2xCR3R0b2V1N1FJX1QtQlBMeTBfdmVqTVJ4X1Z4bjh0YWYyOWhSUTNNbUN1SER1RFRIQQ?oc=5",
+      "published": "2026-12-19",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "hardware-3",
+      "domain": "hardware",
+      "rank": 3,
+      "title": "The Xteink X4 Classic is a great mini-reader, but it’s not really distraction-free",
+      "title_ko": "엑스팅크 X4 클래식, 훌륭한 소형 리더기지만 방해 요소 완전 차단은 아냐",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTkdaQ1E1ZzF3a2FHZEppbXV4SHdFbDZFdWk2TE1YWlVNZHQtVWIxNE1jVXVLa0xqYTBvMlpKR0tZdVBIYnltWVNWYkN4bDFKVW1GeUJ3VnJibUFUbEQtWkVkV19HLXJRM3lHc09DakM0dDJtYXhpeEctYk1YaXFSWGVqdEhKUWFJMVgyNDIwVldIYXR0UWcxajFqQnphWjdFU05ZcGpCZlptR3RfbHVpXzJ0STBjUQ?oc=5",
+      "published": "2026-12-19",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "robotics-1",
+      "domain": "robotics",
+      "rank": 1,
+      "title": "Will a cuter robot get physical AI into homes faster?",
+      "title_ko": "더 귀여운 로봇이 피지컬 AI의 가정 보급을 앞당길까",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNbTVfeFBpMHozSDZVbXhpal9KS3JVb0V6Wi1qbHJrUUxlaU91a2UxV1NCS1FzRURrWUFyRWhNWWM0M29DOVZqTEhVNXM2QTFmdnNjOFJON2lDZkxQN1ZCUlZDR0ZWMlZ4anNucWxpMFlmVm5kRGJ6OTJCYTZPUU1QWklfMXo3WHU5QWtHVWIwdWU?oc=5",
+      "published": "2026-12-15",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "robotics-2",
+      "domain": "robotics",
+      "rank": 2,
+      "title": "GM’s CEO succession plans are being shaped by AI, autonomy, and robotics",
+      "title_ko": "GM CEO 승계 구도, AI·자율주행·로보틱스가 좌우",
+      "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxORzhNNFRTdXhfZm5OcEkyUjNSbXFfd2RfdjFSa0R1czJKVXlhYXlNcVZUUm9MUVBOWXNRbWU1VmxpNXNOa0FfU3lTMjZDbkUwQTlKeUFucWR3YnBRM2x1ZGs1SWxyTVNjcDlGQkUtMmkxVEtmVEV5SFAtQU5BU1UwTUEzaC0yY242X0RoeG9NdWxicW9rMGl2QURoQ3cyUWI1VkVmTWw2NA?oc=5",
+      "published": "2026-12-15",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "robotics-3",
+      "domain": "robotics",
+      "rank": 3,
+      "title": "Zoox co-founder’s newest project is a shape-shifting delivery robot",
+      "title_ko": "죽스 공동창업자의 신작, 형태가 바뀌는 배송 로봇",
+      "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQTE1mWGdYcFlzeTJLUGlockd3dmwybXBRSXNZTHlLUkl1UGF2R1VBOGRNc0V1Wng5ajBIN1NuWmZqSi1pM2Ftbk9BQnItZmtLaTUta0RGZXQ4TmVTcWppYlNER24yUzkzby1QbDVfTWhKaS1NbF9ROUUzR1dYVEIxYW8zd1pIVGNDWlRhOFV3MGRqY1hKSmhxLTVfQjZhLVdjTWtv?oc=5",
+      "published": "2026-12-11",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "mobility-1",
+      "domain": "mobility",
+      "rank": 1,
+      "title": "Here’s how you perfect the AI that will drive your car",
+      "title_ko": "자율주행차를 운전할 AI를 완성하는 방법",
+      "link": "https://news.google.com/rss/articles/CBMiekFVX3lxTE5YYlRWYkVaQmZ2Mk90cU9FZmFYem4zR3NQLTBIY08xQmprNTc2dFl3ZXNnRV9qZUNjc1BpVXdJeGpCN0lrVW5ycTdYaF8wZ1ItQWktbDdLYTJaTWswZ01BemdGZlNlTHU2VVhUdEdTQm9ndEhPVDlaTGVR?oc=5",
+      "published": "2026-12-18",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "mobility-2",
+      "domain": "mobility",
+      "rank": 2,
+      "title": "Tesla Cybercab crash in Texas comes amid robotaxi expansion",
+      "title_ko": "로보택시 확장 속 텍사스서 테슬라 사이버캡 충돌 사고",
+      "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOOXdfeWFqWnp3ejZWR0NHczVnaHFnNnNMQm1GdDVjR0pWekhtX01hLTZNb1IzMC1ZS191TVJZSTNob284RWVScFNDZFlCcGFMNlNZdjc2QlJTeDdYLUplVms4YVZzZGJYX3BqYXVFc2dKWTVKQV9BaUZrMTk2R2U2OHk0ZDl6M2cxU3U0ZTh4WTJiek84QllKcVpB?oc=5",
+      "published": "2026-12-17",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "mobility-3",
+      "domain": "mobility",
+      "rank": 3,
+      "title": "Still using AI as a typewriter? Civilization's singularity enters reality: Now your AI can autonomously research quantum physics",
+      "title_ko": "아직도 AI를 타자기로 쓰나? 이제 AI가 양자물리학을 스스로 연구한다",
+      "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPeDl0cWZTZXBpbURDSUVaSVJISjJGWGVodnJEM3UwR3o2cm1rV25fRC1EM0J0VjZkU042X3p0X3Z4aVdmbncyVWp1RkVEYlY2MzhrazBuZ3ZFaEhTZFZCdERoWXl3NWFEUTRIVC1yUmplbmpZa1ZndzdXZ0VqOGNkUnhEeDRLeFlqMWtZNWFLVXZHUU5xWWowNnlRZmdYRTMtTkh6TzRHNjEtbVJWS1NuU01zdGZYSTRzMmZRc3hYNUdxeUdFZ29GVXFubWhNWXRIWkJDc3JKV3VJOG43eHdYSFVORUhHdDZCa25EbkRTcDhuNVR6STU0YWFR?oc=5",
+      "published": "2026-12-17",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "space-1",
+      "domain": "space",
+      "rank": 1,
+      "title": "Moonshots, money, and the minds behind Silicon Valley’s biggest bets: StrictlyVC at Google X",
+      "title_ko": "문샷과 돈, 그리고 실리콘밸리 최대 베팅의 주역들: 구글 X의 StrictlyVC",
+      "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxOVGMyN0xNYmlTNWpqemN3TDYyTHRXa0NEcjZEWHJLbzc1SkVoT2ZrazltNUZVVjEzMzVyaEh3ZjVnNlBnTndoRmpvSXR2ZGZaREJFczRpVU80MHhlNGlHX0JNMkFOR1h4Y0RyRVFVNFZDUFM4SGNnTnJLOWViU2hyS3d2VlVYOWtHWXd6cDEwU01QWXlJWm1Wa3NyZHpQR2dlMlBKaFpnb0d2M3RsdURBNl9Melpfcm8tVG51cFJwRnA?oc=5",
+      "published": "2026-12-16",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "space-2",
+      "domain": "space",
+      "rank": 2,
+      "title": "SpaceX is building a 64-foot wall around its data center. Will it stop complaints?",
+      "title_ko": "스페이스X, 데이터센터 둘레에 64피트 벽 건설…민원 잠재울까",
+      "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxOOWpnZFdtd0psY01JOHdBV0JwRFFVUzZFT2QtSU5HY0c5d3E4UUdWZ0ltUkxjaGt2RlY1QWxwX0s1TklORE8wVndTTVU1ajdMdUJ6dWxFTTlKdElWOVFGMlZaTDRtWUU5YURaNmUwbktaYmJGN2RqemdhVUFPWkw5UVhfWW1WanZTeElkRGJzdlhuVWJaWm40cEY2MmpyNDlQVk9yZWY0Zlp5RmZFQUlJMjFEMUZtZFU?oc=5",
+      "published": "2026-12-11",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "space-3",
+      "domain": "space",
+      "rank": 3,
+      "title": "Elon Musk’s Tesla-SpaceX mega-merger was never going to add up",
+      "title_ko": "일론 머스크의 테슬라-스페이스X 초대형 합병은 애초에 맞지 않는 계산",
+      "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPdm01ZFdaOHBNbUc3U0JObUtZaVlhaGpHMk92OGpuUm5DZ3NIZF9tb0c5MFBRMDd1SGN5MC1ELTRRODA3eWpLTU9Bbk9yM3Nab3dvTXVzXzZhSmU3bG5feWtXdDFRV0NLamFYUFJDcFYtQUNhSUY0c1F1YlM5bmpSVmplZUhERzdDX0lPNWNPNEpPOEFrWnRxbzl0ZTY?oc=5",
+      "published": "2026-12-08",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "climate-1",
+      "domain": "climate",
+      "rank": 1,
+      "title": "Exclusive: Marathon Fusion wants to build a gold-spewing power plant, but first it plans to treat cancer",
+      "title_ko": "[단독] 마라톤 퓨전, '금 생산' 발전소 구상…먼저 암 치료에 도전",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQRVZ4SVBNV25qRXJQWWx6aENfWG9qMVYycjF4eGFqNlBCSUZ0Y3NKSWNnem5rbHIzSEp6YUxrcDJOVHg5M1AyNWhWdHNNWmk3cmtIaEo5TnlQRGRFSm1DaHJDQm5CV01aSUZnOThyMjh4Sk1HUFRNSVd6U3dpZU9KSmRJQUw3R0hZNC12OE9tSTZkQkZfbUFwUlhjYWVTSDg5T3ctRzByMTVJNm05M2JGRDZsX0ZrbWNEN2xrODY1N3ZNZ2k0bUE?oc=5",
+      "published": "2026-12-17",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "climate-2",
+      "domain": "climate",
+      "rank": 2,
+      "title": "Exclusive: Crux raises $100M Series C to help finance energy for the AI buildout",
+      "title_ko": "[단독] 크럭스, AI 인프라용 에너지 금융 위해 1억 달러 시리즈C 유치",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOa25hbXUzZFY1bEhBVjlOSDhVVmVqS09YU3pCT2ZTSV80RkVPQ09XaFVjNWlmUF9uYWJOSEw4Yzg3OGhkN2lFdFI3bXktcHBudXZlbmszRENwelAzazhKNmQ4NmxKcDd2X2ZZRU5Jc1h1WXBmY1pCQU9MVHQySXlYdWdrUVpfd0FlWTMtNi1wTjZvM2ZPOTE0alY3OFoxT2FZeWV6bnR3?oc=5",
+      "published": "2026-12-17",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "climate-3",
+      "domain": "climate",
+      "rank": 3,
+      "title": "Fervo Energy gets $4.8B DOE loan to expand its geothermal power plant for Google",
+      "title_ko": "퍼보 에너지, 구글용 지열발전소 확장 위해 美 에너지부서 48억 달러 대출",
+      "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNSDhZallTMW8wVnVDWXQ1ZWl5ZGtYRmZ3Wks1U0tNYWVNb3VSaWtnRHV3a2k5eXVZbHJPeEtOTGV1alFxY3VYN1hCNXdGT2hoVjRTU3ZyU0VxeUxWVzcxRGdoeTQ4cjU2NEl2bk90T2pobVZPVHZDejJ1WG14VGRiV29KNGhPWEtQczBNbHJxTGRhb3NUd0VraG5LMEdNMmxGYUYtMW9ZRWg5emh6cE1UM3dTa08?oc=5",
+      "published": "2026-12-16",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "health-1",
+      "domain": "health",
+      "rank": 1,
+      "title": "AdvancedMD takes healthcare software used by 65,000 providers offline over a 'security concern'",
+      "title_ko": "어드밴스드MD, '보안 우려'로 6만5천 의료기관 쓰는 소프트웨어 중단",
+      "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxObDVVOXQ5VEUtOHJKOGhTcFROeGk1VGR4Q3lhUGJOQlU3WWdORGVPNko4aUtEd180b25HYWE4eEpDZjNuSnZkV3BHSHZWVW1ydTNWLUQ3eTFpdjltcG9VRFB6V0xycEFYY3NlVnZMV2RQQXctTHgwXzhTdUY3aF9RQXVucVlROU8zSVF2OTlLamhGRFllRER3SHVyRlI4QkpuOE10bTUwaWZVLTRmTEhUQlZzaGVyQ2tPZjFxbFlqd3NCRVRGc1E?oc=5",
+      "published": "2026-12-18",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "health-2",
+      "domain": "health",
+      "rank": 2,
+      "title": "Why pharma companies are exploring human cell toxicity testing",
+      "title_ko": "제약사들이 인간 세포 독성 시험을 검토하는 이유",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNcE16UDRtREgwSnN1Y1Vjc2NBS25Gd0REU3ZGZm5mUXR0LWs1OE42MDhJQmZ0aG9wQlBlLV9WUlRYbDhHZnZVc0VNVGJtaWxfd2JLNENRWGt4QkRoeW5uNkNtUUN6cWZoLTEtUzFsMHMzQUF0SjdCUnc1UlJtckxuUzBpaU9WLVJkeUxSZi1YbVNfT2tzNENqcFNzZUsyV25XWEJ3OWMtYmFhZw?oc=5",
+      "published": "2026-12-17",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "health-3",
+      "domain": "health",
+      "rank": 3,
+      "title": "Benchmarks don’t pay claims: Why healthcare needs more than AI models",
+      "title_ko": "벤치마크가 보험금을 지급하진 않는다: 헬스케어에 AI 모델 이상이 필요한 이유",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPNV9BaXc0WXpJdkFxSzhqTG1YenhmSlJvZktRaGdvWk5QYTQ4cDRLUXpCdmZobEVYNEp2T0VqTEEwelZoYnhEWGs4RkZkcVVZeXBrNDgzYlNhajhUdHl5Q09JbW13bElyU3hibk1rSlR3ZkZxWWtRd3l2ZmxVZ1JoLTloQzJuY3NNTVNqVkNKUmMxQ1VFMEw1QWowbTFUSTdGeURhbA?oc=5",
+      "published": "2026-12-17",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "fintech-1",
+      "domain": "fintech",
+      "rank": 1,
+      "title": "Fintech VC Ribbit Capital eyes $1.5B across 3 new funds",
+      "title_ko": "핀테크 VC 리빗 캐피털, 신규 펀드 3개로 15억 달러 조성 추진",
+      "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQWmFvQWlWczhwTWlxMmhqblNRcWVWQU5kOHp5VUJVRS1KQ0hTX2ZjRXN3Zk1EQ191R212OHVKZWg2cEZGLTJLOWdkMkxaVkZpbGkyZFRkN3g1bjRtWWQzTnByeHhTNFdQamcyVnE0alhLYXhlWlh2SEc1UUhCaHBrTFFSXzZpQi1GLXFsd2Q5bG1SbGtPb2JUVg?oc=5",
+      "published": "2026-12-16",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "fintech-2",
+      "domain": "fintech",
+      "rank": 2,
+      "title": "North Korean hackers stole a record $7.4B in cryptocurrency in 2026",
+      "title_ko": "북한 해커, 2026년 암호화폐 사상 최대 74억 달러 탈취",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNOTJXRDg5TzNnM1lSNm9xT0xyN1JrakhBZVliSnpoa1c2b3lpVmR5MFZObTlBRExxRmhTaVo1S1hqT3hHaWpIRUZNVU9hVVJJTEZVQWtIb3Q5dV84eGdLNUZZZHkwMzA4Z0t0U2ROZ0RrTG42aG9KUU1jRUkxb2tscHd6T0FYZEx2enNaWkdPS1I4ck43MlpqWkNJRWU3T3V2TUpDWmplb1BTRXJV?oc=5",
+      "published": "2026-12-16",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "fintech-3",
+      "domain": "fintech",
+      "rank": 3,
+      "title": "As Stripe shows no signs of an IPO, Sequoia raises massive new Stripe-only fund",
+      "title_ko": "스트라이프 IPO 기미 없자 세쿼이아, 스트라이프 전용 대형 펀드 조성",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPOWZ3TUQxbU1RSVZGRlpIOXZBNlliVlNQMEg5OGtYaVVhWDNNS1dQNFBfdTNzcHdodHhzMERYUWxvQkZEbGFBOHdETHZhcmRQdVo0NFVzNWtXSFZWbm5jd3AtdEpyeElhdzZDU19icUdRa3RxN0xrRzZBWkQ1c0s3LWpNTXFoRk1RcEx2eHp4QkFBOE0tcDNZeUtveWJNSlBEWVNYMkZfX0REM1BDMVpYdmJhdw?oc=5",
+      "published": "2026-12-15",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "commerce-1",
+      "domain": "commerce",
+      "rank": 1,
+      "title": "The Future Of Shopping Is All About Contextual Commerce",
+      "title_ko": "쇼핑의 미래는 '맥락형 커머스'에 있다",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQcHJPTkpWaG83SGk5RkpCVno1cXg1QXpoZm1JNjJkRWJQbU5laUp1emZnYnlsVXk2bnFyT1VvZ200YWdTU0o4a2lHYlotWXpYRjVyb2c1aFhrWFhxbDlVdXNpZGFtOC1iTGpDUXJSeDZJeUx2dU9uOElES1hpb2VTLTdqRUxyQnFhTXphRU5yQjZXSXoxXzVSV0hrVHhTLXc?oc=5",
+      "published": "2026-12-18",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "commerce-2",
+      "domain": "commerce",
+      "rank": 2,
+      "title": "Apple’s Vision Pro ‘feels like a dead product’ to its own retail staff",
+      "title_ko": "애플 매장 직원들 \"비전 프로는 죽은 제품 같다\"",
+      "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPUjZxMUFid18yZGQ4RFZBcmNHUVR2TFU2eVVwbTQzRXdlRWQwUjlLYUxyWmZWMzFMQ1duSEJEZ1lUZDUtN2xUdzNPampsXzVudFU3MExiN3M5cHJ4QVNMNEtFTGdacEZ5SHlJMk55cFdUeXJZazAybXlBelg4NFBIOUJxMFZvMVZhczU4b0lXVC1MTkpBckFxa2Fkanh0c3h0NjRwRQ?oc=5",
+      "published": "2026-12-17",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    },
+    {
+      "id": "commerce-3",
+      "domain": "commerce",
+      "rank": 3,
+      "title": "Amazon’s Echo Show 16, shipping now, doubles as an AI-powered family organizer",
+      "title_ko": "아마존 에코쇼 16 출시…AI 기반 가족 일정 관리 기능 겸해",
+      "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQZW1qRVkwbzdGTEphbjFieUc4Ty15UUdTN0dvZjFqcnNfTnFxY25DU3JFZzBhN3Nsc3N0VURaZUJyNl9HTjBDTHhlbWNfQkhLdVpjOG5lbE1NTGF4aGlTWTlQRjJ1bnVqbDRSMWdEc09TeE0tTGhsUmhCaHZRTm9yWUdLXzB5MEFISFIzMVV5bDAxRjRUbXo0ZnZMeXFjUTdieS16R29zZkUybnplZTNB?oc=5",
+      "published": "2026-12-16",
+      "lenses": null,
+      "outlet": "TechCrunch"
+    }
+  ],
+  "takeaways": {
+    "ai": [
+      "유명인 발언·항공관제 현장 증언 등 AI 안전장치 요구가 잇따름",
+      "AI 도입이 현장 혼란을 낳는다는 지적은 규제 논의를 키울 수 있음 (해석)",
+      "FAA의 AI 관제 도입 속도 조정 여부와 a16z 카사도의 신규 프로젝트를 지켜볼 것"
+    ],
+    "enterprise": [
+      "오라클이 MS가 포기한 GPU를 즉시 팔고 2030년까지 자금 확보를 강조함",
+      "AI 인프라 수요가 여전히 견조하다는 공급자 측 신호로 읽힘 (해석)",
+      "오라클 자금조달 구조와 GPU 재판매 수요가 AI 과잉투자 논쟁의 관전 포인트"
+    ],
+    "security": [
+      "구글이 첫 프런티어 사이버보안 전용 모델 '티타늄'을 내놓음",
+      "보안 리더들의 피로 호소 속에 AI 기반 방어 도구 경쟁이 본격화되는 모습 (해석)",
+      "뉴욕 '감시 가격' 금지 등 프라이버시 규제와 보안 AI 채택 속도를 함께 볼 것"
+    ],
+    "consumer": [
+      "러버블이 바이브 코딩으로 iOS·안드로이드 네이티브 앱 제작을 지원함",
+      "인도 점성술 앱 사례처럼 AI가 소비자 앱 판도를 바꾸는 중",
+      "에이전트형 앱이 기업용 소프트웨어 영역까지 넘보는지 지켜볼 것 (해석)"
+    ],
+    "media": [
+      "수노는 프롬프트 없는 AI 리믹스, 스포티파이는 오디오북 상품을 확대함",
+      "'듄' 감독의 AI 미사용 강조는 창작계의 AI 거부감을 보여줌 (해석)",
+      "AI 음악 기능 확대와 저작권·창작자 반응의 충돌 여부가 관전 포인트"
+    ],
+    "hardware": [
+      "미 상원이 새 반도체 수출 통제 법안을 통과시킴",
+      "수출 통제 강화는 반도체 공급망·대중 매출에 직접 영향을 줄 수 있음 (해석)",
+      "하원 처리 여부와 소재 공급망 등 미국 반도체 부활 조건을 지켜볼 것"
+    ],
+    "robotics": [
+      "죽스 공동창업자가 형태가 바뀌는 배송 로봇 프로젝트를 공개함",
+      "GM CEO 승계까지 AI·자율주행·로보틱스가 좌우할 만큼 비중이 커짐",
+      "가정용 피지컬 AI 보급에서 디자인·친밀감이 변수가 될지 볼 것 (해석)"
+    ],
+    "mobility": [
+      "로보택시 확장 중 텍사스에서 테슬라 사이버캡 충돌 사고가 발생함",
+      "사고는 자율주행 안전성 논란과 규제 대응을 다시 부를 수 있음 (해석)",
+      "테슬라 로보택시 확장 일정과 자율주행 AI 학습 방식 변화를 지켜볼 것"
+    ],
+    "space": [
+      "스페이스X가 데이터센터 둘레에 64피트 벽을 세워 민원 대응에 나섬",
+      "테슬라-스페이스X 합병 구상에는 '계산이 안 맞는다'는 비판이 나옴",
+      "머스크 계열사 간 결합 논의와 스페이스X 사업 확장의 지역 마찰을 볼 것 (해석)"
+    ],
+    "climate": [
+      "퍼보 에너지가 구글용 지열발전 확장에 美 에너지부 48억 달러 대출을 받음",
+      "크럭스 1억 달러 유치 등 AI 전력 수요가 청정에너지 자금을 끌어들이는 중",
+      "지열·핵융합 등 신규 전원이 AI 데이터센터 전력난 해법이 될지 볼 것 (해석)"
+    ],
+    "health": [
+      "어드밴스드MD가 보안 우려로 6만5천 의료기관용 소프트웨어를 중단함",
+      "의료 SW 중단은 헬스케어 사이버 리스크의 파급력을 보여줌 (해석)",
+      "제약사의 인간 세포 독성 시험 도입과 AI 모델의 실제 보험 적용을 지켜볼 것"
+    ],
+    "fintech": [
+      "북한 해커가 2026년 암호화폐 사상 최대 74억 달러를 탈취함",
+      "세쿼이아의 스트라이프 전용 펀드, 리빗의 15억 달러 조성 등 핀테크 자금이 몰림",
+      "가상자산 보안 규제 강화와 스트라이프 IPO 시점이 관전 포인트 (해석)"
+    ],
+    "commerce": [
+      "아마존이 AI 기반 가족 일정 관리를 겸한 에코쇼 16을 출시함",
+      "애플 매장 직원 사이에서 비전 프로가 '죽은 제품'이라는 평가가 나옴",
+      "맥락형 커머스 등 AI 기기를 통한 쇼핑 방식 변화가 확산될지 볼 것 (해석)"
+    ]
   }
- ],
- "news": [
-  {
-   "id": "hardware-1",
-   "domain": "hardware",
-   "rank": 1,
-   "title": "Perplexity raises at $35B valuation with participation from Nvidia",
-   "title_ko": "퍼플렉시티, 엔비디아 참여 속 350억 달러 가치로 투자 유치",
-   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPbkRhSVY4a0hhZFlQQzA4UzJ5c19jWFd1ZlBOQ3V5M1JGX1AzeERsQ0xQcXFxU2doWDAwNV9kbTVSWXYxa080Z0IxbHVrcjM0NWxyMVl0V2lReVNkUS1tUDdwaTJmbDBrSGZqaHVFcndIUEp5NlRPaC1oLVB6TnhTYy1mSGhCaDRKcjlOMGg2R0doWmVBRXQ0THhuTERMNjA0bkhDUHNNbVFkOXM?oc=5",
-   "published": "2026-12-14",
-   "lenses": null
-  },
-  {
-   "id": "hardware-2",
-   "domain": "hardware",
-   "rank": 2,
-   "title": "Disney+ will soon include TikTok videos from fans and creators",
-   "title_ko": "디즈니+, 팬·크리에이터의 틱톡 영상 곧 서비스에 담는다",
-   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPV21VVS10Z2FvZjRLdG5OYjVoaFpaZ09LRUd2dDdMXzVzT01QOG5hRk9IakFiSFpvVjJycEpJQjdMdC1FMEpFamhGX1hWdkxJaV9BLTZ6N1otOV8zV3RpT2RpZE91NkNfNHVuMlhPaGxTMUZ0eEhyOXJIbFNuTFdlQTE5YVREMUs0WlUxaVRURWRoR2FGVGxwaUJCUEE?oc=5",
-   "published": "2026-12-14",
-   "lenses": null
-  },
-  {
-   "id": "robotics-1",
-   "domain": "robotics",
-   "rank": 1,
-   "title": "In India, astrology apps have overtaken dating apps, with a boost from AI",
-   "title_ko": "인도에서 AI 업은 점성술 앱, 데이팅 앱 앞질러",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOQU9aelRDYTY2QjVPaFJHYlNjcjV4TzBUUkQ3ZDU3N2pkdUNmek9FZVJqWFRISWpvSXlsRjZ1QVBJWHhma2NKSk1PNDhycU9Zejlnb2xkcXE2NnVFTl9scHhzUl9Wd19GMmtNekFidFR1c3lTTzZiQkhtMzZ5ejdpUS1OZ00xd3dFVW1zeDFzc0Q3Q1k4a1RCRlNPNldFeTF4R1JMN0RONGt1QQ?oc=5",
-   "published": "2026-12-21",
-   "lenses": null
-  },
-  {
-   "id": "robotics-2",
-   "domain": "robotics",
-   "rank": 2,
-   "title": "‘Dune’ director says ‘there’s no AI in the film’",
-   "title_ko": "'듄' 감독 \"영화에 AI는 쓰지 않았다\"",
-   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxPS19GZVo4ZUpNY0ZEOVpRLUFsS2VvbmdaZEx5MXRNRF9wamlBZGRGMUg1alAta0lPcDhidEQ0dGRnX09icF9Rc2MydlZyaTF4eUQ2UTF4bXZQZUdreXFGRGt1XzNKRm1xSXBpNzRoREZ6TV83ckFTYkdPcG44VGlSUzVkSlc?oc=5",
-   "published": "2026-12-20",
-   "lenses": null
-  },
-  {
-   "id": "robotics-3",
-   "domain": "robotics",
-   "rank": 3,
-   "title": "US Senate passes new chip export controls",
-   "title_ko": "미 상원, 새 반도체 수출 통제안 통과",
-   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNOGcyZFI3ZWJRUHNmd2ctU3JWM3RmN1ZYcEdVN09xRWdIUDhrN0lGM2x3LWlxQ3VJeXhaVHNNMVZTZGVSV2xwblpCVm9wQVVQR3ZZbjhOdHlLS29rVHZNNFpWcnlrT3pxajlEc3FoYk51VHZjTnJXNTRMb3VRa2ZKZ3l3?oc=5",
-   "published": "2026-12-20",
-   "lenses": null
-  },
-  {
-   "id": "mobility-1",
-   "domain": "mobility",
-   "rank": 1,
-   "title": "Tesla kicks off regulatory push to bring robotaxi service to California",
-   "title_ko": "테슬라, 캘리포니아 로보택시 서비스 위한 규제 절차 착수",
-   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOVnUzdEVoaW1GbGJGVzdyZnd3emJXNTNWYURWZXZGTlAybDZNenBUSW1IRy1BZEp3TVhtaG16WlFlYTRSaVI4S0J2RmF3NWlvaEhSTWVnTmpTd1ZENnhaekU5b0E4aTFfLWtnenhRdkUxVHY3NDFXcjNmM3o2ZWFuYnhJWElPOUVGdEpseEd0VFhFSVRiZWR1WUNoSjFFN1ZjVUF2VExHQ3dKZw?oc=5",
-   "published": "2026-12-16",
-   "lenses": null
-  },
-  {
-   "id": "mobility-2",
-   "domain": "mobility",
-   "rank": 2,
-   "title": "Vay is bringing its remotely driven cars to robotaxi country",
-   "title_ko": "베이, 원격 운전 차량을 로보택시 격전지에 투입",
-   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPWHJtZ0tKcnExcGRKbkJ3b1FXTlE2aVA1cV9vWkw1a0RTbVM0YktCVm85WjJDRHZuQTlHb2lOV2NfM1ZWRDJTYUwwRW1zd1hOd1lQenBQQzlDSS02Q0FodEdHemhlYnlWRUkwbW9oWUN0Y3cwWHl6N045VGZiRU5RWlh6al9NRmdzbWFiRmRCY3dxZEtWOTVlMDRSSQ?oc=5",
-   "published": "2026-12-14",
-   "lenses": null
-  },
-  {
-   "id": "space-1",
-   "domain": "space",
-   "rank": 1,
-   "title": "Latest News",
-   "title_ko": "최신 뉴스",
-   "link": "https://news.google.com/rss/articles/CBMisAVBVV95cUxQTUpoWEp2SElNeUhpUU1WSFAzRGVORFFveW5VSjJteVQyM0tRdlZIeHY0VW92eEdJM1JwY000Q3FhNDl5N1V2YjFkWnZRbFhHRWdTOS1TSzdfSXc2Qy1PdTQyamxxalYtMzJfMzB2dk9oOXA2aVZUenY2UzZMZmxJaFdQWmFSSktpSGdXQ0hNLS1YVXIySk16bWdtU3gxa3dhdlJFVFVDWS1HSG02dWN5c0FkWDV0cUFhMERjNWU2SFVTRi1lX09MaENFOTdwamlTclZvWkdLNnJwbFVtNzNoLWxldm5FN0tfYlQtOEU0WVd5OUFwb21uMTQwTkxNTHpMVkVuU1c3REdBaTBqdk9lb2FHRGdHTVJ1czFWWUVDbnJTOUVveDdxYUVxNlRIZEFzNmdCbUFFZklsSFRXNWZDQVR1MW1iQklPMm1NaTZMVnpfTjFlMWVTM0dSdGl4Ujd3MXk0ejJTbVNkVVJ5MXhfVDF6anJmb0JNbTRXdlRNUGFWMzRTQ1lERDZ4VTMtLUlrVzVHUmwzX2RCenl4Um5jRG5LUENjd0VNRVdJRGpHU2tsUG5ZV2tWSmYxVFBfaVowVU81bjFmenRTVHNYZk9CM1EyTjJXRkItOUZUM2ZqUGZzWU1hQXVGVkJGLVFhVlhEdm1rYWxzdXBfM24zcnVCR2pjNlEyOGNPeEdadkU5LUVuLWhBTkszbjlKakM5VWYzeWNTQWxpWUpURUtHM0ZueGc4eTMzUzhBUHlVN3RHcm1YSHY3d0paQ182S244ck5Ub3dVa1BfcUNIQWV6a3RFQWlXWDNMUG5xSjNUMmxNajZTUkdvRjE3OFJuLXkyOWxxa09JRm5JUEp0SC1scUhNaklmNThWUDR2RUZoVDBMc3pZSVYyMEZmeHlRX2RXdEQ5?oc=5",
-   "published": "2026-12-19",
-   "lenses": null
-  },
-  {
-   "id": "space-2",
-   "domain": "space",
-   "rank": 2,
-   "title": "2026 | Page 162 of 202",
-   "title_ko": "2026 | 202쪽 중 162쪽",
-   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTE8tMm00MXY2b3dDa04xZkR0RjVfUEx1TTN1R2dIWXJuY1FWVEVjZlhueFYzcWtVR3JyNW8xY29QU3poejdwRGwtNklhNmtidw?oc=5",
-   "published": "2026-12-18",
-   "lenses": null
-  },
-  {
-   "id": "climate-1",
-   "domain": "climate",
-   "rank": 1,
-   "title": "The Xteink X4 Classic is a great mini-reader, but it’s not really distraction-free",
-   "title_ko": "엑스팅크 X4 클래식, 훌륭한 소형 리더기지만 방해 요소가 완전히 없진 않다",
-   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNTkdaQ1E1ZzF3a2FHZEppbXV4SHdFbDZFdWk2TE1YWlVNZHQtVWIxNE1jVXVLa0xqYTBvMlpKR0tZdVBIYnltWVNWYkN4bDFKVW1GeUJ3VnJibUFUbEQtWkVkV19HLXJRM3lHc09DakM0dDJtYXhpeEctYk1YaXFSWGVqdEhKUWFJMVgyNDIwVldIYXR0UWcxajFqQnphWjdFU05ZcGpCZlptR3RfbHVpXzJ0STBjUQ?oc=5",
-   "published": "2026-12-19",
-   "lenses": null
-  },
-  {
-   "id": "climate-2",
-   "domain": "climate",
-   "rank": 2,
-   "title": "Antares Nuclear has raised $935M in less than 5 months as AI power demand continues to rise",
-   "title_ko": "안타레스 뉴클리어, AI 전력 수요 증가 속 5개월 만에 9억3,500만 달러 조달",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOTlV4SEhCbGxIc3RQeFlJdEE5U3pIRXhfOWdINzJ6VF9sNGpYQWNTeXVXUG1KXzlERWdrSUtGdExBc3JyUmlza1FRT1M1M2prTXdsWkk2V0xqdW9yNmlmMTlqRVV1MHFadllmV08xRWpzdGdDU1lsc0VIQy1YcXJkdnd6d2RiZFhJdG9GTjRiRmdaWUVhVkJwRGR1aUVwaDV1T09ka1VmazFzT1F2S2h4d1QtamdVUnRvUWtLU19oeFc0R2c?oc=5",
-   "published": "2026-12-14",
-   "lenses": null
-  },
-  {
-   "id": "health-1",
-   "domain": "health",
-   "rank": 1,
-   "title": "Apple says Siri Recap and Live Rewind won’t ship with its latest software update",
-   "title_ko": "애플 \"시리 리캡·라이브 리와인드, 최신 소프트웨어 업데이트에 미포함\"",
-   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxNN21uWklCWE1MOWVFSUNBeFhZWmFxOTBjT0NhWGZFcHM3SFV2eXpOWUFVTUVQX1JpaEtmZTFaOUM0b2EyakhIVnpaWUhlM0VBaGdqNXdwdDZYLTA3djZXT3RscDllMGxzWXh0TDY5UGRfbFlWTUM2aUp6eUlmcm03VE9yM0dXRjlndV9TZGFCUkhjX29DYzVwQkJfNXgxdDJ0N2JsbGE3ZFNadFZxZk56aXdWTE4?oc=5",
-   "published": "2026-12-14",
-   "lenses": null
-  }
- ],
- "takeaways": {
-  "hardware": [
-   "퍼플렉시티가 엔비디아 참여 속에 350억 달러 가치로 투자를 유치했습니다.",
-   "디즈니+는 팬·크리에이터의 틱톡 영상을 곧 서비스에 담을 예정입니다.",
-   "AI 검색에 칩 기업 자금이 들어가는 흐름이 이어질지 볼 만합니다(해석)."
-  ],
-  "robotics": [
-   "미 상원이 새 반도체 수출 통제안을 통과시켰습니다.",
-   "인도에서는 AI를 단 점성술 앱이 데이팅 앱을 앞질렀습니다.",
-   "'듄' 감독은 영화에 AI를 쓰지 않았다고 밝혀 AI 사용 여부가 쟁점이 됐습니다(해석)."
-  ],
-  "mobility": [
-   "테슬라가 캘리포니아 로보택시 서비스를 위한 규제 절차에 착수했습니다.",
-   "베이는 원격 운전 차량을 로보택시 격전지에 투입합니다.",
-   "완전 자율과 원격 운전 방식의 상용화 경쟁이 붙고 있습니다(해석)."
-  ],
-  "climate": [
-   "안타레스 뉴클리어가 5개월도 안 돼 9억3,500만 달러를 조달했습니다.",
-   "배경에는 AI 전력 수요 증가가 있다고 기사는 짚었습니다.",
-   "같은 카드의 엑스팅크 X4 리더기 리뷰는 분야 분류가 맞지 않습니다(해석)."
-  ],
-  "health": [
-   "애플은 시리 리캡·라이브 리와인드가 최신 업데이트에 빠진다고 밝혔습니다.",
-   "애플의 시리 AI 기능 출시가 또 늦어지는 셈입니다(해석).",
-   "다음 업데이트 일정이 확인 포인트입니다(해석)."
-  ]
- }
 }
