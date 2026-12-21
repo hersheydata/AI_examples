@@ -1,6 +1,6 @@
 {
  "as_of": "2026-12-21",
- "fetched_at": "2026-12-21T14:16:49+09:00",
+ "fetched_at": "2026-12-21T15:54:29+09:00",
  "source": "Google News RSS (한국어·영어판, 최근 3일)",
  "errors": [],
  "schema": [
@@ -123,7 +123,7 @@
    "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxPbUZqT1JOWFhrUjFuMUlYbWcxWkNYYXh0NGNMV05DX1JJSUc4MGJrbjk2THpGa01IaWk3MkszU3N4cHNkTnhLS2NpQi00SnRCUVUwOUk4RkczdGxqWVAxME9qQVpxMDVBOUFMT2o3Z2lVYkJsLUdBb3VPWjlWSmlvWXhnRmlaWVpYQUpVUGZVNnNJNXZ6YW4wVzJEYzVCeFh3TGJPR3N0Um9jeWVVSHJZbTNUa1lWcWdlcEdnNmJveFpFb3kzQlJmeDJnclM1UzFyUUgxSmFiR0U0M3lQR2fSAeMBQVVfeXFMTm1XZHRsdmY2YWpTWEhvdTE2UzJ1ZU1mRGNMcldrbWJhQmxyVEZ2azRQNUx0clpVSnh5MUYzT0JjeEJ6NF9yemlIMEt4azdFQVlqX3hydnlZeEJiNHZmbmFLYmJVY19IdW1iV2I5Wjd0eXJsUk5KcmhJT0pFMmdjSFZVQ1QzQXlqcHRSenhZRHFPNG5nUW9zdnRUeWc4X2NOVEpLa3gzRlRuOE5RVGRtcTZONGYwdEpRTzFwQVdEY0YtLUxRVGtFUlppTTRpOVh4VUtQT1dkcEdIejJIeDctM2VBOUk?oc=5",
    "lang": "us",
    "published": "2026-12-20",
-   "coverage": 130,
+   "coverage": 135,
    "lenses": null,
    "markets": null
   },
@@ -131,12 +131,12 @@
    "id": "us_china-2",
    "region": "us_china",
    "rank": 2,
-   "title": "Japan protests China sailing near East China Sea waters",
-   "source": "Yeni Safak English",
-   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPRkNycXhadGIzSGhJNUhXdGxVeDFuMTY3SHRHM3AxSHlpQ1RtdktrdGNteUlDNnRsUXh1c0N5YmJjLWU0MnVZQkZJVG1LMXgxb3RSVF9BS0JkQWo3Vm44MGxvWFZUWk1pcU9KOE9fNWpqbXpNdTUxeE5XcHFmSHNzLVFkNzh3d0hNQlVIU2E2R1JaekVOMUZuZVBB?oc=5",
+   "title": "China, India, South Korea, Japan eye Colombo electric rail project",
+   "source": "Daily Mirror - Sri Lanka",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNamlZQUdvR3Q3Mi1wbE1MWHZQazRodnp0bXpSUXZ3aUhLLVJ1bEtuQ2VZdkxNaXdWVERFRS1kX184QjlJbWNVZ2Z3VF8xNXctZmRueW9OMl9DRDhkZWRqN1VkN3hPaXpLN0V2elF3MXZZbVZnRFJGZW1tMVhFQUZTSmtGNzIzOEJFbFBZM3BDTEljR2tKU2ZYaTJiUUxib01QSnduaURVSkNpVnp3WExiamg5dGFpdw?oc=5",
    "lang": "us",
-   "published": "2026-12-19",
-   "coverage": 50,
+   "published": "2026-12-21",
+   "coverage": 62,
    "lenses": null,
    "markets": null
   },
@@ -149,7 +149,7 @@
    "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxORldHdzFKUHV4QWtTcE92Nl9fZnRYeVB0bkpKWUxYa3NBeXY4NkcxZDdqREw5bldNQUltXzFwbU45ZEdRdVZ1bHpDbHhRUFVsWUs0T2phMnlxT0ZfckMwSFFja2N1amRRMUJ0SGh0RXRCUWVjcGlaMUthRzlWalhNNEZuSS16V3h6NXc?oc=5",
    "lang": "us",
    "published": "2026-12-18",
-   "coverage": 50,
+   "coverage": 52,
    "lenses": null,
    "markets": null
   },
@@ -157,12 +157,12 @@
    "id": "us_china-4",
    "region": "us_china",
    "rank": 4,
-   "title": "China & Taiwan Update, December 18, 2026",
-   "source": "American Enterprise Institute - AEI",
-   "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTFBWcm1Kbk01ZUVnYjJRX3dQdzZuRDdPZGJta2IzNy1QWGdnaWFsbzJ4WHkyOUJ3QzJfODU4UHFuQWUxMFc4UnhtLWlpcEtraHI5c0dnWWRRWlF2cDFwOU5GUWhQUHozQnhYd3p2Ql9wcDY4bTFTNFdn?oc=5",
+   "title": "Yang Ming expands China–Red Sea coverage through slot agreement",
+   "source": "Container News",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOYWVpUDgxRDR4d0Z2cmxTcnlDZjc3TEN2ajhPWXlpTE9tekJJQnJLeEVkX09qeVB1bEJSd0FrNng3dGZkM25fTm1XR0FDaS1GbUtaQTNEYXJoZjhNckNXR0ItUkFzRTR5amNnZ2NYRkRSSHlRUUc5MW9MSVlMSUFXeDZpTzlkRnBBN2xEbUJHcU5TZjRoN2c?oc=5",
    "lang": "us",
-   "published": "2026-12-18",
-   "coverage": 35,
+   "published": "2026-12-20",
+   "coverage": 40,
    "lenses": null,
    "markets": null
   },
@@ -175,7 +175,7 @@
    "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5sSkQtbzdJcGs4TEtiMDJGdXEwUmVzaG5KOXBRVHZaRVZiWEpQbnJTck1rMnVhRjB5SkwxWlFEX3pGcW1XcnJkZG5IODlVeDBya1UybXA4eW4yTXd1cE5fTzNlRUxrMXF6X3JHZG9rV1JOTVN6ODhXQWd0Z2p3bU0?oc=5",
    "lang": "us",
    "published": "2026-12-20",
-   "coverage": 35,
+   "coverage": 34,
    "lenses": null,
    "markets": null
   },
@@ -201,7 +201,7 @@
    "link": "https://news.google.com/rss/articles/CBMiS0FVX3lxTE80UGZXNzA5OGl6VTRSQ25tOHQ2aEdGR3NkSFliYkxrSFhFODRyejlrcnF0WjdXM1J5UFVJTHF1SEkxRXN3MWVuWXhIYw?oc=5",
    "lang": "kr",
    "published": "2026-12-19",
-   "coverage": 8,
+   "coverage": 9,
    "lenses": "military",
    "markets": "금"
   },
@@ -235,11 +235,11 @@
    "id": "russia_ukraine-2",
    "region": "russia_ukraine",
    "rank": 2,
-   "title": "Trump is no ally on Ukraine – but we can defeat Putin without him",
-   "source": "The Independent",
-   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQeDl1NXFMR2FpR1BKMlhfbmRRRExwcjZOM1VKVDREcXdNdW9LdkNnbUNnZEw5UjJqRlR3cGJfVmNaOEFIS3VVTkJ5OGVscVdXV1o1VGxNNjVBWUtTUC1kWERZajBaTHR0SXc5YnJvMGR0YWQzMHBNa3JyV2NsZEJTZzVZd25BUU9jd2hiT1Nvb0dFbzhL?oc=5",
+   "title": "Testing Putin's Patience? Ukraine Hammers Crimean Bridge Right Before Trump's Christmas Ceasefire | Videos",
+   "source": "Hindustan Times",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxQVGlzWXp2VThNY1huSEIyYW9sdnYwbk50VGVMTHUzaHkzazlUa3hkQXRWd3hPQ2ZJTnF0b3ZIQ1pxMjA2TWlSdjdWNzFlM1ltQ2lXNlhQVmxOeF90Y0lGd3JJV05TSlNRSWtlTk84THh2bDFnUVgwMnRibkxTSnhJZGo2ak14MC1pVVYyOGZBVkVwQ1JodU1JV3A0TG1OeDN4TEFNVXNYY0d3Mm9KSEU4a3JyLWVpOUtLc1dXZVBmOHk5NDRyN2ZpcVh1Y0R3SGljWGh3SjJGMzJxY3RONkdKTG1uRFdGckNJ0gHuAUFVX3lxTE1GRmNtODdsYkM5Yll2N3ZROVMzcW5SY1VieVJVeml5ZWdGWmhsaVVUZTh0d3ExaklwcHVOazNLUkhwZ1U3Sl9vU3lteFlHc3BneVJKeUZDWEp1NWZaWGxOWkxtdFhCek9NREJCak9IWDZ0MzJJN2d5Rm5zNU1seXhOeGRjTGltaTRMMXcyZkxfZzlkclE1NHZmWEtXUFRTN0Z1LV90aDJteDhOcWlDRTJpUXJOeFRaOGNvOWNoY3N1dlNnbTloUHZ3UE9hSnptUVlsSjh4NDM5LWxPb0xtTGlJdlZoTTVwZlVsWC04RFE?oc=5",
    "lang": "us",
-   "published": "2026-12-20",
+   "published": "2026-12-19",
    "coverage": 33,
    "lenses": null,
    "markets": null
@@ -248,27 +248,27 @@
    "id": "russia_ukraine-3",
    "region": "russia_ukraine",
    "rank": 3,
-   "title": "Zelensky unveils phased ceasefire plan after talks with Trump | World News",
-   "source": "Hindustan Times",
-   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNMmF4M0tQcXB1X0puUU9oa1cyWFVELVpFM01Jb0Y3TVZqVmhKVFNHSTRzdkRrRU1uaTB6ZW1LYkdqY3dFcW1ldDNKLWIweDJacGR6U2F0Z0NhVDZpT0hRYzZWbUpWcjJoWjM1THA5c3FyMTNOSE5IV0M5Z1ZCNHdtUjJLX0Roa01td2pzMTdSVy1RaGlkOGpRdERVNlVHUkV3bXdFbXFCMEduOFpqX2NpU1IwQkNvTWNHZTQ4RlpubDZMelXSAcgBQVVfeXFMUFVsMFlNRkhFMi1xMDNnVkFseXNVZEszei1YdThubEZPZ3dBTkQyYTBFMEdnVk40OThyN1VGT2ljZW9uZDU3c212NlBxRGtHVEY3bHFZOWVGU3gxZk90WVZwN1hmVzNhZVJkSDVDUHM3bDlDTWJ2WldBMTF0WEQ5RzFaeUxtTlNCNjRCb3VvN3dwblBpYmE2czBlZXJOZVhLSjFpVGoyVkdnYzZsRGlScGs1dm84Xy1LUnljZTFUT2dJdUZjVGNvN1M?oc=5",
+   "title": "Nearly two-thirds of MAGA thinks Trump is ‘too accommodating’ toward Russia: poll",
+   "source": "New York Post",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQaHVRT2V2V3l5clNOdFRVUlNvdm8wN1ZmdXA1Wm1mcWdzUVlIMktuZGhKVEptOUp5UjJacENpYU5DNjNxdTh6R2tPX1N1Z1I5ZlgxTnF2Um1TT1FpeFZzYjlmbExOekJaVHRXakN2UUNaem95NGpObEV1aDNMd0ZMc21hREFZRzUtQ2JubHhRWGZ4Q05tT18wV3VTdEd3OWkzVTRvWVVJTTNrcDFiOUZ3b0M5M0dtQ0ZTOC1JYkhRSC01VERIVnJSR29EWk1KblRU?oc=5",
    "lang": "us",
    "published": "2026-12-18",
-   "coverage": 32,
-   "lenses": null,
-   "markets": null
+   "coverage": 23,
+   "lenses": "military",
+   "markets": "금"
   },
   {
    "id": "russia_ukraine-4",
    "region": "russia_ukraine",
    "rank": 4,
-   "title": "Ukraine strikes Crimea bridge ahead of ceasefire",
-   "source": "The Express Tribune",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxOc1NjRWJGZm9veldEYWNaYmYzRzFYN3laVlRCUVRhQ1ZIUlVZaHF6QWgyRWhGY1NVdUlQYjBGbFVGVGNnb2pmbWk1aTFmUkowRGp4WDR1dUdaNmV2QTZuV3FmSGNSWlJrbWFrR0NYZG1Bekx1a1pmYXdBQUdYZXRwRzBKT1RTamk1Xy1VRjZR0gGWAUFVX3lxTFBwTExaMV9yVWN4eThZVjk4c3MyX0tDQ05DZkxRTUdZMzJobUowZkRyMFU2eVFNQ3dCbGEtdmxlWkY4Ylgyb09fQ00tRFRNVjhheW13X2dUdWxXQWFMa2ZiQ0FYTHlIZWo4MDRvQjBqQlRMallrV1JYanh6UDlNeDg3T25lZTlIenFfYjRWcnpuYVhuUGFLdw?oc=5",
-   "lang": "us",
-   "published": "2026-12-19",
-   "coverage": 24,
-   "lenses": "military",
-   "markets": "금"
+   "title": "성탄 휴전 앞둔 러시아-우크라 공방 '격화'…크림대교 철도 운행 중단",
+   "source": "SBS 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTE41OEFuZ0I3LU9HYlNvX2psQXVfZWFKaEN5TTM5eHJsZkdKM0NRMDZyY3NBQy0yM01FdF83NUpZZWNleUg3N2ZOLVhXYVRKdTdBWWFjQkpnYk10cjVNLV9jazhJWkNMZDVva3c?oc=5",
+   "lang": "kr",
+   "published": "2026-12-21",
+   "coverage": 22,
+   "lenses": null,
+   "markets": null
   },
   {
    "id": "middle_east-1",
@@ -279,7 +279,7 @@
    "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxQQm55QXVQT3BSQ09WRGxjT2lTMzAxVEtWWnY0QWxwMU42WWlTa3VUTkV0ZVF2a0dEUmtvSDNUQVVfZTc4b3RBSEhRNkxGSzJ2LXlja3V5YnlEdVVHb3ZyeVctNFFGbHE0MjNTbW1qaG54Xy11MENEczNaTTh6NmtyajJMbUdhMk9fdS1yek16VWphWFpBeTdZUzZUSW1ySGhiRmc?oc=5",
    "lang": "us",
    "published": "2026-12-20",
-   "coverage": 57,
+   "coverage": 58,
    "lenses": null,
    "markets": null
   },
@@ -292,7 +292,7 @@
    "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQX2hrRVhVZ0YwSDNFYzJkeHRhelB0RnR5Sk9KVDEwemtsNHBuN0NSNUR0eVhlNHFha0lYUDhyNUJmdUV5YXVtMHM2cjVlMUd0UEo0NjNRbnB5d25sV1c2OC16azN2aTE5aVVLWHhkT01tU1dqa25XT1BvelhWTGNEbEVCTVpFTHIxZzhDZW8tOS1LTzg2XzZWVVl2YmhPZlVfRWNKcmVHMm9VZEdwX2xXVFI3WGpnR1ByTWlqNHhEeFVmZnEzcnZHTEcwd1h3Zkpfa1NuWW9vSE9Wdw?oc=5",
    "lang": "us",
    "published": "2026-12-19",
-   "coverage": 29,
+   "coverage": 30,
    "lenses": null,
    "markets": null
   },
@@ -300,19 +300,6 @@
    "id": "middle_east-3",
    "region": "middle_east",
    "rank": 3,
-   "title": "이란 \"중동 외 미국 자산도 공격 가능\"...후티·사우디 교전 격화",
-   "source": "YTN",
-   "link": "https://news.google.com/rss/articles/CBMiXkFVX3lxTE9MYTJuV2QxUFRBR09aVldlSFFVWFNHaG85c1FsTGVMNF9Dek5ueXItYVRYMUtQbnM3SDJUX0F0N0xJQ0xNY0lSOFpmTXVaZng3Zk0wS05YZFl3VUMwMkE?oc=5",
-   "lang": "kr",
-   "published": "2026-12-21",
-   "coverage": 22,
-   "lenses": "military",
-   "markets": "금"
-  },
-  {
-   "id": "middle_east-4",
-   "region": "middle_east",
-   "rank": 4,
    "title": "Saudi-led coalition intercepts Houthi cruise missile, drone targeting Riyadh region",
    "source": "Anadolu Ajansı",
    "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxNUGFzOGd2QnpvbUMtWGRZQXR5Qld0Y3VJWWlxYl92V3E1VmNuTW96Z2IySWh3THl5OTVQYUlrUU9zclE4V2VBVTVyamQ1Z0hSalBZd1JlcXByUm1aZ05TSjNDQWotMXJHdm5LOHZEMGJDaUcySTlKTkpiUndKRlUwN3YtajYwUklKazNLTWRJaW0yNGZiYVM4RW9yY012aml1RWhzeGhualZicVBSXzJDZmlrbWVEVkRDLXBwWTJ0VXo?oc=5",
@@ -323,6 +310,19 @@
    "markets": "금"
   },
   {
+   "id": "middle_east-4",
+   "region": "middle_east",
+   "rank": 4,
+   "title": "Oil Extends Advance as Iran Steps Up Tanker Attacks in Mideast",
+   "source": "Bloomberg.com",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNZFI1WWpPRFdlck92bE1ZUktoMEZjY2s4ckNEMmZsR1JLRFBVbVpRVlNGTFlsYm44ZGhoVTFLSTZzcWI4NVg2Q0swdTdVb2xKNWNZZzhscldPbXRNTllJcEFuaG5IRTVMN3puaWNzbGZVcjM0djdTYmRMTEpUMG5iZXU2Q1BlS2s0YXMtT0tscGNQNG81SlBLWkNXNXNEdw?oc=5",
+   "lang": "us",
+   "published": "2026-12-21",
+   "coverage": 18,
+   "lenses": "energy, military",
+   "markets": "금, 유가"
+  },
+  {
    "id": "indo_pacific-1",
    "region": "indo_pacific",
    "rank": 1,
@@ -331,7 +331,7 @@
    "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOWjJWTkxkaGRiMmNkWE1DaTMtZGlMUHZyMF9oQ3RHc3ZlWFVNX1NHOHdHQ2ZTa3dVWnhPbGxkeEQtLXdnSlpvZzhYMzhYalp5OVpZbVZDTWlGeU9qLVRJQjl1Z2k4aV9VMFk2NHdMZ25sQmRveHRiZkZzcWlreWRKZ3B0d1hieTdfV0t2S2FBV3R6WUJyT0pHTlVaLWZmNVM2a0Q4bWxZck1TMlpfZXVjWThUZ0p2QQ?oc=5",
    "lang": "us",
    "published": "2026-12-19",
-   "coverage": 10,
+   "coverage": 8,
    "lenses": "trade",
    "markets": "환율"
   },
@@ -344,7 +344,7 @@
    "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxObkRWc0R3TXEtQXIwRTEzWmFqbFNsWEY3X3I1Z1BQWmdWZmtmMHNtbDA1WWdfQ3RZbEFrVGN2V1hmbWN5VGRwUTU1Z2V4d0l1U1g1Q1B2NGl6NzZySEtzaVk0ZnNETWdHRWtRdE5XWC1KM3VBZTJsamdZNGh1TWpvUlpKUkJPOTZlMnRWQy1TbTNtdzlwYk1tdG94dw?oc=5",
    "lang": "us",
    "published": "2026-12-20",
-   "coverage": 4,
+   "coverage": 3,
    "lenses": null,
    "markets": null
   },
@@ -352,25 +352,25 @@
    "id": "indo_pacific-3",
    "region": "indo_pacific",
    "rank": 3,
-   "title": "EXCLUSIVE: Chinese, Indian refiners seek to loosen terms in Gulf oil contracts",
-   "source": "Reuters",
-   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRFVsSEs4N1hmS3hrbE02QTJISm8tR2lYX3c3TmpENDEwNkN1b2t6UnFNMm0tMFh0NElXT0RRRU56alVxNjZlNTJPUERuVWpXYzF2RGxaeTdXTXhjVl9aNVFEZVNTSFJmX3NMeTVqT2t1ZVhtWmVrQlhycGhEVGJCb2NVS3dwMjFDckZwSkhBdy1EekJUNFRTcG16TlZJbWU2NXhJVmx3RFI1SGRHZGtIcWdR?oc=5",
-   "lang": "us",
-   "published": "2026-12-18",
-   "coverage": 4,
-   "lenses": "energy",
-   "markets": "유가"
-  },
-  {
-   "id": "indo_pacific-4",
-   "region": "indo_pacific",
-   "rank": 4,
    "title": "캐나다 | 3년 전 외교 파국, 다시 손잡은 캐나다-인도 FTA 협상 타결",
    "source": "밴쿠버 중앙일보",
    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5Ec1lzVzZQYjVzbDFEcFdRWFh1QjJZQi1vbGw0aFI3OWFXTjMtMFdKX0VnVDVOWE02QUFESmRDdjdra1Z4RFVGZDM3YzVDakkwdXZJRGdWdWpQTmpUdm81SDZPN1daMDdWNHk5c3lHZnJUVWpDLVl3?oc=5",
    "lang": "kr",
    "published": "2026-12-19",
    "coverage": 2,
+   "lenses": null,
+   "markets": null
+  },
+  {
+   "id": "indo_pacific-4",
+   "region": "indo_pacific",
+   "rank": 4,
+   "title": "East Timor took ‘precautions’ over Asean-linked Hong Kong centre after report",
+   "source": "South China Morning Post",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOVmZpNm5iUG9kVDlxZ21DWVo1eHBSUENXMGt1XzEzZWdMSHNDNDA3aU9JbFdjSWlMbEJjRUVPT3RxRU9nMFVuMWJQNzBmZl9DVXNIMXRFZTJVbENSamZMNEhiTWIydEdiTjFGMENGSWFMeWRFOEhIQmdCYXVVaEN4T1BaNVQ3WXN1bmJrd0tySTdvNGhFVlAzamZjZWNNYWdMUFc4bFBoOTJTN1BDTm52Qzc1bHVRRVo4RTBCNEFWcXZ2bndSXzdRWlpNU09NcFlIamluQzFpUFVwMzBlaG1sR3ZFbzBDVWvSAecBQVVfeXFMTTZQaktFOXFzQlVmV3UydUt6LWNnYVdodWw5U2RKTGFqd3JtQ293M0t6MFNuY3YwWm83WnBXRWdXUXFnRVdjVVVOZkVrWjd6QXNjZkVVOHZHcHl1dG1ITkVoMV9nQlZrQVJDVWljLWI1ZEV1N0lhNmFBbndnMTE5WDNid1FSblZUejc1Q1p1cWYzd0REbEhTcExFNUhfczcyRHlJa0V6TkdHeU5aWi1GRXd4Qmt1aEROWkc4MXdpbVJEWkRpSWI4M3Y3WHY2bG9vZ19pTDFXa3lXNHo5ZFFJRUVIOEV0RHNn?oc=5",
+   "lang": "us",
+   "published": "2026-12-19",
+   "coverage": 1,
    "lenses": null,
    "markets": null
   },
@@ -383,7 +383,7 @@
    "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQamN5eS1XamRZNGRMazU0Y2s2bW54UERqQkh1NVEwd1EwOEJvMXVfQUJ3RUhsS1pIeGRWb1hiQ1IwdDBPZHRuVjNhSmxmTkJsc0g5ZEFaM0pKWU52STE2VVQzMUtWQW9sRlVlWEVJRVBLeTdaUGM0UmF3bGN4Tmo4OUlCNF9mbkFRa2hkLWMzUVlSUk1lcnRKS24wQnJ0MlJoRExLVTF2OWR6cnFscThLdHB3b9IBuAFBVV95cUxOcUtCVElYZElkcUtuc21sRGZkMjF2UGh2UjRFUUpEcDJyVnZpdjFCNExrT1lHajhPZjd0ZmFqN2tDZnkxeHZHcjNiUWExTXJ3VjlJeXkxb09iaVBEd0RKMUc3ejN2WFBNVXJHZnpCOTJwWDJSZk1idzJxdmRmelFuOEhfWUV3bXFBTXdwWnF4ejFhWFpoSG9jN2xrZ1RlWktyejNSNEdic3piaE5oXy0zMmZsejh5bzhK?oc=5",
    "lang": "us",
    "published": "2026-12-18",
-   "coverage": 41,
+   "coverage": 44,
    "lenses": null,
    "markets": null
   },
@@ -396,7 +396,7 @@
    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZ3Z1aWluTjJDaWIyRE9neWdKRXRnVlZWbVgxYW5ZeWpWMjJDZUFQOWtTcTQzWUhTb19aMlVEeGtaTGIzbGxXSndvTURvdGdNcEl4R09Wc1FWbjVKN0VudVRudzh4VTRLZnpJbGlzNlowY3J4Y0xFVmdvY3luUzBPQXNmbWE?oc=5",
    "lang": "us",
    "published": "2026-12-20",
-   "coverage": 16,
+   "coverage": 17,
    "lenses": null,
    "markets": null
   },
@@ -405,11 +405,11 @@
    "region": "europe",
    "rank": 3,
    "title": "TikTok fined $2 billion as EU targets features that keep users scrolling",
-   "source": "KTTC | Rochester, MN",
-   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPVmNJWUVZaWk2bjFtcDNOV3BQOEpUYkRsRlVPWHFDNG5vOGIybmlWVUhfb0RfWWpxcnI2UFg3YVpBNmU0RVdmS2owaEtIVDdIR3B4bk1ub24teHM5WXBMczVEaXA2anVuTTNYdWRZVlN0MnJpbUFqRDlReGVSWjk4ZHZXMHlBbWdMdHhwRTFEaGVWTjV1Z1JIVnRlZUgtREdrZEotRjBCVEwyQjE0dm1SRzVfc28wQU3SAbcBQVVfeXFMT1ZjSVlFWWlpNm4xbXAzTldwUDhKVGJEbEZVT1hxQzRubzhiMm5pVlVIX29EX1lqcXJyNlBYN2FaQTZlNEVXZktqMGhLSFQ3SEdweG5Nbm9uLXhzOVlwTHM1RGlwNmp1bk0zWHVkWVZTdDJyaW1BakQ5UXhlUlo5OGR2VzB5QW1nTHR4cEUxRGhlVk41dWdSSFZ0ZWVILURHa2RKLUYwQlRMMkIxNHZtUkc1X3NvMEFN?oc=5",
+   "source": "KWCH",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNVmI2ZVRDVHg3YzVVR2VZLTh6UjJ0ckVjd1M0RGR3Qk9naEtJbHNTTU9XRlBrby1WMmZWeFVoTk5sTVFrSjVlNmVkdVRUSXBUUmpxRXlvMVNGc0I2ZFI4WjctYzQ3RlZXYkdBdXduTmpkR2JKOEM4QWpOYmh3d3NUZkptZHd4T0R5dnEwZDR3UkNEd3hITk5GaG16SU1HSTJIQ19n0gG3AUFVX3lxTE5FTkdlYkE1NkJQSEw4V0FqNEhPZTh3b3F6Nk5ua0xoTmxJeGpQX2JUQkxvZmZEWFlud2U2VEEtZ0h6d2NZRzRMQ0prLXJtRTFwWm1vX3J4T2dQMFVCNkFNN1hoZzZsZDgwVVZ2UHRRSFpYMkhjSkNjUS1rMzdTVkw5ZGQtYjZZQTJLbDVqdEp1M0RQNHhkX3hHTmlFVTdHQTJ1V1UwSmkyTTNaTDlFamxiLUdqVy1sRQ?oc=5",
    "lang": "us",
-   "published": "2026-12-21",
-   "coverage": 11,
+   "published": "2026-12-20",
+   "coverage": 10,
    "lenses": null,
    "markets": null
   },
@@ -435,7 +435,7 @@
    "link": "https://news.google.com/rss/articles/CBMie0FVX3lxTE5pbTBHQ05sbUREZ1d2Rl9aeVdQRWtraWNPNTIyWUZSOWVtdmtfaG5MUGtNd2RoZFlPUVRVczhyWDNPN3ZEd3hlUFdXNkN0OWk2ZXJ2bkVUMUV6MHAyU0RMdF9rcDRzT0RWVFVQTk9iTWl5ajBDN3pkXzBoOA?oc=5",
    "lang": "us",
    "published": "2026-12-19",
-   "coverage": 25,
+   "coverage": 22,
    "lenses": null,
    "markets": null
   },
@@ -448,7 +448,7 @@
    "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNeTZpaGpFS3ZmaDgtbm1LU00ybFFBZERiczZ1Y3Bzelh1TlprbzBKQ1NpNnlpemdYMHJ1SG1sMXd5b2EzQk0yUmN0cmxpMXU3U1VkR1R4bkpRMnpfamJDY3VZMW5QWU5HUFp2aWt6SWxrNV9Tb3hxdFcwVGkxTjNidE5YemNISnhIcHVSeWswMDExa0NDdnRVMDFZdFdSSEhzX0V5NkEwSC0yV2NqbXdfWHF3VmlnU1g0dHhkcjdKeFZRNzVNS0M4bXVZaHlkZ2hsU0xuYTFFekw0cE40Z2dGcw?oc=5",
    "lang": "us",
    "published": "2026-12-19",
-   "coverage": 13,
+   "coverage": 12,
    "lenses": null,
    "markets": null
   },
@@ -456,19 +456,6 @@
    "id": "americas-3",
    "region": "americas",
    "rank": 3,
-   "title": "Trump floats U.S. troop withdrawal as he presses Lee on defense costs, trade deficit",
-   "source": "Korea JoongAng Daily",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNSUdCZWFKVlU2UnVrZTVtMnl2LVJESUg3ZnpxS1VEc2pGUlRPLUliandST0JuRW9oY2ZUOTFEclA4V2dEQ3VqbWJaSjAtMVlnZkltLUk1LWxLUWpfYnUzTE9sQy1SN09WQTRtMVBldmZmT1pPZkVoVW5KbUx4N01kTVptcTljZ05vN2tjUTJZNFllYWdZNGNIT1R4bXROdkNTeDZqeVE5VmgxdnlDSUJMcWEtR0FjUXBfaThSRDZPSzhhMV91LUF5X2pzTQ?oc=5",
-   "lang": "us",
-   "published": "2026-12-19",
-   "coverage": 8,
-   "lenses": "trade",
-   "markets": "환율"
-  },
-  {
-   "id": "americas-4",
-   "region": "americas",
-   "rank": 4,
    "title": "캐나다 | 한·캐나다 정상 G20 참석, 이 대통령 귀국길 밴쿠버 방문",
    "source": "밴쿠버 중앙일보",
    "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE5BTUU0UmxLbGM4UWdCa0xVOWJGX1dwMzhRWEpWcnQzb0p3bUNaTzQ1eWo3YndNYWtiY1o3ZDlIN1VBSHBNMGR4d1dEc1Z3b1ZHOEFTR0VBY0RnZmlOQTh1UlJSTU05bEJDbVZkN2JGbl9WRE9XRTk4?oc=5",
@@ -479,6 +466,19 @@
    "markets": null
   },
   {
+   "id": "americas-4",
+   "region": "americas",
+   "rank": 4,
+   "title": "Lee makes self-defense pitch as Trump ties USFK to trade",
+   "source": "Korea JoongAng Daily",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNb3B2cGdLTGRzRFpfSTJZY0hxWWxDSk5LYzlZNGZZZ1Ytbkx3TWpXaGZfWC1FTFNNTk0zRnJfLWtUNEs5blA0Uk1Pd2FjaVJUcmJzcF9zZHl1TkJoa05IazZFYksxTTFvLUh5Y1BHeGsyOVhOQ211T2pMNTFaSWZhX3ZjY1RDVzhOamVMTHJwc1RDLTg3b1VyanpYZFlDUlF1cTdhTWU2Qkk?oc=5",
+   "lang": "us",
+   "published": "2026-12-19",
+   "coverage": 6,
+   "lenses": "trade",
+   "markets": "환율"
+  },
+  {
    "id": "global-1",
    "region": "global",
    "rank": 1,
@@ -487,7 +487,7 @@
    "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaGh1bTZ0WV9ud0dkTmlqdlpVVTc5eHJ0VjVtckFOcTZkWmoxR3ZCb21MQ3N6T0xvWkgyQi1zUlRvUHRobE53RW1tMjIzRWVkNTRoMm5kcG5GbWNFWm1BZklRNEJnYzBUNmhLMmx1UU1lSjRqSUt4djFWREVITGp3eDBzMWNZd1ZDVHZiTTdZYnQ0a1lBVTFsTS03RzRwZGhpS0R0N0hRSDRsNVBialE?oc=5",
    "lang": "us",
    "published": "2026-12-20",
-   "coverage": 20,
+   "coverage": 19,
    "lenses": "military",
    "markets": "금"
   },
@@ -495,11 +495,11 @@
    "id": "global-2",
    "region": "global",
    "rank": 2,
-   "title": "United Nations Fails to Elect New Secretary-General",
+   "title": "United Nations Fails to Name Successor to Secretary-General Guterres",
    "source": "조선일보",
    "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNZHgzUmZxQ1puMktRZU9NcWp3Ulp3bmNxMlZ1aFR6N0FIY3p6UWZ1eVJ1QzBrV21NVTY0RU1mNXBmRm5qdk1NNkZseEhhNkJlTHNSd2FmRjFia0JIbExOQktQSU9yT0VVWVZzTVc1Mm9taUtlMVpFc0dNdTZSLXVBM0lHNTc?oc=5",
    "lang": "us",
-   "published": "2026-12-20",
+   "published": "2026-12-21",
    "coverage": 14,
    "lenses": null,
    "markets": null
@@ -513,7 +513,7 @@
    "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE5hYkdBVHRKUHRtNWdfakd3ZEFZT0R0dDg4ekJLNUFXSXVfbFo2dmxZOVJGYWhmYnBZVTV1VEZYQW8wUjBFMnpLTEUySngxVVhsNU9kSG1NX3NvVDQ?oc=5",
    "lang": "us",
    "published": "2026-12-18",
-   "coverage": 14,
+   "coverage": 13,
    "lenses": null,
    "markets": null
   },
@@ -533,44 +533,44 @@
  ],
  "takeaways": {
   "us_china": [
-   "미 상원이 엔비디아 논란 뒤 대중 반도체 수출을 죄는 법안 3건을 통과시켰습니다(보도 130건).",
-   "일본은 동중국해 인근 중국 선박 항행에 항의했고, 대만 정세 업데이트도 이어졌습니다.",
-   "반도체 통제 강화는 기술주와 위안화 흐름에 부담 요인입니다(해석)."
+   "미 상원이 엔비디아 논란 뒤 대중 반도체 수출을 죄는 법안 3건을 통과시켰습니다.",
+   "중국·인도·한국·일본이 콜롬보 전철 사업 수주를 노리고 있습니다.",
+   "반도체 통제 강화는 기술주와 위안화에 부담 요인입니다(해석)."
   ],
   "korea": [
-   "트럼프 대통령이 김정은 위원장과의 회담 의사를 밝히며 주한미군 철수 카드를 꺼냈습니다.",
+   "트럼프 대통령이 김정은 위원장과 만나겠다며 주한미군 철수 가능성을 언급했습니다.",
    "북한 노동당 핵심 회의는 이틀째지만 군사·대외 정책 언급은 아직 없습니다.",
-   "한미 정상회담 직후 워싱턴에서 북핵 논의가 이어져 원화 변동성에 유의할 필요가 있습니다(해석)."
+   "주한미군 발언은 원화 변동성을 키울 수 있는 재료입니다(해석)."
   ],
   "russia_ukraine": [
-   "젤렌스키 대통령이 트럼프 대통령과 회담한 뒤 단계적 휴전안을 공개했습니다.",
-   "휴전을 앞두고 우크라이나가 크림대교를 타격했고, 모디 총리도 브뤼셀에서 젤렌스키를 만났습니다.",
-   "휴전이 진전되면 유가와 금의 전쟁 프리미엄이 줄 수 있습니다(해석)."
+   "트럼프 성탄 휴전을 앞두고 우크라이나가 크림대교를 타격해 철도 운행이 멈췄습니다.",
+   "모디 총리는 브뤼셀에서 젤렌스키 대통령을 만나 종전 노력을 논의했습니다.",
+   "휴전이 성사되면 유가·금의 전쟁 프리미엄이 줄 수 있습니다(해석)."
   ],
   "middle_east": [
-   "후티가 제다를 비롯한 사우디 홍해 항구 전체를 표적으로 삼겠다고 위협했습니다.",
-   "사우디 등 8개국은 호르무즈·바브엘만데브 해협의 항행 자유를 촉구했습니다.",
-   "이란의 미국 자산 공격 경고까지 겹쳐 유가 상방 위험이 커졌습니다(해석)."
+   "후티가 제다 등 사우디 홍해 항구 전체를 표적으로 삼겠다고 위협했습니다.",
+   "사우디 등 8개국이 호르무즈·바브엘만데브 해협의 항행 자유를 촉구했습니다.",
+   "이란의 유조선 공격 확대로 유가 상승이 이어졌습니다."
   ],
   "indo_pacific": [
-   "미국이 일본 기업 3곳을 반도체 접근 차단 목적으로 무역 블랙리스트에 올렸습니다.",
-   "중국·인도 정유사들은 걸프 원유 계약 조건 완화를 추진하고 있습니다.",
-   "캐나다와 인도는 외교 갈등 3년 만에 FTA 협상을 타결했습니다."
+   "미국이 반도체 접근 차단을 위해 일본 기업 3곳을 무역 블랙리스트에 올렸습니다.",
+   "캐나다와 인도는 3년 전 외교 파국 이후 FTA 협상을 타결했습니다.",
+   "EU는 인도 선박 재활용 시설을 처음 승인했습니다."
   ],
   "europe": [
-   "EU 집행위가 재생 원자재 시장을 키우는 순환경제법을 제안했습니다.",
-   "프랑스·독일·이탈리아는 2035년 차량 배출 규제를 '메이드 인 유럽' 규정과 연계했습니다.",
-   "EU는 틱톡에 20억 달러 벌금을 매기며 중독성 기능 규제를 강화했습니다."
+   "EU가 틱톡에 20억 달러 과징금을 부과했습니다.",
+   "프랑스·독일·이탈리아는 2035 차량 배출 합의를 '메이드 인 유럽' 규정과 연계했습니다.",
+   "유럽 산업 보호 기조는 통상 마찰과 유로 흐름의 변수입니다(해석)."
   ],
   "americas": [
-   "트럼프 대통령이 이재명 대통령에게 방위비·무역적자를 압박하며 미군 철수를 거론했습니다.",
-   "미 국무부는 소말리아 난민을 외교 위험으로 규정했고, 4,440명 이상이 영향을 받습니다.",
-   "한·캐나다 정상은 G20에 함께 참석했고, 이 대통령은 귀국길에 밴쿠버를 방문했습니다."
+   "트럼프 대통령이 주한미군 문제를 통상과 연계하자 이 대통령은 자주국방을 강조했습니다.",
+   "미국은 영주권 없는 소말리아인 수천 명의 추방을 준비 중입니다.",
+   "한·캐나다 정상은 G20에 참석했고 이 대통령은 귀국길에 밴쿠버를 방문했습니다."
   ],
   "global": [
-   "유엔 사무총장이 세계 AI 안전 체계 협상을 촉구하며 '역사적 권력 이동'을 경고했습니다.",
-   "유엔은 차기 사무총장 선출에 실패했습니다.",
-   "레바논 유엔 평화유지군은 내년에 걸쳐 단계적으로 철수합니다."
+   "유엔 사무총장이 글로벌 AI 안전 체계 논의를 촉구했습니다.",
+   "유엔은 구테흐스 사무총장의 후임을 정하지 못했습니다.",
+   "유엔 평화유지군은 내년에 걸쳐 레바논에서 단계적으로 철수합니다."
   ]
  }
 }
