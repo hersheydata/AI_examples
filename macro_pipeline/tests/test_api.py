@@ -110,20 +110,23 @@ def test_daily_job_continues_after_failed_step(client):
     # offline + empty cache: collect and tech keep their files and fail, dashboard still rebuilds
     assert done["status"] == "partial", done
     assert any(line.startswith("dashboard:") for line in done["log"])
-    assert any(line.startswith("geo:") for line in done["log"])  # no earlier file: empty file written
+    # geo either writes an empty file (no earlier one) or keeps the existing file and warns
+    assert any(line.startswith("geo:") or "geo" in line for line in done["log"]), done["log"]
     assert client.get("/api/dashboard/history").json()  # charts kept from the previous file
 
 
 def test_stale_tech_file_still_shown(client, data_dir):
     import json as _json
     (data_dir / "tech").mkdir(exist_ok=True)
+    for f in (data_dir / "tech").glob("*.json"):  # only the old file is left
+        f.unlink()
     old = {"as_of": "2026-11-01", "source": "t", "schema": [{"id": "ai", "type": "domain", "order": 1}],
            "news": [{"id": "ai-1", "domain": "ai", "rank": 1, "title": "old story"}]}
     (data_dir / "tech" / "2026-11-01.json").write_text(_json.dumps(old))
     from datetime import date
     from macro_pipeline import dashboard_export
     day = client.get("/api/dashboard/meta").json()[0]["as_of"]
-    schema, news = dashboard_export.tech_rows(date.fromisoformat(day))
+    schema, news, _ = dashboard_export.tech_rows(date.fromisoformat(day))
     assert news, "a stale file must still fill the tab"
     assert news[0]["stale_days"] >= 1
 
@@ -189,3 +192,36 @@ def test_stream_emits_update(monkeypatch):
     chunks = asyncio.run(collect())
     assert chunks[0].startswith("retry:")
     assert any(c.startswith("event: update") for c in chunks)
+
+
+def test_takeaways_roundtrip(client, data_dir):
+    import json as _json
+    from macro_pipeline import geopolitics as g
+    day = client.get("/api/dashboard/meta").json()[0]["as_of"]
+    (data_dir / "geo").mkdir(exist_ok=True)
+    geo = {"as_of": day, "source": "t", "schema": g.schema_rows(),
+           "news": [{"id": "korea-1", "region": "korea", "rank": 1, "title": "북한 미사일 발사"}]}
+    (data_dir / "geo" / f"{day}.json").write_text(_json.dumps(geo, ensure_ascii=False))
+    body = {"takeaways": {"korea": ["첫째", "둘째", "셋째"]}}
+    assert client.put(f"/api/geo/{day}/takeaways", json=body).status_code == 200
+    assert client.put(f"/api/geo/{day}/takeaways", json={"takeaways": {"mars": ["x"]}}).status_code == 422
+    assert client.put(f"/api/geo/{day}/takeaways", json={"takeaways": {"korea": ["1", "2", "3", "4"]}}).status_code == 422
+    job = client.post("/api/jobs/dashboard", json={"date": day, "article_only": True}).json()
+    assert client.app.state.runner.wait(job["id"], timeout=30)["status"] == "succeeded"
+    rows = client.get("/api/dashboard/geo_takeaways").json()
+    assert [r["text"] for r in rows] == ["첫째", "둘째", "셋째"] and rows[0]["id"] == "korea-1"
+    assert client.get("/api/dashboard/tech_takeaways").json() == []
+
+
+def test_refetch_keeps_takeaways(data_dir, monkeypatch):
+    import json as _json
+    from datetime import date
+    from macro_pipeline import geopolitics as g
+    day = date(2026, 1, 5)
+    p = data_dir / "geo" / f"{day}.json"
+    p.parent.mkdir(exist_ok=True)
+    p.write_text(_json.dumps({"takeaways": {"korea": ["a", "b", "c"]}, "news": [{"x": 1}]}))
+    monkeypatch.setattr(g, "fetch", lambda days: ({"korea": g._parse_feed(
+        b"<rss><channel><item><title>North Korea missile test</title><pubDate>Mon, 05 Jan 2026 00:00:00 GMT</pubDate></item></channel></rss>", "us")}, []))
+    _, out = g.run(day)
+    assert out["takeaways"] == {"korea": ["a", "b", "c"]}

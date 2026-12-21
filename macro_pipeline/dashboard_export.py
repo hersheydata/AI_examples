@@ -177,7 +177,7 @@ def article_rows(day: date) -> list:
     return []
 
 
-def _latest_feed(folder, day: date) -> tuple[list, list]:
+def _latest_feed(folder, day: date, with_file: bool = False):
     """Newest non-empty news file on or before ``day`` (any age, so a tab is never blank):
     (schema, news rows). Each row carries as_of, fetched_at, source and stale_days."""
     files = sorted((p for p in folder.glob("*.json") if p.stem <= day.isoformat()), reverse=True) if folder.exists() else []
@@ -192,18 +192,32 @@ def _latest_feed(folder, day: date) -> tuple[list, list]:
         if feed.get("news"):
             meta = {"as_of": feed.get("as_of"), "fetched_at": feed.get("fetched_at"),
                     "source": feed.get("source"), "stale_days": stale}
-            return feed.get("schema") or schema, [{**row, **meta} for row in feed["news"]]
-    return schema, []
+            out = (feed.get("schema") or schema, [{**row, **meta} for row in feed["news"]])
+            return (*out, feed) if with_file else out
+    return (schema, [], {}) if with_file else (schema, [])
 
 
-def tech_rows(day: date) -> tuple[list, list]:
-    """Latest TechCrunch trends file (``python -m macro_pipeline.tech_news``): (schema, news)."""
-    return _latest_feed(TECH_DIR, day)
+def _takeaway_rows(feed: dict, group: str) -> list:
+    """``feed["takeaways"]`` ({card_id: [bullets]}) as rows {id: "<card>-<n>", <group>, n, text, as_of}, 3 per card."""
+    rows = []
+    for card, lines in (feed.get("takeaways") or {}).items():
+        if isinstance(lines, str):
+            lines = [lines]
+        rows += [{"id": f"{card}-{n}", group: card, "n": n, "text": text, "as_of": feed.get("as_of")}
+                 for n, text in enumerate([l for l in lines if l and l.strip()][:3], 1)]
+    return rows
 
 
-def geo_rows(day: date) -> tuple[list, list]:
-    """Latest geopolitics file (``python -m macro_pipeline.geopolitics``): (schema, news)."""
-    return _latest_feed(GEO_DIR, day)
+def tech_rows(day: date) -> tuple[list, list, list]:
+    """Latest TechCrunch trends file (``python -m macro_pipeline.tech_news``): (schema, news, takeaways)."""
+    schema, news, feed = _latest_feed(TECH_DIR, day, with_file=True)
+    return schema, news, _takeaway_rows(feed, "domain")
+
+
+def geo_rows(day: date) -> tuple[list, list, list]:
+    """Latest geopolitics file (``python -m macro_pipeline.geopolitics``): (schema, news, takeaways)."""
+    schema, news, feed = _latest_feed(GEO_DIR, day, with_file=True)
+    return schema, news, _takeaway_rows(feed, "region")
 
 
 def build(day: date, history: list | None = None) -> dict:
@@ -258,8 +272,8 @@ def build(day: date, history: list | None = None) -> dict:
         "news": news,
         "brief": brief_rows(day),
         "article": article_rows(day),
-        **dict(zip(("tech_schema", "tech_news"), tech_rows(day))),
-        **dict(zip(("geo_schema", "geo_news"), geo_rows(day))),
+        **dict(zip(("tech_schema", "tech_news", "tech_takeaways"), tech_rows(day))),
+        **dict(zip(("geo_schema", "geo_news", "geo_takeaways"), geo_rows(day))),
     }
 
 
@@ -271,8 +285,8 @@ def run(day: date, out=DEFAULT_OUT, article_only: bool = False, reuse_history: b
             data = json.load(fh)
         data["article"] = article_rows(day)
         data["brief"] = brief_rows(day)
-        data["tech_schema"], data["tech_news"] = tech_rows(day)
-        data["geo_schema"], data["geo_news"] = geo_rows(day)
+        data["tech_schema"], data["tech_news"], data["tech_takeaways"] = tech_rows(day)
+        data["geo_schema"], data["geo_news"], data["geo_takeaways"] = geo_rows(day)
     else:
         history = None
         if reuse_history and os.path.exists(out):  # light rebuild: keep charts, re-read snapshots

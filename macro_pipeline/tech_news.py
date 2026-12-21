@@ -182,6 +182,14 @@ def run(day: date, days: int = 7) -> tuple:
            "schema": schema_rows(), "news": assign(per_domain)}
     TECH_DIR.mkdir(parents=True, exist_ok=True)
     path = TECH_DIR / f"{day.isoformat()}.json"
+    # takeaways: {domain_id: [3 Korean bullets]}, written afterwards by the daily job from that
+    # domain's stories only (like title_ko). A same-day re-fetch keeps them.
+    out["takeaways"] = {}
+    if path.exists():
+        try:
+            out["takeaways"] = json.loads(path.read_text(encoding="utf-8")).get("takeaways") or {}
+        except (ValueError, OSError):
+            pass
     if not out["news"] and path.exists():
         # every feed failed (e.g. offline with an empty cache): keep the good file
         raise RuntimeError("no stories fetched; kept existing file. " + "; ".join(errors[:3]))
