@@ -31,6 +31,11 @@ class Article(BaseModel):
     sections: list[ArticleSection] = Field(default_factory=list)
 
 
+class Takeaways(BaseModel):
+    """``takeaways`` of a tech/geo file: {card id: up to 3 Korean bullets}."""
+    takeaways: dict[str, list[str]]
+
+
 JobName = Literal["collect", "tech", "geo", "dashboard", "report", "daily", "live-markets", "live-news", "live-macro"]
 
 

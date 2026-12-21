@@ -20,6 +20,10 @@ headline of that region sharing at least two keywords with it (several outlets o
 same event); ties go to the newer story. Only the top headline of each event is shown.
 
 Source: Google News RSS (no key), Korean and English editions, cached by ``net``.
+
+Key takeaways: the file has ``"takeaways": {region_id: ["...", "...", "..."]}``, three
+Korean bullets per region card, filled after collection by the daily job from that region's
+headlines only (no outside facts). Empty until written; the dashboard then hides the list.
 """
 
 from __future__ import annotations
@@ -206,6 +210,14 @@ def run(day: date, days: int = 3) -> tuple:
            "schema": schema_rows(), "news": assign(per_region)}
     GEO_DIR.mkdir(parents=True, exist_ok=True)
     path = GEO_DIR / f"{day.isoformat()}.json"
+    # takeaways: {region_id: [3 Korean bullets]}, written afterwards by whoever runs the daily job
+    # (a reading of the headlines, like data/brief). A same-day re-fetch keeps them.
+    out["takeaways"] = {}
+    if path.exists():
+        try:
+            out["takeaways"] = json.loads(path.read_text(encoding="utf-8")).get("takeaways") or {}
+        except (ValueError, OSError):
+            pass
     if not out["news"] and path.exists():
         # every feed failed (e.g. offline with an empty cache): keep the good file
         raise RuntimeError("no stories fetched; kept existing file. " + "; ".join(errors[:3]))

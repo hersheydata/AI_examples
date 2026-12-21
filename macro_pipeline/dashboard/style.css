@@ -89,6 +89,11 @@
 
 .mt-fresh[data-stale="true"] { color: #9a6700; }
 
+/* key takeaways inside tech / geo cards */
+.mt-take { background: var(--color-bg); border-radius: 6px; padding: var(--cds-gap-sm) var(--cds-gap-md); }
+.mt-take-h { margin: 0 0 2px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-fg-muted); }
+.mt-take-list { margin: 0; padding-left: 1.1em; display: grid; gap: 2px; line-height: 1.55; }
+
 /* geopolitics (cards reuse the tech-trends classes) */
 .mt-geo-lenses { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-xs); }
 .mt-geo-mkt { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }

@@ -22,7 +22,7 @@ from fastapi.staticfiles import StaticFiles
 from .. import config, net
 from . import scheduler, storage
 from .jobs import PIPELINES, JobRunner
-from .schemas import Article, Brief, JobName, JobRequest
+from .schemas import Article, Brief, JobName, JobRequest, Takeaways
 from .settings import Settings
 
 STATIC = Path(__file__).parent / "static"
@@ -160,6 +160,25 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def put_article(day: date, body: Article):
         storage.write_json(storage.path("articles", day), body.model_dump())
         return {"saved": f"data/article/{day}.json"}
+
+    @app.put("/api/{kind}/{day}/takeaways", tags=["editorial"], dependencies=write,
+             summary="Write the 3-bullet key takeaways per card of a tech or geo file (then dashboard job, article_only)")
+    def put_takeaways(kind: str, day: date, body: Takeaways):
+        if kind not in ("tech", "geo"):
+            raise HTTPException(404, "kind is tech or geo")
+        p = storage.path(kind, day)
+        if not p.exists():
+            _not_found(f"{kind} file {day}")
+        data = storage.read_json(p)
+        cards = {r["id"] for r in data.get("schema", []) if r.get("type") in ("domain", "region")}
+        unknown = sorted(set(body.takeaways) - cards)
+        if unknown:
+            raise HTTPException(422, f"unknown card ids: {unknown}")
+        if any(len(v) > 3 for v in body.takeaways.values()):
+            raise HTTPException(422, "at most 3 bullets per card")
+        data["takeaways"] = body.takeaways
+        storage.write_json(p, data)
+        return {"saved": f"data/{kind}/{day}.json", "cards": len(body.takeaways)}
 
     # --- weekly reports -------------------------------------------------------------
     @app.get("/api/reports/weekly", tags=["reports"])

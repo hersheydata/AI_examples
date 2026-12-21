@@ -12,6 +12,8 @@ dash.loader('tech_schema', {description: '파일의 tech_schema 키: TechCrunch 
 dash.loader('tech_news', {description: '파일의 tech_news 키: 분야별 최근 기사 3건', fn: ({answer}) => answer.tech_news || []});
 dash.loader('geo_schema', {description: '파일의 geo_schema 키: 지정학 지역(MECE)과 렌즈 정의', fn: ({answer}) => answer.geo_schema || []});
 dash.loader('geo_news', {description: '파일의 geo_news 키: 지역별 주요 기사 4건', fn: ({answer}) => answer.geo_news || []});
+dash.loader('tech_takeaways', {description: '파일의 tech_takeaways 키: 분야 카드별 핵심 요약 3줄 (Claude 작성)', fn: ({answer}) => answer.tech_takeaways || []});
+dash.loader('geo_takeaways', {description: '파일의 geo_takeaways 키: 지역 카드별 핵심 요약 3줄 (Claude 작성)', fn: ({answer}) => answer.geo_takeaways || []});
 dash.loader('article', {description: '파일의 article 키: 요약 리포트 본문 (제목·리드·소제목·문단 순서대로)', fn: ({answer}) => answer.article || []});
 
 dash.calc('rebased', {
@@ -169,6 +171,21 @@ dash.draw('art-body', (el) => {
 
 // ---- tech trends ----------------------------------------------------------
 const el = (tag, cls, text) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text != null) n.textContent = text; return n; };
+// key takeaways: up to 3 bullets per card, drawn inside the card's drawing (hidden when none)
+const takeaways = (source, field, id) => {
+  const items = (rows(source) || []).filter((r) => r[field] === id).sort((a, b) => a.n - b.n).slice(0, 3);
+  if (!items.length) return null;
+  const box = el('div', 'mt-take');
+  box.append(el('p', 'mt-take-h', '핵심 요약'));
+  const ul = el('ul', 'mt-take-list');
+  for (const r of items) {
+    const li = el('li', null, r.text);
+    Object.assign(li.dataset, {source, field: 'text', where: `id=${r.id}`});
+    ul.append(li);
+  }
+  box.append(ul);
+  return box;
+};
 dash.draw('tech-grid', (grid) => {
   const schema = rows('tech_schema'), news = rows('tech_news');
   const domains = (schema || []).filter((r) => r.type === 'domain').sort((a, b) => a.order - b.order);
@@ -202,7 +219,7 @@ dash.draw('tech-grid', (grid) => {
       li.append(el('span', 'mt-news-meta', [n.published ? n.published.slice(5).replace('-', '/') : '', ...lenses].filter(Boolean).join(' · ')));
       list.append(li);
     }
-    card.append(head, scope, list);
+    card.append(...[head, scope, takeaways('tech_takeaways', 'domain', d.id), list].filter(Boolean));
     return card;
   }));
 });
@@ -260,7 +277,7 @@ dash.draw('geo-grid', (grid) => {
       if (n.markets) li.append(el('span', 'mt-geo-mkt', `시장 연결: ${n.markets}`));
       list.append(li);
     }
-    card.append(head, el('p', 'mt-note', d.scope), list);
+    card.append(...[head, el('p', 'mt-note', d.scope), takeaways('geo_takeaways', 'region', d.id), list].filter(Boolean));
     return card;
   }));
 });
