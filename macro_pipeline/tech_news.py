@@ -23,8 +23,19 @@ bucket holds stories about AI itself rather than AI used in another industry.
 within ``--days`` (TechCrunch publishes no per-topic popularity ranking).
 
 Sources: TechCrunch's own RSS feeds (``techcrunch.com/<topic>/feed/``). Where
-that host is not reachable, Google News RSS restricted to ``site:techcrunch.com``
-with the domain's keywords is used instead (classification is then by keyword).
+that host is not reachable (the scheduled environment blocks it), Google News RSS
+is used instead:
+
+1. one ``site:techcrunch.com <term> when:<days>d`` query per search term of each domain;
+2. for a domain still short of ``PER_DOMAIN`` stories, the same terms without the
+   site filter, kept only from ``TECH_OUTLETS`` (major tech/business outlets), with
+   the look-back widened to ``FALLBACK_DAYS``.
+
+Google News does not honour the query's keywords strictly (a domain query can
+return unrelated TechCrunch pages), so fallback stories are classified by their
+*title* against ``TITLE_WORDS`` (same order: specific domains first, AI last), not
+by the query that found them. Non-article pages ("Latest News", "Page 3 of 20")
+are dropped. Each row keeps its ``outlet`` so the card shows non-TechCrunch sources.
 """
 
 from __future__ import annotations
@@ -37,13 +48,56 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
-from . import config
+from . import config, takeaways
 from .collect import today_kst
 from .sources import _get
 KST = ZoneInfo(config.TIMEZONE)
 
 TECH_DIR = config.DATA_DIR / "tech"
 PER_DOMAIN = 3
+FALLBACK_DAYS = 14
+
+# Google News fallback: search terms per domain (one query each)
+SEARCH_TERMS = {
+    "ai": ["OpenAI", "Anthropic", "AI model", "AI agent"],
+    "enterprise": ["enterprise software", "cloud computing", "SaaS", "data center"],
+    "security": ["hackers", "data breach", "vulnerability", "privacy"],
+    "consumer": ["app", "social media", "Instagram", "TikTok"],
+    "media": ["streaming", "video game", "Netflix", "Spotify"],
+    "hardware": ["chip", "semiconductor", "iPhone", "smartphone"],
+    "robotics": ["robot", "robotics", "humanoid"],
+    "mobility": ["robotaxi", "electric vehicle", "Tesla", "Waymo"],
+    "space": ["SpaceX", "rocket launch", "satellite", "space startup"],
+    "climate": ["battery", "fusion", "solar", "nuclear power"],
+    "health": ["biotech", "health startup", "drug", "medical device"],
+    "fintech": ["fintech", "crypto", "stablecoin", "payments"],
+    "commerce": ["e-commerce", "retail", "Amazon", "Shopify"],
+}
+# title words that place a fallback story in a domain (regex, case-insensitive, word starts)
+TITLE_WORDS = {
+    "robotics": r"robot(?!axi)|humanoid|figure ai|boston dynamics",
+    "space": r"spacex|rocket|satellite|orbit|nasa|blue origin|starlink|lunar|moon|space station|astronaut|launch vehicle",
+    "mobility": r"tesla|waymo|robotaxi|\bev\b|\bevs\b|electric vehicle|autonomous|self-driving|uber|lyft|rivian|zoox|scooter|drone deliver|vay\b|cars?\b|automaker",
+    "climate": r"climate|battery|batteries|fusion|solar|geothermal|nuclear|carbon|energy|grid|wind power|hydrogen",
+    "health": r"health|biotech|drug|medical|clinic|patient|fda|hospital|therapy|genom|pharma",
+    "fintech": r"fintech|crypto|bitcoin|ethereum|stablecoin|payment|bank|neobank|stripe|coinbase|robinhood|lending",
+    "commerce": r"e-commerce|ecommerce|retail|shopify|amazon|doordash|instacart|marketplace|shopping|temu|shein",
+    "security": r"hack|breach|vulnerab|ransomware|malware|spyware|privacy|surveillance|cyber|exploit|phishing|leak",
+    "hardware": r"chip|semiconductor|nvidia|\bamd\b|intel|tsmc|iphone|ipad|pixel|smartphone|gadget|wearable|laptop|headphone|e-reader|reader\b|device|export control",
+    "media": r"stream|netflix|spotify|disney|youtube|music|game|gaming|xbox|playstation|nintendo|film|movie|podcast|hollywood",
+    "consumer": r"\bapps?\b|social|instagram|tiktok|threads|bluesky|reddit|snapchat|whatsapp|dating|creator|siri|ios\b|android",
+    "enterprise": r"enterprise|cloud|saas|data cent|developer|database|software|salesforce|workday|oracle|aws\b|azure",
+    "ai": r"\bai\b|openai|anthropic|chatgpt|claude|gemini|llm|perplexity|mistral|xai\b|grok|model|agent|deepmind",
+}
+# outlets accepted when the fallback widens beyond TechCrunch (Google News <source> names)
+TECH_OUTLETS = ["TechCrunch", "The Verge", "Ars Technica", "WIRED", "Wired", "Engadget", "Reuters", "Bloomberg",
+                "CNBC", "VentureBeat", "ZDNET", "ZDNet", "Axios", "Financial Times", "The Wall Street Journal",
+                "The Information", "Fierce Biotech", "STAT", "Electrek", "SpaceNews", "Space.com", "CoinDesk",
+                "The Block", "The Robot Report", "IEEE Spectrum", "Canary Media", "MIT Technology Review",
+                "9to5Mac", "9to5Google", "Tom's Hardware", "The Register", "BleepingComputer", "Fortune",
+                "Business Insider", "Forbes", "GeekWire", "SiliconANGLE", "Semafor", "The New York Times"]
+_OUTLETS = {o.lower() for o in TECH_OUTLETS}
+_JUNK = re.compile(r"^(latest news|exclusive|news|home|techcrunch)$|page \d+ of \d+|^\d{4}\s*\|", re.I)
 
 # id, Korean name, English name, scope (what belongs here), TechCrunch topics, Google News fallback keywords
 DOMAINS = [
@@ -107,6 +161,7 @@ def _parse_feed(xml: bytes) -> list:
             "link": (node.findtext("link") or "").strip(),
             "published": published,
             "categories": [(c.text or "").strip() for c in node.findall("category") if c.text],
+            "outlet": source or "TechCrunch",
         })
     return items
 
@@ -115,29 +170,81 @@ def _key(title: str) -> str:
     return re.sub(r"\W+", "", title).lower()
 
 
+def _is_article(title: str) -> bool:
+    return bool(title) and not _JUNK.search(title.strip()) and len(title.split()) >= 4
+
+
+def classify(title: str):
+    """Domain of a story by its title (ASSIGN_ORDER: specific first, AI last), or None."""
+    for dom_id in ASSIGN_ORDER:
+        if re.search(rf"\b(?:{TITLE_WORDS[dom_id]})", title, re.I):
+            return dom_id
+    return None
+
+
+def _google(query: str, errors: list, label: str) -> list:
+    params = {"q": query, "hl": "en-US", "gl": "US", "ceid": "US:en"}
+    try:
+        return _parse_feed(_get("https://news.google.com/rss/search", params=params).content)
+    except Exception as exc:
+        errors.append(f"google news {label}: {type(exc).__name__}")
+        return []
+
+
+def _fresh(items: list, since: datetime) -> list:
+    items = [i for i in items if _is_article(i["title"]) and (i["published"] is None or i["published"] >= since)]
+    return sorted(items, key=lambda i: i["published"] or since, reverse=True)
+
+
+def fetch_google(days: int, errors: list) -> dict:
+    """Fallback when techcrunch.com is unreachable: {domain: [item]} classified by title."""
+    now = datetime.now(timezone.utc)
+    since, wide = now - timedelta(days=days), now - timedelta(days=max(days, FALLBACK_DAYS))
+    pool, seen = {d[0]: [] for d in DOMAINS}, set()
+
+    def add(items: list, outlets_ok) -> None:
+        for item in items:
+            k = _key(item["title"])
+            dom_id = classify(item["title"])
+            if k in seen or dom_id is None or not outlets_ok(item["outlet"]):
+                continue
+            seen.add(k)
+            pool[dom_id].append(item)
+
+    for dom_id, terms in SEARCH_TERMS.items():  # 1. TechCrunch only
+        for term in terms:
+            add(_fresh(_google(f'site:techcrunch.com "{term}" when:{days}d', errors, f"tc {term}"), since),
+                lambda o: True)
+    for dom_id, terms in SEARCH_TERMS.items():  # 2. still short: other tech outlets, wider window
+        for term in terms:
+            if len(pool[dom_id]) >= PER_DOMAIN:
+                break
+            add(_fresh(_google(f'"{term}" when:{max(days, FALLBACK_DAYS)}d', errors, f"wide {term}"), wide),
+                lambda o: o.lower() in _OUTLETS)
+    # TechCrunch first, then newest
+    return {d: sorted(v, key=lambda i: (i["outlet"] != "TechCrunch", -(i["published"] or wide).timestamp()))
+            for d, v in pool.items()}
+
+
 def fetch(days: int = 7) -> tuple[dict, str, list]:
     """Stories per domain before de-duplication: ({domain: [item]}, source label, errors)."""
     since = datetime.now(timezone.utc) - timedelta(days=days)
-    per_domain, errors, used_google = {}, [], False
-    for dom_id, *_, topics, keywords in DOMAINS:
+    per_domain, errors = {}, []
+    for dom_id, *_, topics, _keywords in DOMAINS:
         items = []
         for topic in topics:
             try:
                 items += _parse_feed(_get(f"https://techcrunch.com/{topic}/feed/").content)
             except Exception as exc:
                 errors.append(f"techcrunch {topic}: {type(exc).__name__}")
-        if not items:  # host blocked or feed down: fall back to Google News, TechCrunch only
-            used_google = True
-            params = {"q": f"site:techcrunch.com ({keywords}) when:{days}d", "hl": "en-US", "gl": "US", "ceid": "US:en"}
-            try:
-                items = _parse_feed(_get("https://news.google.com/rss/search", params=params).content)
-            except Exception as exc:
-                errors.append(f"google news {dom_id}: {type(exc).__name__}")
-        items = [i for i in items if i["title"] and (i["published"] is None or i["published"] >= since)]
-        items.sort(key=lambda i: i["published"] or since, reverse=True)
-        per_domain[dom_id] = items
-    source = "TechCrunch RSS" + (" (일부 Google News site:techcrunch.com 대체)" if used_google else "")
-    return per_domain, source, errors
+        per_domain[dom_id] = _fresh(items, since)
+    if any(per_domain.values()):
+        return per_domain, "TechCrunch RSS", errors
+    # host blocked or every feed down: Google News, classified by title
+    google_errors = []
+    per_domain = fetch_google(days, google_errors)
+    errors = [f"techcrunch.com 접속 불가 ({len(errors)}개 피드)"] + google_errors[:10] if errors else google_errors[:10]
+    return per_domain, "Google News (TechCrunch 우선, 부족한 분야는 주요 테크 매체·최근 14일)", errors
 
 
 def assign(per_domain: dict) -> list:
@@ -162,7 +269,7 @@ def assign(per_domain: dict) -> list:
             rows.append({
                 "id": f"{dom_id}-{rank}", "domain": dom_id, "rank": rank, "title": item["title"], "title_ko": None,
                 "link": item["link"], "published": item["published"].date().isoformat() if item["published"] else None,
-                "lenses": ", ".join(lenses) or None,
+                "lenses": ", ".join(lenses) or None, "outlet": item.get("outlet") or "TechCrunch",
             })
     return rows
 
@@ -183,13 +290,8 @@ def run(day: date, days: int = 7) -> tuple:
     TECH_DIR.mkdir(parents=True, exist_ok=True)
     path = TECH_DIR / f"{day.isoformat()}.json"
     # takeaways: {domain_id: [3 Korean bullets]}, written afterwards by the daily job from that
-    # domain's stories only (like title_ko). A same-day re-fetch keeps them.
-    out["takeaways"] = {}
-    if path.exists():
-        try:
-            out["takeaways"] = json.loads(path.read_text(encoding="utf-8")).get("takeaways") or {}
-        except (ValueError, OSError):
-            pass
+    # domain's stories only (like title_ko). A same-day re-fetch keeps them for cards whose stories did not change.
+    out["takeaways"] = takeaways.kept(path, out["news"], "domain")  # only cards whose headlines are unchanged
     if not out["news"] and path.exists():
         # every feed failed (e.g. offline with an empty cache): keep the good file
         raise RuntimeError("no stories fetched; kept existing file. " + "; ".join(errors[:3]))

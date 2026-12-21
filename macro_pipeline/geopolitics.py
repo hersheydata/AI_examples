@@ -36,7 +36,7 @@ from datetime import date, datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
-from . import config
+from . import config, takeaways
 from .collect import today_kst
 from .sources import _get
 KST = ZoneInfo(config.TIMEZONE)
@@ -211,13 +211,8 @@ def run(day: date, days: int = 3) -> tuple:
     GEO_DIR.mkdir(parents=True, exist_ok=True)
     path = GEO_DIR / f"{day.isoformat()}.json"
     # takeaways: {region_id: [3 Korean bullets]}, written afterwards by whoever runs the daily job
-    # (a reading of the headlines, like data/brief). A same-day re-fetch keeps them.
-    out["takeaways"] = {}
-    if path.exists():
-        try:
-            out["takeaways"] = json.loads(path.read_text(encoding="utf-8")).get("takeaways") or {}
-        except (ValueError, OSError):
-            pass
+    # (a reading of the headlines, like data/brief). A same-day re-fetch keeps them for cards whose stories did not change.
+    out["takeaways"] = takeaways.kept(path, out["news"], "region")  # only cards whose headlines are unchanged
     if not out["news"] and path.exists():
         # every feed failed (e.g. offline with an empty cache): keep the good file
         raise RuntimeError("no stories fetched; kept existing file. " + "; ".join(errors[:3]))
