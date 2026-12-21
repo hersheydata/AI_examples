@@ -206,7 +206,7 @@ dash.draw('tech-grid', (grid) => {
     Object.assign(scope.dataset, {source: 'tech_schema', field: 'scope', where: `id=${d.id}`});
     const items = (news || []).filter((n) => n.domain === d.id).sort((a, b) => a.rank - b.rank);
     const list = el('ol', 'mt-tech-list');
-    if (!items.length) list.append(el('li', 'mt-note', news ? '최근 7일 기사가 없습니다.' : stateWord('tech_news')));
+    if (!items.length) list.append(el('li', 'mt-note', news ? '최근 기사가 없습니다.' : stateWord('tech_news')));
     for (const n of items) {
       const li = el('li');
       const safe = /^https?:\/\//.test(n.link || '');
@@ -216,7 +216,8 @@ dash.draw('tech-grid', (grid) => {
       li.append(title);
       if (n.title_ko) li.append(el('span', 'mt-tech-orig', n.title));
       const lenses = (n.lenses || '').split(',').map((s) => lensName[s.trim()]).filter(Boolean);
-      li.append(el('span', 'mt-news-meta', [n.published ? n.published.slice(5).replace('-', '/') : '', ...lenses].filter(Boolean).join(' · ')));
+      const outlet = n.outlet && n.outlet !== 'TechCrunch' ? n.outlet : '';
+      li.append(el('span', 'mt-news-meta', [outlet, n.published ? n.published.slice(5).replace('-', '/') : '', ...lenses].filter(Boolean).join(' · ')));
       list.append(li);
     }
     card.append(...[head, scope, takeaways('tech_takeaways', 'domain', d.id), list].filter(Boolean));

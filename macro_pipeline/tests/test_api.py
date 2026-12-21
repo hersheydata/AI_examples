@@ -220,7 +220,7 @@ def test_refetch_keeps_takeaways(data_dir, monkeypatch):
     day = date(2026, 1, 5)
     p = data_dir / "geo" / f"{day}.json"
     p.parent.mkdir(exist_ok=True)
-    p.write_text(_json.dumps({"takeaways": {"korea": ["a", "b", "c"]}, "news": [{"x": 1}]}))
+    p.write_text(_json.dumps({"takeaways": {"korea": ["a", "b", "c"]}, "news": [{"region": "korea", "title": "North Korea missile test"}]}))
     monkeypatch.setattr(g, "fetch", lambda days: ({"korea": g._parse_feed(
         b"<rss><channel><item><title>North Korea missile test</title><pubDate>Mon, 05 Jan 2026 00:00:00 GMT</pubDate></item></channel></rss>", "us")}, []))
     _, out = g.run(day)
