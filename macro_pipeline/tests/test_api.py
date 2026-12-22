@@ -225,3 +225,48 @@ def test_refetch_keeps_takeaways(data_dir, monkeypatch):
         b"<rss><channel><item><title>North Korea missile test</title><pubDate>Mon, 05 Jan 2026 00:00:00 GMT</pubDate></item></channel></rss>", "us")}, []))
     _, out = g.run(day)
     assert out["takeaways"] == {"korea": ["a", "b", "c"]}
+
+
+def test_weekly_moves_compare_last_closes_and_skip_the_running_week():
+    from datetime import date
+
+    from macro_pipeline.dashboard_export import compute_weekly_moves
+
+    history = [{"key": "wti", "date": d, "value": v} for d, v in
+               [("2026-12-04", 80.0), ("2026-12-11", 100.0), ("2026-12-14", 90.0), ("2026-12-18", 110.0), ("2026-12-22", 50.0)]]
+    history += [{"key": "ust_10y", "date": d, "value": v} for d, v in [("2026-12-11", 4.88), ("2026-12-17", 4.98)]]
+    rows = {r["id"]: r for r in compute_weekly_moves(history, date(2026, 12, 23))}
+    assert set(rows) == {"2026-12-14/wti", "2026-12-07/wti", "2026-12-14/ust_10y"}
+    assert (rows["2026-12-14/wti"]["base"], rows["2026-12-14/wti"]["last"], rows["2026-12-14/wti"]["chg"]) == (100.0, 110.0, 10.0)
+    assert (rows["2026-12-14/ust_10y"]["last_date"], rows["2026-12-14/ust_10y"]["chg"]) == ("2026-12-17", 10.0)
+    # on a Sunday the week is still running
+    assert not any(r["week"] == "2026-12-14" for r in compute_weekly_moves(history, date(2026, 12, 20)))
+
+
+def test_weekly_moves_keep_weeks_that_left_the_history(tmp_path, monkeypatch):
+    from datetime import date
+
+    from macro_pipeline import dashboard_export as de
+
+    monkeypatch.setattr(de, "WEEKLY_DIR", tmp_path)
+    monkeypatch.setattr(de, "WEEKLY_MOVES_FILE", tmp_path / "moves.json")
+    old = [{"key": "wti", "date": "2026-12-11", "value": 100.0}, {"key": "wti", "date": "2026-12-18", "value": 80.0}]
+    new = [{"key": "wti", "date": "2026-12-18", "value": 80.0}, {"key": "wti", "date": "2026-12-24", "value": 88.0}]
+    before = de.weekly_move_rows(old, date(2026, 12, 23))
+    after = de.weekly_move_rows(new, date(2026, 12, 28))
+    assert [(r["week"], r["chg"]) for r in after] == [("2026-12-21", 10.0), ("2026-12-14", -20.0)]
+    assert de.weekly_move_rows([], date(2026, 12, 23)) == before  # nothing computable: weeks on file stay
+
+
+def test_put_weekly_shows_every_week(client):
+    day = client.get("/api/dashboard/meta").json()[0]["as_of"]
+    article = {"title": "주간 제목", "sections": [{"heading": "소제목", "paragraphs": ["문단"]}]}
+    assert client.put("/api/weekly/2026-11-23", json=article).status_code == 200
+    assert client.put("/api/weekly/2026-11-24", json=article).status_code == 422  # not a Monday
+    assert "moves" not in client.get("/api/weekly").json()
+    job = client.post("/api/jobs/dashboard", json={"date": day, "article_only": True}).json()
+    assert client.app.state.runner.wait(job["id"], timeout=30)["status"] == "succeeded"
+    rows = client.get("/api/dashboard/weekly").json()
+    weeks = [r["week"] for r in rows]
+    assert weeks == sorted(weeks, reverse=True) and {"2026-12-14", "2026-12-07", "2026-11-30", "2026-11-23"} <= set(weeks)
+    assert len({r["id"] for r in rows}) == len(rows)

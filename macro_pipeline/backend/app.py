@@ -146,6 +146,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     dated("snapshots", "data", "daily snapshot")
     dated("briefs", "editorial", "news brief")
     dated("articles", "editorial", "article")
+    dated("weekly", "editorial", "weekly summary (date = Monday of the week)")
     dated("tech", "data", "tech trends file")
     dated("geo", "data", "geopolitics file")
     dated("realestate", "data", "real estate file")
@@ -161,6 +162,14 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     def put_article(day: date, body: Article):
         storage.write_json(storage.path("articles", day), body.model_dump())
         return {"saved": f"data/article/{day}.json"}
+
+    @app.put("/api/weekly/{day}", tags=["editorial"], dependencies=write,
+             summary="Write the weekly summary of the week starting on this Monday (then dashboard job, article_only)")
+    def put_weekly(day: date, body: Article):
+        if day.weekday() != 0:
+            raise HTTPException(422, "day must be the Monday the week starts on")
+        storage.write_json(storage.path("weekly", day), body.model_dump())
+        return {"saved": f"data/weekly/{day}.json"}
 
     @app.put("/api/{kind}/{day}/takeaways", tags=["editorial"], dependencies=write,
              summary="Write the 3-bullet key takeaways per card of a tech or geo file (then dashboard job, article_only)")

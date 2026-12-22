@@ -15,6 +15,11 @@ the dashboard's "요약 리포트" tab, also written by the daily job after read
 ``dashboard.json``: ``{"title": "...", "dek": "...", "sections":
 [{"heading": "...", "paragraphs": ["...", ...]}, ...]}``. ``--article-only``
 re-reads it into an existing ``dashboard.json`` without fetching anything.
+
+The weekly summary under it reads ``data/weekly/<Monday of the week>.json`` (same
+shape as an article, written once a week) for every week on file, and the weekly
+moves computed here from the daily history. Those are merged into
+``data/weekly/moves.json``, so weeks older than the one-year history stay available.
 """
 
 from __future__ import annotations
@@ -31,6 +36,8 @@ from .report import latest, load_snapshots, merged_news
 
 BRIEF_DIR = config.DATA_DIR / "brief"
 ARTICLE_DIR = config.DATA_DIR / "article"
+WEEKLY_DIR = config.DATA_DIR / "weekly"
+WEEKLY_MOVES_FILE = WEEKLY_DIR / "moves.json"
 TECH_DIR = config.DATA_DIR / "tech"
 GEO_DIR = config.DATA_DIR / "geo"
 RE_DIR = config.DATA_DIR / "realestate"
@@ -42,6 +49,12 @@ UST_KEYS = {"3 Mo": "ust_3m", "1 Yr": "ust_1y", "2 Yr": "ust_2y", "5 Yr": "ust_5
 UST_LABELS = {"3 Mo": "미국채 3개월", "1 Yr": "미국채 1년", "2 Yr": "미국채 2년", "5 Yr": "미국채 5년",
               "10 Yr": "미국채 10년", "30 Yr": "미국채 30년"}
 UST_YEARS = {"3 Mo": 0.25, "1 Yr": 1, "2 Yr": 2, "5 Yr": 5, "10 Yr": 10, "30 Yr": 30}
+# weekly summary table: (history key, label, digits, value unit, change unit)
+WEEKLY_ASSETS = [
+    ("usdkrw", "USD/KRW", 1, "", "%"), ("dxy", "달러인덱스", 2, "", "%"),
+    ("ust_2y", "미국채 2년", 2, "%", "bp"), ("ust_10y", "미국채 10년", 2, "%", "bp"),
+    ("wti", "WTI ($/bbl)", 2, "", "%"), ("brent", "브렌트 ($/bbl)", 2, "", "%"), ("gold", "금 ($/oz)", 1, "", "%"),
+]
 NEWS_PER_SECTION = 6
 # snapshot keys refreshed together during the day (see backend.scheduler); meta shows <tier>_at
 REFRESH_TIERS = {"markets": ["markets", "ust", "fed_funds_futures"], "news": ["news"],
@@ -193,6 +206,63 @@ def article_rows(day: date) -> list:
     return []
 
 
+def last_full_week(day: date) -> date:
+    """Monday of the last completed Monday-Sunday week before ``day``."""
+    return day - timedelta(days=day.weekday() + 7)
+
+
+def weekly_rows(day: date) -> list:
+    """Every weekly summary up to the last completed week, newest first: article rows plus ``week`` (its Monday)."""
+    rows = []
+    for path in sorted(WEEKLY_DIR.glob("*-*-*.json"), reverse=True) if WEEKLY_DIR.exists() else []:
+        if path.stem > last_full_week(day).isoformat():
+            continue
+        art = json.loads(path.read_text(encoding="utf-8"))
+        rows += [{**row, "id": f"{path.stem}/{row['id']}", "week": path.stem} for row in _article_to_rows(art, path.stem)]
+    return rows
+
+
+def compute_weekly_moves(history: list, day: date) -> list:
+    """Change of each asset per completed week: last close of the week against the last close before it."""
+    series = {}
+    for row in history:
+        if row["value"] is not None:
+            series.setdefault(row["key"], []).append((row["date"], row["value"]))
+    rows = []
+    for key, label, digits, unit, chg_unit in WEEKLY_ASSETS:
+        points = sorted(series.get(key, []))
+        monday = last_full_week(day)
+        while points and monday.isoformat() > points[0][0]:
+            start, end = monday.isoformat(), (monday + timedelta(days=6)).isoformat()
+            # a base older than a week means the series has a gap, not a weekly change
+            before = [p for p in points if (monday - timedelta(days=7)).isoformat() <= p[0] < start]
+            within = [p for p in points if start <= p[0] <= end]
+            if before and within:
+                (base_date, base), (last_date, last) = before[-1], within[-1]
+                chg = (last - base) * 100 if chg_unit == "bp" else (last / base - 1) * 100
+                rows.append({"id": f"{start}/{key}", "week": start, "week_end": end, "key": key, "label": label,
+                             "digits": digits, "unit": unit, "chg_unit": chg_unit, "base": base, "base_date": base_date,
+                             "last": last, "last_date": last_date, "chg": r(chg, 0 if chg_unit == "bp" else 2)})
+            monday -= timedelta(days=7)
+    return rows
+
+
+def weekly_move_rows(history: list, day: date) -> list:
+    """Weekly moves on file updated with those computable from ``history``, newest week first."""
+    saved = json.loads(WEEKLY_MOVES_FILE.read_text(encoding="utf-8")) if WEEKLY_MOVES_FILE.exists() else []
+    merged = {row["id"]: row for row in saved}
+    merged.update({row["id"]: row for row in compute_weekly_moves(history, day)})
+    order = {asset[0]: n for n, asset in enumerate(WEEKLY_ASSETS)}
+    rows = sorted(merged.values(), key=lambda row: order.get(row["key"], len(order)))
+    rows.sort(key=lambda row: row["week"], reverse=True)
+    if rows != saved:
+        WEEKLY_DIR.mkdir(parents=True, exist_ok=True)
+        tmp = WEEKLY_MOVES_FILE.with_suffix(".json.tmp")
+        tmp.write_text("[\n" + ",\n".join(json.dumps(row, ensure_ascii=False) for row in rows) + "\n]\n", encoding="utf-8")
+        os.replace(tmp, WEEKLY_MOVES_FILE)
+    return [row for row in rows if row["week"] <= last_full_week(day).isoformat()]
+
+
 def _latest_feed(folder, day: date, with_file: bool = False):
     """Newest non-empty news file on or before ``day`` (any age, so a tab is never blank):
     (schema, news rows). Each row carries as_of, fetched_at, source and stale_days."""
@@ -288,6 +358,7 @@ def build(day: date, history: list | None = None) -> dict:
         "news": news,
         "brief": brief_rows(day),
         "article": article_rows(day),
+        "weekly": weekly_rows(day),
         **dict(zip(("tech_schema", "tech_news", "tech_takeaways"), tech_rows(day))),
         **dict(zip(("geo_schema", "geo_news", "geo_takeaways"), geo_rows(day))),
         **realestate_rows(day),
@@ -302,6 +373,8 @@ def run(day: date, out=DEFAULT_OUT, article_only: bool = False, reuse_history: b
             data = json.load(fh)
         data["article"] = article_rows(day)
         data["brief"] = brief_rows(day)
+        data["weekly"] = weekly_rows(day)
+        data["weekly_moves"] = weekly_move_rows(data.get("history") or [], day)
         data["tech_schema"], data["tech_news"], data["tech_takeaways"] = tech_rows(day)
         data["geo_schema"], data["geo_news"], data["geo_takeaways"] = geo_rows(day)
         data.update(realestate_rows(day))
@@ -316,6 +389,7 @@ def run(day: date, out=DEFAULT_OUT, article_only: bool = False, reuse_history: b
             with open(out, encoding="utf-8") as fh:
                 data["history"] = json.load(fh).get("history", [])
             data["meta"][0]["errors"] = "; ".join(filter(None, [data["meta"][0]["errors"], "history(이전 값 유지)"]))
+        data["weekly_moves"] = weekly_move_rows(data["history"], day)
     tmp = f"{out}.tmp"
     with open(tmp, "w", encoding="utf-8") as fh:
         json.dump(data, fh, ensure_ascii=False, separators=(",", ":"))
@@ -328,7 +402,7 @@ def main() -> None:
     parser.add_argument("--date", help="date (KST), default today")
     parser.add_argument("--out", default=str(DEFAULT_OUT))
     parser.add_argument("--article-only", action="store_true",
-                        help="only refresh the article, brief, tech, geo and real estate keys of an existing output file (no network)")
+                        help="only refresh the article, weekly, brief, tech, geo and real estate keys of an existing output file (no network)")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else today_kst()
     _, data = run(day, args.out, args.article_only)

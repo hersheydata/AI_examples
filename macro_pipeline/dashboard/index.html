@@ -18,6 +18,7 @@
       <p class="mt-eyebrow">매크로 데일리 노트 · <span data-draw="txt" data-source="article" data-field="as_of" data-row="0">—</span></p>
       <h2 class="mt-art-title" id="report-title" data-draw="txt" data-source="article" data-field="text" data-where="id=title">—</h2>
       <p class="mt-art-dek" data-draw="txt" data-source="article" data-field="text" data-where="id=dek">—</p>
+      <p class="mt-jump"><button type="button" data-jump="weekly">위클리 요약 보기 ↓</button></p>
       <dl class="mt-glance" id="glance" aria-label="한눈에 보기: 최신 값과 1주 변화">
         <div class="mt-glance-item"><dt>USD/KRW</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=usdkrw" data-digits="1">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=usdkrw">—</dd></div>
         <div class="mt-glance-item"><dt>달러인덱스</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=dxy" data-digits="2">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=dxy">—</dd></div>
@@ -29,6 +30,24 @@
       <p class="mt-note">한눈에 보기의 증감은 1주 전 대비입니다. 금리와 금리차는 bp, 나머지는 %.</p>
       <div class="mt-art-body" id="report-body" data-draw="art-body" data-source="article"></div>
       <p class="mt-note mt-art-foot">이 글은 Claude가 매일 아침 수집된 데이터와 뉴스 헤드라인만 읽고 씁니다. '필자 해석'이라고 적은 부분은 의견이며, 수치의 출처와 세부 표·차트는 대시보드 탭에 있습니다.</p>
+    </article>
+
+    <article class="mt-article mt-weekly" id="weekly" data-read lang="ko">
+      <div class="mt-weekly-head">
+        <h2 class="mt-h2" id="weekly-h">위클리 요약</h2>
+        <div class="mt-weekly-pick">
+          <button type="button" data-week-step="1" aria-label="이전 주">‹</button>
+          <select class="dash-select" data-draw="week-pick" data-source="weekly_moves" aria-label="주차 선택"></select>
+          <button type="button" data-week-step="-1" aria-label="다음 주">›</button>
+        </div>
+      </div>
+      <div class="mt-weekly-lead" data-draw="week-lead" data-source="weekly"></div>
+      <div class="mt-scroll"><table class="mt-table" id="weekly-table" data-source="weekly_moves" data-row-key="id">
+        <thead><tr><th data-field="label">자산</th><th data-field="base">전주 말</th><th data-field="last">주 마감</th><th data-field="chg">주간 변화</th></tr></thead>
+        <tbody data-draw="week-moves"></tbody>
+      </table></div>
+      <p class="mt-note">한 주는 월요일부터 일요일까지입니다. 그 주 마지막 종가를 전주 마지막 종가와 비교했고, 금리는 bp, 나머지는 %입니다.</p>
+      <div class="mt-art-body mt-weekly-body" data-draw="week-body" data-source="weekly"></div>
     </article>
   </section>
 
