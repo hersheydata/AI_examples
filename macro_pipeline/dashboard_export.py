@@ -30,7 +30,7 @@ import os
 from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
-from . import config, sources
+from . import config, digital_assets, sources
 from .collect import today_kst
 from .report import latest, load_snapshots, merged_news
 
@@ -41,6 +41,8 @@ WEEKLY_MOVES_FILE = WEEKLY_DIR / "moves.json"
 TECH_DIR = config.DATA_DIR / "tech"
 GEO_DIR = config.DATA_DIR / "geo"
 RE_DIR = config.DATA_DIR / "realestate"
+DA_DIR = config.DATA_DIR / "digital"
+DA_PARTS = ["schema", "brief", "kpis", "prices", "cells", "outlook", "news"]
 RE_PARTS = ["kpis", "regions", "prices", "types", "loans", "rules", "experts", "couple_loans", "couple_homes", "series", "news"]
 DEFAULT_OUT = config.DATA_DIR / "dashboard.json"
 HISTORY_DAYS = 370
@@ -139,6 +141,12 @@ def history_rows(day: date) -> list:
         except Exception:
             continue
         rows += [{"date": d, "key": key, "value": r(v, spec["digits"])} for d, v in series if d >= start]
+    for key, symbol, _, _ in digital_assets.ASSETS:
+        try:
+            series = sources.yahoo_history(symbol, rng="2y")["close"]
+        except Exception:
+            continue
+        rows += [{"date": d, "key": key, "value": r(v)} for d, v in series if d >= start]
     try:
         for tenor, series in sources.ust_series(day).items():
             rows += [{"date": d, "key": UST_KEYS[tenor], "value": v} for d, v in series if d >= start]
@@ -157,6 +165,15 @@ def realestate_rows(day: date) -> dict:
     return {"re_article": _article_to_rows(feed["article"], feed.get("curated_at")) if feed.get("article") else [],
             **{f"re_{part}": feed.get(part) or [] for part in RE_PARTS},
             "re_news": [{**row, **meta} for row in feed.get("news") or []]}
+
+
+def digital_rows(day: date) -> dict:
+    """Newest digital asset file (``python -m macro_pipeline.digital_assets``) as datasets da_schema, da_brief, ..."""
+    files = sorted((p for p in DA_DIR.glob("*.json") if p.stem <= day.isoformat()), reverse=True) if DA_DIR.exists() else []
+    feed = json.loads(files[0].read_text(encoding="utf-8")) if files else {}
+    meta = {"fetched_at": feed.get("fetched_at"), "stale_days": (day - date.fromisoformat(files[0].stem)).days} if files else {}
+    return {**{f"da_{part}": feed.get(part) or [] for part in DA_PARTS},
+            "da_news": [{**row, **meta} for row in feed.get("news") or []]}
 
 
 def brief_rows(day: date) -> list:
@@ -362,6 +379,7 @@ def build(day: date, history: list | None = None) -> dict:
         **dict(zip(("tech_schema", "tech_news", "tech_takeaways"), tech_rows(day))),
         **dict(zip(("geo_schema", "geo_news", "geo_takeaways"), geo_rows(day))),
         **realestate_rows(day),
+        **digital_rows(day),
     }
 
 
@@ -378,6 +396,7 @@ def run(day: date, out=DEFAULT_OUT, article_only: bool = False, reuse_history: b
         data["tech_schema"], data["tech_news"], data["tech_takeaways"] = tech_rows(day)
         data["geo_schema"], data["geo_news"], data["geo_takeaways"] = geo_rows(day)
         data.update(realestate_rows(day))
+        data.update(digital_rows(day))
     else:
         history = None
         if reuse_history and os.path.exists(out):  # light rebuild: keep charts, re-read snapshots
@@ -402,7 +421,7 @@ def main() -> None:
     parser.add_argument("--date", help="date (KST), default today")
     parser.add_argument("--out", default=str(DEFAULT_OUT))
     parser.add_argument("--article-only", action="store_true",
-                        help="only refresh the article, weekly, brief, tech, geo and real estate keys of an existing output file (no network)")
+                        help="only refresh the article, weekly, brief, tech, geo, real estate and digital asset keys of an existing output file (no network)")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else today_kst()
     _, data = run(day, args.out, args.article_only)

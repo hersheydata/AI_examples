@@ -30,23 +30,37 @@ dash.loader('re_news', {description: '파일의 re_news 키: 주제별 부동산
 dash.loader('re_couple_loans', {description: '파일의 re_couple_loans 키: 신혼부부 대출 조건', fn: ({answer}) => answer.re_couple_loans || []});
 dash.loader('re_couple_homes', {description: '파일의 re_couple_homes 키: 신혼부부 분양·임대 유형', fn: ({answer}) => answer.re_couple_homes || []});
 
+dash.loader('da_schema', {description: '파일의 da_schema 키: 디지털 자산 탭의 나라와 주제 정의', fn: ({answer}) => answer.da_schema || []});
+dash.loader('da_brief', {description: '파일의 da_brief 키: 디지털 자산 핵심 결론 (Claude 작성)', fn: ({answer}) => answer.da_brief || []});
+dash.loader('da_kpis', {description: '파일의 da_kpis 키: 스테이블코인·ETF·토큰화 시장 규모', fn: ({answer}) => answer.da_kpis || []});
+dash.loader('da_prices', {description: '파일의 da_prices 키: 비트코인·이더리움·코인베이스·서클 최신 값', fn: ({answer}) => answer.da_prices || []});
+dash.loader('da_cells', {description: '파일의 da_cells 키: 나라와 주제별 제도 현황', fn: ({answer}) => answer.da_cells || []});
+dash.loader('da_outlook', {description: '파일의 da_outlook 키: 나라별 한 줄 판단과 다음 볼 것 (Claude 작성)', fn: ({answer}) => answer.da_outlook || []});
+dash.loader('da_news', {description: '파일의 da_news 키: 나라별 주요 기사', fn: ({answer}) => answer.da_news || []});
+
+// rows {date, <key>: index} with every key at 100 on the first day all of them have a value
+const rebase = (history, keys) => {
+  const byDate = new Map();
+  for (const row of history) {
+    if (!keys.includes(row.key)) continue;
+    if (!byDate.has(row.date)) byDate.set(row.date, {date: row.date});
+    byDate.get(row.date)[row.key] = row.value;
+  }
+  const days = [...byDate.values()].filter((d) => keys.every((k) => d[k] != null)).sort((a, b) => (a.date < b.date ? -1 : 1));
+  const base = days[0];
+  return days.map((d) => Object.fromEntries([['date', d.date], ...keys.map((k) => [k, Math.round((d[k] / base[k]) * 1000) / 10])]));
+};
+dash.calc('da_rebased', {
+  title: '비트코인·이더리움·금 (1년 전 = 100)',
+  description: '비트코인·이더리움·금을 세 자산이 모두 값을 가진 첫 날을 100으로 환산',
+  inputs: ['history'],
+  fn: (history) => rebase(history, ['btc', 'eth', 'gold']),
+});
 dash.calc('rebased', {
   title: 'Rebase 100 (1년 전 = 100)',
   description: '금·TLT·IEF·달러인덱스를 네 자산이 모두 값을 가진 첫 날을 100으로 환산',
   inputs: ['history'],
-  fn: (history) => {
-    const keys = ['gold', 'tlt', 'ief', 'dxy'];
-    const byDate = new Map();
-    for (const row of history) {
-      if (!keys.includes(row.key)) continue;
-      if (!byDate.has(row.date)) byDate.set(row.date, {date: row.date});
-      byDate.get(row.date)[row.key] = row.value;
-    }
-    const days = [...byDate.values()].filter((d) => keys.every((k) => d[k] != null)).sort((a, b) => (a.date < b.date ? -1 : 1));
-    if (!days.length) return [];
-    const base = days[0];
-    return days.map((d) => Object.fromEntries([['date', d.date], ...keys.map((k) => [k, Math.round((d[k] / base[k]) * 1000) / 10])]));
-  },
+  fn: (history) => rebase(history, ['gold', 'tlt', 'ief', 'dxy']),
 });
 
 const fmt = (v, digits = 2) => Number(v).toLocaleString('en-US', {minimumFractionDigits: digits, maximumFractionDigits: digits});
@@ -727,7 +741,109 @@ const showPane = (id) => {
 };
 document.querySelectorAll('[data-re-tab]').forEach((b) => b.addEventListener('click', () => { showPane(b.dataset.reTab); dash.setLink(b.dataset.reTab); }));
 
-// ---- pages: 요약 리포트 / 대시보드 / 테크 트렌드 / 지정학 / 수도권 부동산 ------------------------------
+// ---- digital assets: one row per country, one column per theme (both come from da_schema) ------
+const STAGE_NAME = {live: '시행', pilot: '시험', draft: '논의', blocked: '제한', unknown: '미확인'};
+const daSchema = (type) => (rows('da_schema') || []).filter((r) => r.type === type).sort((a, b) => a.order - b.order);
+const daCell = (country, theme) => (rows('da_cells') || []).find((r) => r.country === country && r.theme === theme);
+const stagePill = (c) => { const p = el('span', 'mt-stage', STAGE_NAME[c?.stage] || STAGE_NAME.unknown); p.dataset.stage = c?.stage || 'unknown'; return p; };
+let daGroup = 'all';
+dash.draw('da-points', (ul) => {
+  const items = (rows('da_brief') || []).filter((r) => r.kind === 'point');
+  ul.replaceChildren(...(items.length ? items.map((r) => mark(el('li', null, r.text), 'da_brief', 'text', r.id)) : [el('li', null, stateWord('da_brief'))]));
+});
+dash.draw('da-prices', (box) => {
+  if (emptyBox(box, 'da_prices')) return;
+  const cards = rows('da_prices').map((r) => {
+    const card = el('article', 'mt-kpi'), value = el('div', 'mt-kpi-value', fmt(r.value, r.digits)), chg = el('div', 'mt-delta', delta(r.chg_1d, r.chg_unit)), line = el('div', 'mt-spark');
+    card.id = `da-price-${r.key}`;
+    Object.assign(value.dataset, {source: 'da_prices', field: 'value', where: `key=${r.key}`});
+    Object.assign(chg.dataset, {source: 'da_prices', field: 'chg_1d', where: `key=${r.key}`, dir: dir(r.chg_1d)});
+    line.dataset.key = r.key;
+    card.append(el('h3', 'mt-kpi-label', r.label), value, chg, el('div', 'mt-kpi-foot', `1개월 ${delta(r.chg_1m, '%')} · 1년 ${delta(r.chg_1y, '%')}`), line);
+    return card;
+  });
+  box.replaceChildren(...cards);
+  box.querySelectorAll('.mt-spark').forEach(spark);  // after the cards have a width
+});
+dash.draw('da-kpis', (box) => {
+  if (emptyBox(box, 'da_kpis')) return;
+  box.replaceChildren(...rows('da_kpis').map((r) => {
+    const card = el('article', 'mt-kpi');
+    card.id = `da-kpi-${r.id}`;
+    card.append(el('h3', 'mt-kpi-label', `${r.label} (${r.unit})`), mark(el('div', 'mt-kpi-value', fmt(r.value, r.digits)), 'da_kpis', 'value', r.id), el('div', 'mt-kpi-foot', r.note), srcLine(r));
+    return card;
+  }));
+});
+dash.draw('da-grid-head', (thead) => {
+  const row = el('tr');
+  row.append(el('th', null, '나라'), ...daSchema('theme').map((t) => { const th = el('th', null, t.name_ko); th.title = t.scope; return th; }));
+  thead.replaceChildren(row);
+});
+dash.draw('da-grid', (tbody) => {
+  const countries = daSchema('country'), themes = daSchema('theme');
+  if (!countries.length || !rows('da_cells')) return message(tbody, rows('da_schema') ? '아직 데이터가 없습니다.' : stateWord('da_schema'));
+  tbody.replaceChildren(...countries.map((c, i) => {
+    const row = el('tr'), name = el('td');
+    row.dataset.key = c.id;
+    row.dataset.first = String(i > 0 && countries[i - 1].group !== c.group);
+    name.append(el('span', null, c.name_ko), el('span', 'mt-news-meta', c.group_label));
+    row.append(name, ...themes.map((t) => {
+      const cell = daCell(c.id, t.id), td = el('td');
+      td.append(stagePill(cell));
+      if (cell && cell.stage !== 'unknown') td.append(mark(el('span', null, cell.short), 'da_cells', 'short', cell.id));
+      return td;
+    }));
+    return row;
+  }));
+});
+dash.draw('da-cards', (grid) => {
+  if (emptyBox(grid, 'da_schema')) return;
+  const themes = daSchema('theme'), themeName = Object.fromEntries(themes.map((t) => [t.id, t.name_ko]));
+  const opened = new Set([...grid.querySelectorAll('details[open]')].map((d) => d.closest('article').id));
+  const shown = daSchema('country').filter((c) => daGroup === 'all' || c.id === daGroup || (daGroup === 'sea' && c.group !== 'core'));
+  grid.replaceChildren(...shown.map((c) => {
+    const card = el('article', 'mt-card mt-tech-card mt-da-card'), head = el('div', 'mt-tech-head');
+    card.id = `da-${c.id}`;
+    head.append(el('h3', 'mt-h3', c.name_ko), el('span', 'mt-tech-en', c.scope));
+    card.append(head);
+    const view = (rows('da_outlook') || []).find((r) => r.id === c.id);
+    if (view) {
+      const next = el('p', 'mt-note', '다음 볼 것: ');
+      next.append(mark(el('span', null, view.watch), 'da_outlook', 'watch', c.id));
+      card.append(mark(el('p', 'mt-lede', view.stance), 'da_outlook', 'stance', c.id), next);
+    }
+    const more = el('details');
+    more.open = opened.has(card.id);
+    more.append(el('summary', null, '주제별 내용과 출처'));
+    for (const t of themes) {
+      const cell = daCell(c.id, t.id);
+      if (!cell) continue;
+      const box = el('div', 'mt-da-cell'), line = el('p');
+      line.append(stagePill(cell), ` ${t.name_ko}`);
+      box.append(line, mark(el('p', null, cell.text), 'da_cells', 'text', cell.id));
+      if (cell.source) box.append(srcLine(cell));
+      more.append(box);
+    }
+    const list = el('ol', 'mt-tech-list'), items = (rows('da_news') || []).filter((n) => n.country === c.id).sort((a, b) => a.rank - b.rank);
+    if (!items.length) list.append(el('li', 'mt-note', rows('da_news') ? '최근 기사가 없습니다.' : stateWord('da_news')));
+    for (const n of items) {
+      const li = el('li'), safe = /^https?:\/\//.test(n.link || ''), title = mark(el(safe ? 'a' : 'span', 'mt-tech-title', n.title_ko || n.title), 'da_news', n.title_ko ? 'title_ko' : 'title', n.id);
+      if (safe) Object.assign(title, {href: n.link, target: '_blank', rel: 'noopener noreferrer'});
+      const tags = (n.themes || '').split(',').map((s) => themeName[s.trim()]).filter(Boolean);
+      li.append(title, el('span', 'mt-news-meta', [n.source, n.published ? n.published.slice(5).replace('-', '/') : '', ...tags].filter(Boolean).join(' · ')));
+      list.append(li);
+    }
+    card.append(more, list);
+    return card;
+  }));
+});
+document.querySelectorAll('[data-da-group]').forEach((btn) => btn.addEventListener('click', () => {
+  daGroup = btn.dataset.daGroup;
+  document.querySelectorAll('[data-da-group]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+  dash.draw('da-cards');
+}));
+
+// ---- pages: 요약 리포트 / 대시보드 / 테크 트렌드 / 지정학 / 디지털 자산 / 수도권 부동산 ------------------------------
 const showPage = (name, link = true) => {
   document.querySelectorAll('[data-page]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.page === name)));
   document.querySelectorAll('.mt-page').forEach((sec) => { sec.hidden = sec.id !== name; });
@@ -836,7 +952,7 @@ dash.draw('line', (el) => {
     series: keys.map((key, i) => ({name: names[i], color: dash.colors[i], pts: data.filter((r) => r.key === key && r.date >= from).map((r) => ({x: parseDay(r.date), y: r.value}))})),
   });
 });
-dash.draw('spark', (el) => {
+const spark = (el) => {
   const data = rows('history');
   el.replaceChildren();
   if (!data) return;
@@ -847,7 +963,8 @@ dash.draw('spark', (el) => {
   const svg = d3.select(el).append('svg').attr('width', width).attr('height', height).attr('role', 'img').attr('aria-label', '최근 60거래일 추이');
   svg.append('path').attr('d', d3.line().x((_, i) => x(i)).y((v) => y(v))(pts)).attr('fill', 'none').attr('stroke-width', 1.5).style('stroke', dash.colors[0]);
   svg.append('circle').attr('cx', x(pts.length - 1)).attr('cy', y(pts[pts.length - 1])).attr('r', 3).style('fill', dash.colors[0]);
-});
+};
+dash.draw('spark', spark);
 dash.draw('curve', (el) => {
   const data = rows('curve');
   if (!data) { el.replaceChildren(); el.textContent = stateWord('curve'); return; }
@@ -874,6 +991,15 @@ dash.draw('futures', (el) => {
       {name: '1주 전', color: 'var(--cds-chart-muted)', dash: 1, pts: of('implied_1w')},
       {name: '최신', color: dash.colors[0], dots: true, pts: of('implied')},
     ],
+  });
+});
+dash.draw('da-rebase', (el) => {
+  const data = rows('da_rebased');
+  if (!data) { el.replaceChildren(); el.textContent = stateWord('da_rebased'); return; }
+  const names = {btc: '비트코인', eth: '이더리움', gold: '금'};
+  chart(el, {
+    time: true, digits: 1, label: '비트코인, 이더리움, 금을 1년 전 100으로 환산한 추이', ref: {y: 100, label: '100'},
+    series: Object.keys(names).map((key, i) => ({name: names[key], color: dash.colors[i], pts: data.map((r) => ({x: parseDay(r.date), y: r[key]}))})),
   });
 });
 dash.draw('rebase', (el) => {

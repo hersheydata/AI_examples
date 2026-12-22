@@ -1,0 +1,70 @@
+import json
+from datetime import date, datetime, timezone
+
+from macro_pipeline import dashboard_export
+from macro_pipeline import digital_assets as da
+
+
+def _item(title, lang="us"):
+    return {"title": title, "source": "t", "link": "https://example.com", "lang": lang, "published": datetime(2026, 12, 20, tzinfo=timezone.utc)}
+
+
+def test_each_story_goes_to_one_country():
+    assert da.country_of("Thai SEC proposes stablecoin cap") == "th"  # not the American SEC
+    assert da.country_of("Philippines SEC warns on crypto exchanges") == "ph"
+    assert da.country_of("SEC plans rules for tokenized securities") == "us"
+    assert da.country_of("US sanctions firm in Myanmar crypto scam case") == "asean"
+    assert da.country_of("Brazil's Senate approves crypto rules") is None
+    assert da.country_of("Join us for a crypto meetup") is None
+    assert da.country_of("싱가포르 스테이블코인 법안") == "sg"
+
+
+def test_news_drops_noise_and_repeated_events():
+    rows = da.pick_news([
+        _item("BSP and SEC tighten oversight of Philippine crypto firms"),
+        _item("BSP, SEC launch joint oversight of crypto in the Philippines"),
+        _item("Bitcoin price prediction for Philippines traders"),
+        _item("Philippines exports rise in December"),
+    ])
+    assert [r["country"] for r in rows] == ["ph"] and rows[0]["id"] == "ph-1"
+
+
+def test_registry_and_grid_are_complete(data_dir):
+    assert sorted(da.DISPLAY_ORDER) == sorted(c[0] for c in da.COUNTRIES)
+    newest = sorted((data_dir / "digital").glob("*.json"))[-1]
+    data = json.loads(newest.read_text())
+    assert da.check(data) == []
+    data["cells"] = [c for c in data["cells"] if c["id"] != "vn/rules"]
+    data["cells"][0]["link"] = None
+    problems = da.check(data)
+    assert "cells/vn/rules: missing" in problems and any("link" in p for p in problems)
+
+
+def test_refetch_carries_curated_parts_and_failed_prices(tmp_path, monkeypatch):
+    monkeypatch.setattr(da, "DA_DIR", tmp_path)
+    cells = [{"id": "us/rules", "country": "us", "theme": "rules"}]
+    old = {"cells": cells, "prices": [{"key": "btc", "value": 1}, {"key": "eth", "value": 2}],
+           "news": [{"title": "SEC crypto rule", "title_ko": "번역"}]}
+    (tmp_path / "2026-12-22.json").write_text(json.dumps(old))
+    monkeypatch.setattr(da, "fetch_news", lambda errors: da.pick_news([_item("SEC crypto rule")]))
+    monkeypatch.setattr(da, "fetch_prices", lambda errors: [{"key": "btc", "value": 9}])
+    _, out = da.run(date(2026, 12, 23))
+    assert out["cells"] == cells
+    assert {p["key"]: p["value"] for p in out["prices"]} == {"btc": 9, "eth": 2}
+    assert out["news"][0]["title_ko"] == "번역"
+
+
+def test_export_datasets(data_dir):
+    day = date.fromisoformat(sorted((data_dir / "digital").glob("*.json"))[-1].stem)
+    rows = dashboard_export.digital_rows(day)
+    assert set(rows) == {f"da_{p}" for p in dashboard_export.DA_PARTS} and rows["da_news"][0]["stale_days"] == 0
+    assert all(v == [] for v in dashboard_export.digital_rows(date(2020, 1, 1)).values())
+
+
+def test_offline_job_keeps_the_file(client, data_dir):
+    newest = sorted((data_dir / "digital").glob("*.json"))[-1]
+    before = newest.read_text()
+    job = client.post("/api/jobs/digital", json={"date": newest.stem}).json()
+    assert client.app.state.runner.wait(job["id"], timeout=30)["status"] == "failed"
+    assert newest.read_text() == before
+    assert client.get("/api/digital/latest").json()["date"] == newest.stem

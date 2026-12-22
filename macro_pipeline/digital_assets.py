@@ -1,0 +1,261 @@
+"""Digital asset trends tab: United States, Singapore and the rest of ASEAN.
+
+    python -m macro_pipeline.digital_assets [--date YYYY-MM-DD] [--check]
+
+Writes ``data/digital/<date>.json``.
+
+Structure: a grid of country x theme
+------------------------------------
+* ``COUNTRIES`` is the registry. The United States and Singapore are ``core``; the five other
+  large ASEAN markets are ``sea``; the remaining ASEAN members share one ``watch`` row, so the
+  region is covered without gaps or overlaps. To add a country (or move one out of the watch
+  row), add one entry here and its rows in ``cells`` and ``outlook``: the export, the API and
+  the page read the registry and need no change.
+* ``THEMES`` are the four questions asked of every country, so the columns compare like with like.
+
+Content
+-------
+* Fetched here, no key: ``prices`` (Yahoo Finance; ``dashboard_export`` adds the daily closes of the
+  same ``ASSETS`` to the ``history`` dataset) and ``news`` (Google News RSS). A story belongs to one
+  country and carries theme tags. ``title_ko`` (Korean headline) is empty until Claude fills it.
+* Curated (``CURATED``): ``brief``, ``kpis``, ``cells`` and ``outlook``. No keyless API reports the
+  state of regulation, so whoever runs the daily job (Claude) looks it up and edits the file.
+  ``run`` carries these over from the newest earlier file; every row keeps its own ``as_of``,
+  ``source`` and ``link``, so an unchanged fact visibly ages.
+
+``--check`` validates the newest file (complete grid, sources, dates) without any network.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
+
+from . import config
+from .collect import today_kst
+from .geopolitics import _EDITIONS, _coverage, _key, _parse_feed, _words
+from .sources import _get, changes, yahoo_history
+
+KST = ZoneInfo(config.TIMEZONE)
+DA_DIR = config.DATA_DIR / "digital"
+CURATED = ["brief", "kpis", "cells", "outlook"]
+NEWS_DAYS = 14
+PER_COUNTRY = 4
+
+# id, Korean name, English name, group, regulators, Google News subject, title pattern.
+# News goes to the first country (in this order, the United States last) whose pattern the title matches.
+COUNTRIES = [
+    ("sg", "싱가포르", "Singapore", "core", "MAS(통화청)", "Singapore OR MAS", r"singapore|\bMAS\b|\bSGX\b|싱가포르"),
+    ("th", "태국", "Thailand", "sea", "SEC, 태국중앙은행", "Thailand OR Thai", r"thailand|\bthai\b|bangkok|bitkub|태국"),
+    ("id", "인도네시아", "Indonesia", "sea", "OJK(금융감독청), 인도네시아은행", "Indonesia", r"indonesia|\bOJK\b|rupiah|인도네시아"),
+    ("vn", "베트남", "Vietnam", "sea", "재무부, 국가증권위원회(SSC)", "Vietnam", r"viet ?nam|hanoi|베트남"),
+    ("my", "말레이시아", "Malaysia", "sea", "증권위원회(SC), 네가라은행(BNM)", "Malaysia OR ringgit", r"malaysia|ringgit|bank negara|labuan|말레이시아"),
+    ("ph", "필리핀", "Philippines", "sea", "SEC, 필리핀중앙은행(BSP)", "Philippines OR Philippine", r"philippin|\bBSP\b|\bPDAX\b|manila|필리핀"),
+    ("asean", "기타 아세안", "Other ASEAN", "watch", "캄보디아·라오스·미얀마·브루나이·동티모르", "Cambodia OR Laos OR Myanmar OR Brunei OR ASEAN",
+     r"cambodia|\blaos\b|myanmar|brunei|timor|\basean\b|southeast asia|캄보디아|라오스|미얀마|브루나이|아세안|동남아"),
+    ("us", "미국", "United States", "core", "SEC, CFTC, OCC, 연준", "SEC OR CFTC OR Senate OR Congress OR \"Bitcoin ETF\" OR \"GENIUS Act\"",
+     None),  # matched by _US_NAMED and _US_BODY below
+]
+_US_NAMED = re.compile(r"\bU\.?S\.?(?![\w.])|\bAmerican?\b|United States|\bCFTC\b|\bOCC\b|\bFDIC\b|GENIUS Act|CLARITY Act|White House|미국")
+# bodies whose names other countries share: American unless the title names another place
+_US_BODY = re.compile(r"\bSEC\b|\bFed\b|Senat|Congress|Trump|Treasury|Bitcoin ETF|연준|트럼프")
+_ELSEWHERE = re.compile(r"brazil|korea|japan|hong kong|china|india\b|russia|\bE\.?U\b|europe|\bU\.?K\b|brit|canad|austral|nigeria|kenya|argentin|"
+                        r"mexic|pakistan|turk|poland|ukrain|한국|일본|홍콩|중국|유럽|영국", re.I)
+DISPLAY_ORDER = ["us", "sg", "th", "id", "vn", "my", "ph", "asean"]
+GROUPS = {"core": "필수", "sea": "동남아 주요국", "watch": "관찰"}
+
+# id, Korean name, the question every country answers, title pattern for news tags
+THEMES = [
+    ("rules", "규제·라이선스", "거래소와 사업자에게 적용되는 법이 있는가, 누가 허가하는가",
+     r"regulat|licen[cs]|\bbill\b|\bact\b|\blaw|\brules?\b|framework|circular|compliance|\btax|규제|법안|인가|과세"),
+    ("stable", "스테이블코인·결제", "법정화폐 연동 코인을 발행하고 결제에 쓸 수 있는가",
+     r"stablecoin|payment|remittance|\busdt\b|\busdc\b|tether|circle|genius act|스테이블코인|결제|송금"),
+    ("token", "토큰화·CBDC", "채권·예금·펀드의 토큰화와 중앙은행 디지털화폐가 어디까지 왔는가",
+     r"tokeni[sz]|\brwa\b|\bcbdc\b|digital (?:currency|bond)|sukuk|토큰|디지털화폐"),
+    ("invest", "투자상품·시장", "ETF, 선물, 거래소를 통해 누가 어떻게 투자하는가",
+     r"\betfs?\b|futures|perpetual|exchange|trading|investor|inflow|outflow|거래소|투자"),
+]
+STAGES = {"live": "시행", "pilot": "시험", "draft": "논의", "blocked": "제한", "unknown": "미확인"}
+
+# key, Yahoo symbol, label, digits
+ASSETS = [("btc", "BTC-USD", "비트코인 ($)", 0), ("eth", "ETH-USD", "이더리움 ($)", 0),
+          ("coin", "COIN", "코인베이스 ($, 거래소)", 2), ("crcl", "CRCL", "서클 ($, USDC 발행사)", 2)]
+
+_TOPIC = re.compile(r"crypto|bitcoin|\bbtc\b|ether|stablecoin|tokeni[sz]|digital (?:asset|token|currency)|blockchain|\bcbdc\b|"
+                    r"\busd[ct]\b|\brwa\b|virtual asset|가상자산|암호화폐|코인|디지털 ?자산|토큰", re.I)
+_NOISE = re.compile(r"price prediction|how to (?:buy|trade)|best .*(?:exchange|wallet|casino|card)|casino|presale|\bguide\b|airdrop|"
+                    r"weekly top ?10|horoscope|converter|price, |live chart|marketcap|notice concerning|news today|paper trading|시세 전망", re.I)
+# words shared by unrelated headlines of one country do not make them the same event
+_GENERIC = {"crypto", "bitcoin", "digital", "asset", "assets", "stablecoin", "stablecoins", "tokenized", "new", "news", "market", "exchange",
+            "singapore", "mas", "indonesian", "malaysian", "vietnamese", "thailand", "thai", "indonesia", "vietnam", "malaysia", "philippines", "philippine", "myanmar", "cambodia",
+            "etf", "etfs", "2026", "2027", "its", "has", "are", "how", "why", "what", "rules", "december", "group", "business"}
+
+
+def country_of(title: str) -> str | None:
+    """First country in COUNTRIES order whose pattern matches; the United States needs a U.S. word of its own."""
+    for cid, *_, pattern in COUNTRIES[:-1]:
+        if re.search(pattern, title, re.I):
+            return cid
+    if _US_NAMED.search(title) or (_US_BODY.search(title) and not _ELSEWHERE.search(title)):
+        return "us"
+    return None
+
+
+def themes_of(title: str) -> list:
+    return [t[0] for t in THEMES if re.search(t[3], title, re.I)]
+
+
+def pick_news(items: list) -> list:
+    """Rows from raw stories: one country per story, one headline per event, most covered first."""
+    pools, seen = {c[0]: [] for c in COUNTRIES}, set()
+    for item in items:
+        key = _key(item["title"])
+        if key in seen or not _TOPIC.search(item["title"]) or _NOISE.search(item["title"]):
+            continue
+        seen.add(key)
+        country = country_of(item["title"])
+        if country:
+            pools[country].append(item)
+    rows = []
+    for country in DISPLAY_ORDER:
+        picked = []
+        for item in _coverage(pools[country]):
+            words = _words(item["title"]) - _GENERIC
+            if any(len(words & (_words(p["title"]) - _GENERIC)) >= 2 for p in picked):
+                continue
+            picked.append(item)
+            if len(picked) >= PER_COUNTRY:
+                break
+        rows += [{"id": f"{country}-{n}", "country": country, "rank": n, "title": i["title"], "title_ko": None, "source": re.sub(r"^(?:https?://)?(?:www\.)?|/$", "", i["source"]), "link": i["link"],
+                  "lang": i["lang"], "published": i["published"].astimezone(KST).date().isoformat() if i["published"] else None,
+                  "themes": ", ".join(themes_of(i["title"])) or None} for n, i in enumerate(picked, 1)]
+    return rows
+
+
+def fetch_news(errors: list) -> list:
+    since = datetime.now(timezone.utc) - timedelta(days=NEWS_DAYS)
+    items = []
+    for cid, name, _, _, _, query, _ in COUNTRIES:
+        for q, edition in ((f'({query}) (crypto OR stablecoin OR tokenization OR "digital asset")', "us"),
+                           (f"{name.replace('기타 아세안', '동남아')} (가상자산 OR 스테이블코인 OR 토큰화)", "kr")):
+            try:
+                feed = _parse_feed(_get("https://news.google.com/rss/search",
+                                        params={"q": f"{q} when:{NEWS_DAYS}d", **_EDITIONS[edition]}).content, edition)
+                items += [i for i in feed if i["title"] and i["published"] and i["published"] >= since]
+            except Exception as exc:
+                errors.append(f"google news {cid}/{edition}: {type(exc).__name__}")
+    return pick_news(items)
+
+
+def fetch_prices(errors: list) -> list:
+    """Latest value and changes per asset."""
+    prices = []
+    for key, symbol, label, digits in ASSETS:
+        try:
+            close = [list(p) for p in yahoo_history(symbol, rng="2y")["close"]]
+            chg = changes(close, "pct")
+        except Exception as exc:
+            errors.append(f"yahoo {key}: {type(exc).__name__}")
+            continue
+        prices.append({"key": key, "label": label, "value": round(close[-1][1], digits), "digits": digits, "chg_unit": "%", "as_of": close[-1][0],
+                       **{f"chg_{k}": None if chg.get(k) is None else round(chg[k], 2) for k in ("1d", "1w", "1m", "1y")}})
+    return prices
+
+
+def schema_rows() -> list:
+    by_id = {c[0]: c for c in COUNTRIES}
+    rows = [{"id": cid, "type": "country", "order": n, "name_ko": by_id[cid][1], "name_en": by_id[cid][2], "group": by_id[cid][3],
+             "group_label": GROUPS[by_id[cid][3]], "scope": by_id[cid][4]} for n, cid in enumerate(DISPLAY_ORDER, 1)]
+    return rows + [{"id": t[0], "type": "theme", "order": n, "name_ko": t[1], "scope": t[2]} for n, t in enumerate(THEMES, 1)]
+
+
+def previous(day: date) -> dict:
+    files = sorted((p for p in DA_DIR.glob("*.json") if p.stem <= day.isoformat()), reverse=True) if DA_DIR.exists() else []
+    return json.loads(files[0].read_text(encoding="utf-8")) if files else {}
+
+
+def run(day: date) -> tuple:
+    """Refresh prices and news, carry the curated parts over; returns (path, data)."""
+    prev, errors = previous(day), []
+    news = fetch_news(errors)
+    known = {n["title"]: n.get("title_ko") for n in prev.get("news", [])}
+    for n in news:  # a translation written for this headline earlier stays
+        n["title_ko"] = known.get(n["title"])
+    prices = fetch_prices(errors)
+    if not news and not prices:
+        raise RuntimeError("nothing fetched; kept existing file. " + "; ".join(errors[:3]))
+    # an asset that failed today keeps its last known value and date
+    got = {p["key"] for p in prices}
+    prices += [p for p in prev.get("prices", []) if p["key"] not in got]
+    out = {"as_of": day.isoformat(),
+           "fetched_at": datetime.now(KST).isoformat(timespec="seconds") if news else prev.get("fetched_at"),
+           "errors": errors, "schema": schema_rows(), **{k: prev.get(k) or [] for k in CURATED},
+           "prices": prices, "news": news or prev.get("news", [])}
+    DA_DIR.mkdir(parents=True, exist_ok=True)
+    path = DA_DIR / f"{day.isoformat()}.json"
+    path.write_text(json.dumps(out, ensure_ascii=False, indent=1), encoding="utf-8")
+    return path, out
+
+
+def check(data: dict) -> list:
+    """Problems in the curated parts, as text lines (empty when fine)."""
+    bad = []
+
+    def sourced(part: str) -> None:
+        for r in data.get(part) or []:
+            if r.get("stage") == "unknown":
+                continue  # an honest gap has nothing to cite
+            if not r.get("source") or not str(r.get("link", "")).startswith("http"):
+                bad.append(f"{part}/{r.get('id')}: source and http link are required")
+            try:
+                date.fromisoformat(r.get("as_of") or "")
+            except ValueError:
+                bad.append(f"{part}/{r.get('id')}: as_of must be YYYY-MM-DD")
+
+    want = {f"{c}/{t[0]}" for c in DISPLAY_ORDER for t in THEMES}
+    ids = [r.get("id") for r in data.get("cells") or []]
+    bad += [f"cells/{i}: missing" for i in sorted(want - set(ids))]
+    bad += [f"cells/{i}: unknown or repeated" for i in ids if i not in want or ids.count(i) > 1]
+    for r in data.get("cells") or []:
+        if r.get("id") != f"{r.get('country')}/{r.get('theme')}" or r.get("stage") not in STAGES or not r.get("short") or not r.get("text"):
+            bad.append(f"cells/{r.get('id')}: country, theme, stage, short and text are required")
+        if len(r.get("short") or "") > 22:
+            bad.append(f"cells/{r.get('id')}: short is over 22 characters")
+    missing = set(DISPLAY_ORDER) - {r.get("id") for r in data.get("outlook") or [] if r.get("stance") and r.get("watch")}
+    bad += [f"outlook/{i}: stance and watch are required" for i in sorted(missing)]
+    if not [r for r in data.get("brief") or [] if r.get("text")]:
+        bad.append("brief: empty")
+    sourced("cells")
+    sourced("kpis")
+    return bad
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--date", help="date (KST), default today")
+    parser.add_argument("--check", action="store_true", help="validate the newest file only (no network)")
+    args = parser.parse_args()
+    day = date.fromisoformat(args.date) if args.date else today_kst()
+    if args.check:
+        out = previous(day)
+    else:
+        try:
+            path, out = run(day)
+        except RuntimeError as exc:
+            raise SystemExit(str(exc))
+        print(f"wrote {path}: {len(out['news'])} stories, {len(out['prices'])} prices")
+        for err in out["errors"]:
+            print(f"  WARN {err}")
+    problems = check(out)
+    for p in problems:
+        print(f"  CHECK {p}")
+    if args.check:
+        print("OK" if not problems else f"{len(problems)} problems")
+        raise SystemExit(1 if problems else 0)
+
+
+if __name__ == "__main__":
+    main()

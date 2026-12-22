@@ -7,7 +7,7 @@ MACRO_SCHEDULE_WEEKLY_REPORT  "1" to also write the weekly report on Mondays (de
 MACRO_REFRESH         live refresh minutes per tier while the server runs,
                       default "markets=15,news=30,macro=360"; "off" disables.
                       markets = Yahoo prices, Treasury curve, fed funds futures (+ charts)
-                      news    = headlines, tech trends, geopolitics
+                      news    = headlines, tech trends, geopolitics, real estate, digital assets
                       macro   = BIS policy rates, BLS, OECD (BLS keyless: 25 requests/day per IP)
 MACRO_API_TOKEN       if set, POST/PUT/DELETE need ``Authorization: Bearer <token>``
 """
