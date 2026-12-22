@@ -15,6 +15,8 @@ dash.loader('geo_news', {description: '파일의 geo_news 키: 지역별 주요 
 dash.loader('tech_takeaways', {description: '파일의 tech_takeaways 키: 분야 카드별 핵심 요약 3줄 (Claude 작성)', fn: ({answer}) => answer.tech_takeaways || []});
 dash.loader('geo_takeaways', {description: '파일의 geo_takeaways 키: 지역 카드별 핵심 요약 3줄 (Claude 작성)', fn: ({answer}) => answer.geo_takeaways || []});
 dash.loader('article', {description: '파일의 article 키: 요약 리포트 본문 (제목·리드·소제목·문단 순서대로)', fn: ({answer}) => answer.article || []});
+dash.loader('weekly', {description: '파일의 weekly 키: 주차별 위클리 요약 본문 (week = 그 주 월요일)', fn: ({answer}) => answer.weekly || []});
+dash.loader('weekly_moves', {description: '파일의 weekly_moves 키: 주차별 자산 변화 (그 주 마지막 종가 대 전주 마지막 종가)', fn: ({answer}) => answer.weekly_moves || []});
 dash.loader('re_article', {description: '파일의 re_article 키: 부동산 리포트 본문', fn: ({answer}) => answer.re_article || []});
 dash.loader('re_kpis', {description: '파일의 re_kpis 키: 시장·금리·꼬마빌딩 핵심 수치', fn: ({answer}) => answer.re_kpis || []});
 dash.loader('re_regions', {description: '파일의 re_regions 키: 지역별 주간 아파트값과 규제 여부', fn: ({answer}) => answer.re_regions || []});
@@ -65,7 +67,7 @@ const put = (el, text) => {
   el.textContent = text;
   el.classList.toggle('dash-skeleton', dash.data(el.dataset.source).status === 'loading');
 };
-const state = {range: 90, tab: 'price'};
+const state = {range: 90, tab: 'price', week: null};
 
 // ---- words and numbers ----------------------------------------------------
 dash.draw('txt', (el) => { const r = pick(el); put(el, r && r[el.dataset.field] ? String(r[el.dataset.field]) : '—'); });
@@ -161,6 +163,13 @@ dash.onData(() => {
 });
 
 // ---- report (narrative article) -------------------------------------------
+const artNode = (r, source) => {
+  const node = document.createElement(r.kind === 'h2' ? 'h3' : 'p');
+  node.className = {h2: 'mt-art-h', title: 'mt-art-title', dek: 'mt-art-dek'}[r.kind] || 'mt-art-p';
+  node.textContent = r.text;
+  Object.assign(node.dataset, {source, field: 'text', where: `id=${encodeURIComponent(r.id)}`});
+  return node;
+};
 dash.draw('art-body', (el) => {
   const source = el.dataset.source;
   const data = rows(source);
@@ -173,13 +182,55 @@ dash.draw('art-body', (el) => {
     return el.replaceChildren(p);
   }
   el.classList.remove('dash-skeleton');
-  el.replaceChildren(...body.map((r) => {
-    const node = document.createElement(r.kind === 'h2' ? 'h3' : 'p');
-    node.className = r.kind === 'h2' ? 'mt-art-h' : 'mt-art-p';
-    node.textContent = r.text;
-    Object.assign(node.dataset, {source, field: 'text', where: `id=${encodeURIComponent(r.id)}`});
-    return node;
-  }));
+  el.replaceChildren(...body.map((r) => artNode(r, source)));
+});
+
+// ---- weekly summary -------------------------------------------------------
+// every week with prices or a written summary, newest first (a week is named by its Monday)
+const weekList = () => [...new Set([...(rows('weekly_moves') || []), ...(rows('weekly') || [])].map((r) => r.week))].sort().reverse();
+const currentWeek = (weeks) => (weeks.includes(state.week) ? state.week : weeks[0]);
+const weekLabel = (week) => {
+  const monday = parseDay(week), today = rows('meta')?.[0]?.as_of;
+  const day = d3.utcFormat('%y.%m.%d'), ago = today ? d3.utcMonday.count(monday, parseDay(today)) : null;
+  return `${ago == null ? '' : ago === 1 ? '직전 주 · ' : `${ago}주 전 · `}${day(monday)}~${shortDay(d3.utcDay.offset(monday, 6))}`;
+};
+const showWeek = (week) => { state.week = week; ['week-pick', 'week-lead', 'week-moves', 'week-body'].forEach((name) => dash.draw(name)); };
+dash.draw('week-pick', (sel) => {
+  const weeks = weekList(), written = new Set((rows('weekly') || []).map((r) => r.week));
+  sel.replaceChildren(...weeks.map((w) => new Option(weekLabel(w) + (written.has(w) ? '' : ' (수치만)'), w)));
+  sel.value = currentWeek(weeks) ?? '';
+  sel.onchange = () => showWeek(sel.value);
+  const at = weeks.indexOf(sel.value);
+  document.querySelectorAll('[data-week-step]').forEach((b) => { b.disabled = !weeks[at + +b.dataset.weekStep]; });
+});
+document.querySelectorAll('[data-week-step]').forEach((btn) => btn.addEventListener('click', () => {
+  const weeks = weekList(), next = weeks[weeks.indexOf(currentWeek(weeks)) + +btn.dataset.weekStep];
+  if (next) showWeek(next);
+}));
+document.querySelectorAll('[data-jump]').forEach((btn) => btn.addEventListener('click', () => {
+  const target = document.getElementById(btn.dataset.jump);
+  if (target) target.scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
+}));
+const weekText = (el, kinds) => {
+  const week = currentWeek(weekList());
+  el.replaceChildren(...(rows('weekly') || []).filter((r) => r.week === week && kinds.includes(r.kind)).map((r) => artNode(r, 'weekly')));
+};
+dash.draw('week-lead', (el) => {
+  weekText(el, ['title', 'dek']);
+  if (el.childElementCount) return;
+  const p = document.createElement('p');
+  p.className = 'mt-note';
+  p.textContent = rows('weekly') ? '이 주는 작성된 요약 글이 없어 수치만 보여 드립니다.' : stateWord('weekly');
+  el.append(p);
+});
+dash.draw('week-body', (el) => weekText(el, ['h2', 'p']));
+dash.draw('week-moves', (tbody) => {
+  const data = rows('weekly_moves'), week = currentWeek(weekList());
+  const items = data ? data.filter((r) => r.week === week) : [];
+  if (!items.length) return message(tbody, data ? '이 주의 수치가 없습니다.' : stateWord('weekly_moves'));
+  tbody.replaceChildren(...items.map((r) => tr(r.id, [
+    r.label, fmt(r.base, r.digits) + r.unit, fmt(r.last, r.digits) + r.unit, {text: delta(r.chg, r.chg_unit), dir: dir(r.chg)},
+  ])));
 });
 
 // ---- tech trends ----------------------------------------------------------

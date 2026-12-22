@@ -45,8 +45,8 @@ python -m macro_pipeline.dashboard_export --article-only
 
 - `dashboard/` (`index.html`, `style.css`, `app.js`): Claude 아티팩트 "Daily Macro Tracker"의
   화면 파일. "요약 리포트"(기본으로 열림), "대시보드", "테크 트렌드", "지정학·국제관계", "수도권 부동산" 다섯 탭으로 나뉜다.
-  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 28개 데이터셋
-  (`meta, kpis, macro, policy, futures, curve, history, news, brief, article, tech_schema, tech_news,
+  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 30개 데이터셋
+  (`meta, kpis, macro, policy, futures, curve, history, news, brief, article, weekly, weekly_moves, tech_schema, tech_news,
   tech_takeaways, geo_schema, geo_news, geo_takeaways, re_article, re_kpis, re_regions, re_prices, re_types, re_loans,
   re_rules, re_experts, re_couple_loans, re_couple_homes, re_series, re_news`)이 나눠 읽는다.
 - `data/brief/<날짜>.json`: 주요 뉴스 요약. 키는 `top, price, employment, fx, rates, oil, gold`,
@@ -54,6 +54,11 @@ python -m macro_pipeline.dashboard_export --article-only
 - `data/article/<날짜>.json`: "요약 리포트" 탭의 서술형 글.
   `{"title", "dek", "sections": [{"heading", "paragraphs": [...]}]}`. `dashboard.json`의 수치와
   헤드라인만 근거로 Claude가 사람이 쓴 칼럼처럼 작성하고, 해석에는 '(필자 해석)'을 붙인다.
+- `data/weekly/<그 주 월요일>.json`: "요약 리포트" 탭 아래의 "위클리 요약". 형식은 `data/article` 과 같다.
+  한 주는 월~일이고, 끝난 주의 글을 월요일에 한 번 쓴다. 파일을 지우지 않으므로 지난 주차가 계속 쌓이고,
+  화면에서 주차를 골라 본다(기본은 직전 주). 글이 없는 주는 수치만 나온다.
+- `data/weekly/moves.json`: 주차별 자산 변화(그 주 마지막 종가 대 전주 마지막 종가). `dashboard_export` 가
+  최근 1년 일별 값으로 계산해 기존 파일에 합치므로, 1년이 지난 주도 남는다. 직접 고치지 않는다.
 - `data/tech/<날짜>.json`: "테크 트렌드" 탭. `python -m macro_pipeline.tech_news` 가 만든다.
   TechCrunch 토픽을 13개 기술 분야(MECE)와 3개 렌즈(기업·비즈니스 이벤트·정책)로 정리한 스키마,
   분야별 최근 7일 최신 기사 3건. 한 기사는 한 분야에만 들어간다(구체적 분야 우선, AI는 마지막).
@@ -92,8 +97,8 @@ python -m macro_pipeline.backend --offline       # 네트워크 없이 캐시로
 | `GET /dashboard/` | 대시보드 (아티팩트와 같은 `dashboard/` 파일 + 로컬용 `dash` 셤) |
 | `GET /api/health` | 네트워크 모드, HTTP 캐시 현황, 최신 스냅샷·대시보드 기준일 |
 | `GET /api/dashboard[/{dataset}]` | `dashboard.json` 전체 또는 데이터셋 하나 |
-| `GET /api/{snapshots,briefs,articles,tech,geo}[/latest\|/{날짜}]` | 날짜별 파일 |
-| `PUT /api/{briefs,articles}/{날짜}` | 요약·서술형 글 저장 (스키마 검증) |
+| `GET /api/{snapshots,briefs,articles,weekly,tech,geo}[/latest\|/{날짜}]` | 날짜별 파일 |
+| `PUT /api/{briefs,articles,weekly}/{날짜}` | 요약·서술형·위클리 글 저장 (스키마 검증, weekly 는 그 주 월요일 날짜) |
 | `PUT /api/{tech,geo}/{날짜}/takeaways` | 카드별 핵심 요약 3줄 저장 (카드 id·3줄 이하 검증) |
 | `GET /api/reports/weekly[/{날짜}?format=md\|html]` | 주간 리포트 |
 | `GET /api/stream` | 실시간 스트림(SSE). `dashboard.json`이 바뀌면 `update` 이벤트 → 대시보드가 자동으로 다시 그림 |
@@ -143,7 +148,7 @@ Claude Code 예약 작업 "Daily Macro Dashboard"가 매일 06:47 KST에 이 저
    `realestate` 후 바뀐 수치·대출 조건 갱신, `realestate --check` ->
    `dashboard_export --article-only` ->
    대시보드 아티팩트의 데이터 파일 교체 -> 이 브랜치에 커밋·푸시
-2. 월요일: 웹 검색으로 코멘터리(한국 PPI 등 API 미제공 지표, 최신 발표치, 주간 일정
+2. 월요일: 끝난 주의 위클리 요약(`data/weekly/<지난주 월요일>.json`) 작성. 이어서 웹 검색으로 코멘터리(한국 PPI 등 API 미제공 지표, 최신 발표치, 주간 일정
    포함)를 작성해 `report`를 실행하고 `Weekly Macro Tracker_YYMMDD` Google Doc으로 발행
 
 ## 알려진 한계

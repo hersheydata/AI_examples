@@ -15,6 +15,7 @@ FOLDERS = {
     "snapshots": config.DAILY_DIR,
     "briefs": DATA / "brief",
     "articles": DATA / "article",
+    "weekly": DATA / "weekly",
     "tech": DATA / "tech",
     "geo": DATA / "geo",
     "realestate": DATA / "realestate",
