@@ -9,6 +9,7 @@
       <button type="button" role="tab" data-page="dashboard" aria-selected="false">대시보드</button>
       <button type="button" role="tab" data-page="tech" aria-selected="false">테크 트렌드</button>
       <button type="button" role="tab" data-page="geo" aria-selected="false">지정학·국제관계</button>
+      <button type="button" role="tab" data-page="realestate" aria-selected="false">수도권 부동산</button>
     </nav>
   </header>
 
@@ -187,6 +188,93 @@
         <tbody data-draw="geo-schema-rows"></tbody>
       </table></div>
     </details>
+  </section>
+  <section class="mt-page mt-re" id="realestate" aria-label="수도권 부동산" hidden>
+    <div class="mt-seg" role="tablist" aria-label="수도권 부동산 보기">
+      <button type="button" role="tab" data-re-tab="re-report" aria-pressed="true">요약 리포트</button>
+      <button type="button" role="tab" data-re-tab="re-map" aria-pressed="false">내 집 찾기</button>
+      <button type="button" role="tab" data-re-tab="re-loan" aria-pressed="false">대출·규제</button>
+      <button type="button" role="tab" data-re-tab="re-market" aria-pressed="false">시장 데이터</button>
+      <button type="button" role="tab" data-re-tab="re-building" aria-pressed="false">꼬마빌딩</button>
+    </div>
+
+    <section class="mt-re-pane" id="re-report">
+      <article class="mt-article" data-read lang="ko">
+        <p class="mt-eyebrow">수도권 부동산 노트 · <span data-draw="txt" data-source="re_article" data-field="as_of" data-row="0">—</span></p>
+        <h2 class="mt-art-title" id="re-title" data-draw="txt" data-source="re_article" data-field="text" data-where="id=title">—</h2>
+        <p class="mt-art-dek" data-draw="txt" data-source="re_article" data-field="text" data-where="id=dek">—</p>
+        <div class="mt-art-body" id="re-body" data-draw="art-body" data-source="re_article"></div>
+        <p class="mt-note mt-art-foot">이 글은 Claude가 공개 통계와 보도를 읽고 씁니다. '필자 해석'은 의견이며, 수치의 출처는 다른 보기에 링크로 있습니다.</p>
+      </article>
+    </section>
+
+    <section class="mt-re-pane" id="re-map" hidden>
+      <div class="mt-card mt-re-calc" id="re-calc">
+        <h2 class="mt-h2">내 조건</h2>
+        <form class="mt-re-form" id="re-form">
+          <label>연소득(만원)<input type="number" name="income" min="0" step="100" inputmode="numeric"></label>
+          <label>보유 현금(만원)<input type="number" name="cash" min="0" step="100" inputmode="numeric"></label>
+          <label>월 저축(만원)<input type="number" name="saving" min="0" step="10" inputmode="numeric"></label>
+          <label>출생연도<input type="number" name="birth" min="1950" max="2010" step="1" inputmode="numeric"></label>
+          <button type="submit">저장</button>
+        </form>
+        <p class="mt-note">무주택·미혼·생애최초 기준입니다. 숫자를 바꾸면 바로 다시 계산하고, 저장한 값은 본인에게만 보입니다.</p>
+        <p class="mt-note" id="re-saved" role="status" hidden>저장했습니다.</p>
+        <p class="mt-note" id="re-unsaved" role="alert" hidden>저장하지 못했습니다. 지금 화면에만 적용됩니다.</p>
+        <p class="mt-re-verdict" data-draw="re-verdict" data-source="re_loans re_prices">—</p>
+      </div>
+      <div class="mt-section">
+        <h2 class="mt-h2" id="re-scen-h">현금이 늘면 살 수 있는 가격</h2>
+        <div class="mt-scroll"><table class="mt-table">
+          <thead data-draw="re-scen-head"></thead>
+          <tbody data-draw="re-scen" data-source="re_loans"></tbody>
+        </table></div>
+        <p class="mt-note">가격 상한 = 현금과 대출로 집값과 부대비용(아파트·빌라 2%, 오피스텔 5.5% 가정)을 모두 낼 수 있는 가장 높은 가격입니다. 대출은 LTV(집값 대비), 소득 대비 상환액, 상품 한도 중 가장 작은 값입니다.</p>
+      </div>
+      <div class="mt-section">
+        <h2 class="mt-h2" id="re-ladder-h">후보별로 필요한 현금</h2>
+        <div class="mt-re-ladder" data-draw="re-ladder" data-source="re_prices re_loans"></div>
+        <p class="mt-note">막대는 필요한 현금, 세로선은 지금 보유 현금입니다. 시세는 정보 사이트 집계라 기간과 면적이 서로 다릅니다. 계약 전에는 국토교통부 실거래가로 확인하세요. 빌라는 최우선변제금 공제(방공제)로 대출이 더 줄 수 있습니다.</p>
+      </div>
+      <div class="mt-section">
+        <h2 class="mt-h2" id="re-types-h">아파트·오피스텔·빌라, 무엇이 다른가</h2>
+        <div class="mt-tech-grid mt-re-types" data-draw="re-types" data-source="re_types"></div>
+      </div>
+    </section>
+
+    <section class="mt-re-pane" id="re-loan" hidden>
+      <h2 class="mt-h2" id="re-loans-h">내 조건으로 본 대출 상품</h2>
+      <div class="mt-tech-grid" data-draw="re-loans" data-source="re_loans"></div>
+      <h2 class="mt-h2" id="re-rules-h">꼭 알아야 할 규제</h2>
+      <ul class="mt-news mt-re-rules" data-draw="re-rules" data-source="re_rules"></ul>
+      <h2 class="mt-h2" id="re-rate-h">금리</h2>
+      <div class="mt-kpis" data-draw="re-kpis" data-section="rate" data-source="re_kpis"></div>
+      <p class="mt-note">자격과 한도는 보도와 안내 자료를 정리한 것입니다. 신청 전에 한국주택금융공사, 기금e든든, 은행에서 확인하세요.</p>
+    </section>
+
+    <section class="mt-re-pane" id="re-market" hidden>
+      <div class="mt-kpis" data-draw="re-kpis" data-section="home" data-source="re_kpis"></div>
+      <div class="mt-grid">
+        <div class="mt-card mt-fig" id="re-tilemap">
+          <h3 class="mt-h3">지역별 아파트값 흐름(최근 한 주)</h3>
+          <div class="mt-re-tiles" data-draw="re-tiles" data-source="re_regions"></div>
+          <p class="mt-note">실제 위치를 격자로 단순화했습니다. 주황은 상승, 파랑은 하락, 빈 칸은 확인된 수치가 없는 곳입니다. 점선 테두리는 비규제지역입니다. 칸을 누르면 기준일과 출처가 나옵니다. 한국부동산원과 KB 수치가 섞여 있어 방향만 비교하세요.</p>
+        </div>
+        <figure class="mt-card mt-fig" id="re-vol"><figcaption class="mt-h3">서울 아파트 매매 거래량(건)</figcaption><div class="mt-chart" data-draw="re-vol" data-source="re_series"></div></figure>
+        <figure class="mt-card mt-fig" id="re-bis"><figcaption class="mt-h3">전국 주택가격지수(2010년 = 100, BIS)</figcaption><div class="mt-chart" data-draw="re-bis" data-source="re_series"></div></figure>
+      </div>
+      <h2 class="mt-h2" id="re-news-h">주요 뉴스</h2>
+      <p class="mt-note mt-fresh" data-draw="fresh" data-source="re_news"></p>
+      <div class="mt-tech-grid" data-draw="re-news" data-topics="housing,officetel,rent,loan" data-source="re_news"></div>
+    </section>
+
+    <section class="mt-re-pane" id="re-building" hidden>
+      <div class="mt-kpis" data-draw="re-kpis" data-section="building" data-source="re_kpis"></div>
+      <h2 class="mt-h2" id="re-experts-h">전문가가 보는 동향</h2>
+      <div class="mt-tech-grid" data-draw="re-experts" data-source="re_experts"></div>
+      <h2 class="mt-h2" id="re-bnews-h">새 글과 뉴스</h2>
+      <div class="mt-tech-grid" data-draw="re-news" data-topics="expert,building" data-source="re_news"></div>
+    </section>
   </section>
 </div>
 <script src="app.js"></script>

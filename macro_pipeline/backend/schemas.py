@@ -36,7 +36,7 @@ class Takeaways(BaseModel):
     takeaways: dict[str, list[str]]
 
 
-JobName = Literal["collect", "tech", "geo", "dashboard", "report", "daily", "live-markets", "live-news", "live-macro"]
+JobName = Literal["collect", "tech", "geo", "realestate", "dashboard", "report", "daily", "live-markets", "live-news", "live-macro"]
 
 
 class JobRequest(BaseModel):

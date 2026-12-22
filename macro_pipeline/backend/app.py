@@ -148,6 +148,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
     dated("articles", "editorial", "article")
     dated("tech", "data", "tech trends file")
     dated("geo", "data", "geopolitics file")
+    dated("realestate", "data", "real estate file")
 
     @app.put("/api/briefs/{day}", tags=["editorial"], dependencies=write,
              summary="Write the news brief (then run the dashboard job with article_only)")
@@ -197,7 +198,7 @@ def create_app(settings: Settings | None = None) -> FastAPI:
 
     # --- jobs -------------------------------------------------------------------------
     @app.post("/api/jobs/{name}", tags=["jobs"], status_code=202, dependencies=write,
-              summary="Run a pipeline step: collect | tech | geo | dashboard | report | daily (=collect+tech+geo+dashboard) | live-markets | live-news | live-macro (partial refresh, see MACRO_REFRESH)")
+              summary="Run a pipeline step: collect | tech | geo | realestate | dashboard | report | daily (=collect+tech+geo+realestate+dashboard) | live-markets | live-news | live-macro (partial refresh, see MACRO_REFRESH)")
     def run_job(name: JobName, body: JobRequest | None = None):
         return runner.submit(name, body or JobRequest())
 

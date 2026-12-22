@@ -44,10 +44,11 @@ python -m macro_pipeline.dashboard_export --article-only
 ```
 
 - `dashboard/` (`index.html`, `style.css`, `app.js`): Claude 아티팩트 "Daily Macro Tracker"의
-  화면 파일. "요약 리포트"(기본으로 열림), "대시보드", "테크 트렌드", "지정학·국제관계" 네 탭으로 나뉜다.
-  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 16개 데이터셋
+  화면 파일. "요약 리포트"(기본으로 열림), "대시보드", "테크 트렌드", "지정학·국제관계", "수도권 부동산" 다섯 탭으로 나뉜다.
+  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 26개 데이터셋
   (`meta, kpis, macro, policy, futures, curve, history, news, brief, article, tech_schema, tech_news,
-  tech_takeaways, geo_schema, geo_news, geo_takeaways`)이 나눠 읽는다.
+  tech_takeaways, geo_schema, geo_news, geo_takeaways, re_article, re_kpis, re_regions, re_prices, re_types, re_loans,
+  re_rules, re_experts, re_series, re_news`)이 나눠 읽는다.
 - `data/brief/<날짜>.json`: 주요 뉴스 요약. 키는 `top, price, employment, fx, rates, oil, gold`,
   값은 불릿 문자열 목록. 수집된 헤드라인을 읽고 Claude가 작성한다.
 - `data/article/<날짜>.json`: "요약 리포트" 탭의 서술형 글.
@@ -65,6 +66,12 @@ python -m macro_pipeline.dashboard_export --article-only
   국제 이슈를 겹치지 않는 8개 지역(미·중, 한반도, 러·우, 중동, 일본·인도태평양, 유럽·NATO, 미주, 글로벌·기타)으로 나누고,
   통상·에너지·군사·제재는 렌즈 태그(연결 시장: 환율·유가·금·금리)로 붙인다. 지역별로 최근 3일 보도량이 많은 사건 4건.
   소스는 Google News RSS 한국어·영어판(키 불필요).
+- `data/realestate/<날짜>.json`: "수도권 부동산" 탭. `python -m macro_pipeline.realestate` 가 만든다(daily 작업에 포함).
+  자동: 주제별 뉴스(Google News)와 BIS 주택가격지수. 사람이 읽고 채우는 부분
+  (`article, kpis, regions, prices, types, loans, rules, experts`)은 직전 파일에서 이어받고, 웹 검색으로 갱신한다.
+  모든 행에 `source`·`link`·`as_of`가 필요하며 `--check` 로 검사한다. 가격과 한도 단위는 만원.
+- 부동산 탭의 개인 조건(소득, 현금 등)은 화면에서 입력하고 아티팩트의 사용자별 저장소(`re_profile`)에만 저장한다.
+  이 저장소는 공개이므로 데이터 파일, 글, 커밋에 개인 수치를 적지 않는다. 로컬 서버에서는 저장되지 않는다.
 - `design_system/`: 대시보드 UI의 디자인 시스템 원본 (`tokens.json`, `components/bundle.css`,
   컴포넌트별 `preview.html` = 스토리, `README.md` = 가이드). 아티팩트
   "Macro Tracker Design System"에 같은 파일이 게시돼 있다.
@@ -133,6 +140,7 @@ Claude Code 예약 작업 "Daily Macro Dashboard"가 매일 06:47 KST에 이 저
 1. 매일: `collect` -> 헤드라인 요약(`data/brief`) 작성 -> `dashboard_export` ->
    요약 리포트(`data/article`) 작성 -> `tech_news` 후 한국어 제목·카드별 핵심 요약 3줄 채우기 ->
    `geopolitics` 후 지역 카드별 핵심 요약 3줄 채우기 ->
+   `realestate` 후 바뀐 수치·대출 조건 갱신, `realestate --check` ->
    `dashboard_export --article-only` ->
    대시보드 아티팩트의 데이터 파일 교체 -> 이 브랜치에 커밋·푸시
 2. 월요일: 웹 검색으로 코멘터리(한국 PPI 등 API 미제공 지표, 최신 발표치, 주간 일정

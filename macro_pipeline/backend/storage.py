@@ -17,6 +17,7 @@ FOLDERS = {
     "articles": DATA / "article",
     "tech": DATA / "tech",
     "geo": DATA / "geo",
+    "realestate": DATA / "realestate",
 }
 DASHBOARD_FILE = DATA / "dashboard.json"
 REPORT_DIR = config.REPORT_DIR
