@@ -556,10 +556,12 @@ dash.onData(() => {  // runs before the drawings: take the saved row unless the 
   if (me.edited) return;
   const saved = (rows('re_profile') || []).find((r) => r.id === 'main');
   if (!saved) return;
+  const before = JSON.stringify(me);
   for (const k of ['income', 'cash', 'saving', 'birth']) {
     me[k] = saved[k] == null ? null : Number(saved[k]);
     reForms().forEach((form) => { if (form.elements[k]) form.elements[k].value = me[k] ?? ''; });
   }
+  if (JSON.stringify(me) !== before) RE_PERSONAL.forEach((name) => dash.draw(name));
 });
 const showPane = (id) => {
   document.querySelectorAll('[data-re-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.reTab === id)));
