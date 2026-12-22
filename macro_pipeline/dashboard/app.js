@@ -553,7 +553,7 @@ reForms().forEach((form) => {
   });
 });
 dash.onData(() => {  // runs before the drawings: take the saved row unless the reader is typing
-  if (me.edited || document.querySelector('#realestate')?.hidden !== false) return;
+  if (me.edited) return;
   const saved = (rows('re_profile') || []).find((r) => r.id === 'main');
   if (!saved) return;
   for (const k of ['income', 'cash', 'saving', 'birth']) {
