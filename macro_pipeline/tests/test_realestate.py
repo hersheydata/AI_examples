@@ -54,7 +54,7 @@ def test_export_has_every_dataset_and_no_profile(data_dir):
     out = json.loads((data_dir / "dashboard.json").read_text(encoding="utf-8"))
     keys = {k for k in out if k.startswith("re_")}
     assert keys == {f"re_{k}" for k in
-                    ("article", "kpis", "regions", "prices", "types", "loans", "rules", "experts", "series", "news")}
+                    ("article", "kpis", "regions", "prices", "types", "loans", "rules", "experts", "couple_loans", "couple_homes", "series", "news")}
     assert all(out[k] for k in keys)
     assert dashboard_export.RE_DIR.name == "realestate"
 
@@ -76,3 +76,12 @@ def test_weekly_release_parse_and_apply():
     re_.apply_reb(out, {"as_of": "2026-12-14", "link": "https://x.test", **tables})
     assert [r["chg"] for r in out["regions"]] == [-0.07, 0.5]
     assert [k["value"] for k in out["kpis"]] == [0.07, 1]
+
+
+def test_curated_part_missing_in_newest_file_comes_from_an_older_one(tmp_path, monkeypatch):
+    monkeypatch.setattr(re_, "RE_DIR", tmp_path)
+    (tmp_path / "2026-12-01.json").write_text('{"couple_loans": [{"id": "a"}]}', encoding="utf-8")
+    (tmp_path / "2026-12-02.json").write_text('{"loans": [{"id": "b"}]}', encoding="utf-8")
+    day = re_.date(2026, 12, 3)
+    assert re_.carried(day, "couple_loans") == [{"id": "a"}]
+    assert re_.carried(day, "article") == {} and re_.carried(day, "rules") == []

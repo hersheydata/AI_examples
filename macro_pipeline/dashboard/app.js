@@ -25,6 +25,8 @@ dash.loader('re_rules', {description: '파일의 re_rules 키: 주요 규제', f
 dash.loader('re_experts', {description: '파일의 re_experts 키: 꼬마빌딩 전문가 글 정리', fn: ({answer}) => answer.re_experts || []});
 dash.loader('re_series', {description: '파일의 re_series 키: 거래량과 BIS 주택가격지수', fn: ({answer}) => answer.re_series || []});
 dash.loader('re_news', {description: '파일의 re_news 키: 주제별 부동산 뉴스', fn: ({answer}) => answer.re_news || []});
+dash.loader('re_couple_loans', {description: '파일의 re_couple_loans 키: 신혼부부 대출 조건', fn: ({answer}) => answer.re_couple_loans || []});
+dash.loader('re_couple_homes', {description: '파일의 re_couple_homes 키: 신혼부부 분양·임대 유형', fn: ({answer}) => answer.re_couple_homes || []});
 
 dash.calc('rebased', {
   title: 'Rebase 100 (1년 전 = 100)',
@@ -319,7 +321,8 @@ dash.draw('geo-schema-rows', (tbody) => {
 const HOUSE_COST = {apt: 0.02, villa: 0.02, officetel: 0.055};  // tax, broker and registration, share of price
 const HOUSE_NAME = {apt: '아파트', villa: '빌라', officetel: '오피스텔'};
 const CASH_STEPS = [5000, 10000, 15000];
-const me = {income: null, cash: null, saving: null, birth: null, edited: false};
+const ME_KEYS = ['income', 'cash', 'saving', 'birth', 'spouse_income', 'spouse_cash'];
+const me = {...Object.fromEntries(ME_KEYS.map((k) => [k, null])), edited: false};
 const won = (v) => {  // 만원 -> 억/만원
   const n = Math.round(v / 10) * 10;
   if (n < 10000) return `${fmt(n, 0)}만원`;
@@ -327,10 +330,10 @@ const won = (v) => {  // 만원 -> 억/만원
 };
 const payment = (loan, rate, years) => { const i = rate / 1200, n = years * 12; return loan * i / (1 - (1 + i) ** -n); };
 const perWon = (rate, years) => payment(1, rate, years);
-const incomeLimit = (l) => {
-  if (l.limit_basis === 'none' || !me.income) return Infinity;
+const incomeLimit = (l, income = me.income) => {
+  if (l.limit_basis === 'none' || !income) return Infinity;
   const share = l.limit_basis === 'dti60' ? 0.6 : 0.4;
-  return (me.income * share / 12) / perWon(l.calc_rate + (l.stress || 0), l.term);
+  return (income * share / 12) / perWon(l.calc_rate + (l.stress || 0), l.term);
 };
 const types = (l) => (l.house_types || '').split(',');
 // {ok, text}: age by calendar year, so a birthday later this year is not assumed to have passed
@@ -345,14 +348,14 @@ const eligible = (l) => {
   return {ok: true, text: '나이·소득 요건 충족'};
 };
 const buyLoans = () => (rows('re_loans') || []).filter((l) => l.kind === '구입');
-const loanFor = (l, price) => Math.min(l.ltv * price, l.cap, incomeLimit(l));
-const maxPrice = (l, cash, type) => {
-  const k = HOUSE_COST[type], top = Math.min(l.cap, incomeLimit(l));
+const loanFor = (l, price, income) => Math.min(l.ltv * price, l.cap, incomeLimit(l, income));
+const maxPrice = (l, cash, type, income) => {
+  const k = HOUSE_COST[type], top = Math.min(l.cap, incomeLimit(l, income));
   return Math.min(cash / (1 - l.ltv + k), (cash + top) / (1 + k), l.price_cap || Infinity);
 };
-const bestLoan = (p) => {  // least cash, then lowest rate
-  const options = buyLoans().filter((l) => types(l).includes(p.type) && eligible(l).ok && (!l.price_cap || p.price <= l.price_cap)).map((l) => {
-    const loan = loanFor(l, p.price);
+const bestLoan = (p, loans = buyLoans().filter((l) => eligible(l).ok), income = me.income) => {  // least cash, then lowest rate
+  const options = loans.filter((l) => types(l).includes(p.type) && (!l.price_cap || p.price <= l.price_cap)).map((l) => {
+    const loan = loanFor(l, p.price, income);
     return {l, loan, cash: p.price * (1 + HOUSE_COST[p.type]) - loan, monthly: payment(loan, l.calc_rate, l.term)};
   });
   return options.sort((a, b) => Math.round(a.cash - b.cash) || a.l.calc_rate - b.l.calc_rate)[0];
@@ -529,27 +532,131 @@ dash.draw('re-bis', (box) => {
   chart(box, {domain: pts('bis_nominal').map((p) => p.x), digits: 0, label: '전국 주택가격지수, 명목과 실질', xFormat: (d) => `${d.slice(2, 4)}.${+d.slice(5, 7)}`,
     series: [{name: '명목', color: dash.colors[0], pts: pts('bis_nominal')}, {name: '실질(물가 반영)', color: dash.colors[1], dash: 1, pts: pts('bis_real')}]});
 });
-const RE_PERSONAL = ['re-verdict', 're-scen-head', 're-scen', 're-ladder', 're-loans'];
-const reForms = () => [...document.querySelectorAll('#re-form')];
-const readForm = (form) => { for (const k of ['income', 'cash', 'saving', 'birth']) { const v = form.elements[k]?.value; me[k] = v === '' || v == null ? null : Number(v); } };
+// Couple view: the same arithmetic with two incomes and pooled cash.
+const coupleCash = () => (me.cash || 0) + (me.spouse_cash || 0);
+const spouseIncome = () => me.spouse_income ?? me.income;  // blank: assume the same income
+const jointIncome = (dual) => me.income + (dual ? spouseIncome() : 0);
+const coupleFit = (l, dual) => {  // joint cap, or one partner under the individual cap (rule since Oct 2026)
+  const joint = jointIncome(dual), cap = (dual && l.dual_cap) || l.income_cap;
+  if (!cap && !l.solo_cap) return true;
+  return (cap && joint <= cap) || (l.solo_cap && Math.min(me.income, dual ? spouseIncome() : me.income) <= l.solo_cap);
+};
+const coupleBuy = (dual) => (rows('re_couple_loans') || []).filter((l) => l.kind === '구입' && coupleFit(l, dual))
+  .map((l) => (l.solo_add && jointIncome(dual) > l.income_cap ? {...l, calc_rate: l.calc_rate + l.solo_add} : l));  // surcharge on the individual route
+const JOINT_STEPS = [8500, 10000, 11000, 13000];  // just around the income caps of the products
+const loanAt = (l, joint) => {
+  const cap = l.dual_cap || l.income_cap;
+  if ((!cap && !l.solo_cap) || (cap && joint <= cap)) return '가능';
+  const low = Math.min(me.income, joint - me.income);
+  if (!l.solo_cap || low > l.solo_cap) return '초과';
+  return low >= l.solo_cap * 0.95 ? '한 명 기준, 경계' : '한 명 기준 가능';
+};
+const fitWords = (one, two) => (one && two ? '외벌이·맞벌이 모두 소득 기준 충족' : one ? '외벌이만 소득 기준 충족' : two ? '맞벌이만 소득 기준 충족' : '소득 기준 초과');
+const topApt = (loans, cash, income) => Math.max(0, ...loans.filter((l) => types(l).includes('apt')).map((l) => maxPrice(l, cash, 'apt', income)));
+const topDeposit = (l, cash) => Math.min(cash / (1 - l.ltv), cash + l.cap, l.price_cap);
+const coupleSteps = () => [...new Set([coupleCash(), ...[5000, 10000, 20000].filter((c) => c > coupleCash())])];
+const coupleReady = () => ready() && rows('re_couple_loans') && rows('re_loans');
+dash.draw('re-couple-verdict', (p) => {
+  if (!rows('re_couple_loans') || !rows('re_loans') || !rows('re_prices')) { p.textContent = '—'; return; }
+  if (!ready()) { p.textContent = `'내 집 찾기'에서 ${ask}`; return; }
+  const c = coupleCash(), home = rows('re_prices').map((r) => ({r, b: bestLoan(r, coupleBuy(false), me.income)})).filter((x) => x.b).sort((a, b) => a.b.cash - b.b.cash);
+  const rent = rows('re_couple_loans').find((l) => l.id === 'beotim');
+  const next = home.find((x) => x.b.cash > c), open = home.filter((x) => x.b.cash <= c).length;
+  const first = open ? `합친 현금 ${won(c)}으로 후보 ${home.length}곳 중 ${open}곳을 살 수 있습니다.` : `합친 현금 ${won(c)}으로는 결혼해도 바로 살 수 있는 후보가 없습니다.`;
+  p.textContent = `${first}${next ? ` 다음 목표는 ${next.r.label}이고 현금 ${won(next.b.cash)}이 필요합니다.` : ''}${rent ? ` 전세는 보증금 ${won(topDeposit(rent, c))}까지 가능합니다.` : ''}`;
+});
+dash.draw('re-couple-scen-head', (thead) => {
+  const row = el('tr');
+  row.append(el('th', null, '기준'), ...(ready() ? coupleSteps() : []).map((c, i) => el('th', null, i ? `현금 ${won(c)}` : `지금 ${won(c)}`)));
+  thead.replaceChildren(row);
+});
+dash.draw('re-couple-scen', (tbody) => {
+  if (!rows('re_couple_loans')) return message(tbody, stateWord('re_couple_loans'));
+  if (!ready()) return message(tbody, ask);
+  if (!coupleReady()) return message(tbody, stateWord('re_loans'));
+  const line = (key, label, fn) => tr(key, [label, ...coupleSteps().map((c) => won(fn(c)))]);
+  const [beotim, seoul] = ['beotim', 'seoul'].map((id) => rows('re_couple_loans').find((l) => l.id === id));
+  tbody.replaceChildren(
+    line('single', '결혼 전', (c) => topApt(buyLoans().filter((l) => eligible(l).ok), c, me.income)),
+    line('one', '신혼 외벌이', (c) => topApt(coupleBuy(false), c, jointIncome(false))),
+    line('two', `신혼 맞벌이(배우자 ${won(spouseIncome())}${me.spouse_income == null ? ' 가정' : ''})`, (c) => topApt(coupleBuy(true), c, jointIncome(true))),
+    ...[beotim, seoul].filter(Boolean).map((l) => line(l.id, `전세 보증금: ${l.name}`, (c) => topDeposit(l, c))),
+  );
+});
+dash.draw('re-couple-caps-head', (thead) => {
+  const row = el('tr');
+  row.append(el('th', null, '부부 합산 연소득'), ...JOINT_STEPS.map((j) => el('th', null, won(j))));
+  thead.replaceChildren(row);
+});
+dash.draw('re-couple-caps', (tbody) => {
+  const loans = rows('re_couple_loans'), homes = rows('re_couple_homes');
+  if (!loans || !homes) return message(tbody, stateWord(loans ? 're_couple_homes' : 're_couple_loans'));
+  if (!ready()) return message(tbody, ask);
+  tbody.replaceChildren(
+    ...loans.filter((l) => l.income_cap || l.solo_cap).map((l) => tr(l.id, [l.name, ...JOINT_STEPS.map((j) => loanAt(l, j))])),
+    ...homes.filter((h) => h.dual_cap).map((h) => tr(h.id, [h.name, ...JOINT_STEPS.map((j) => (j / 12 <= h.dual_cap ? '가능' : '초과'))])),
+  );
+});
+dash.draw('re-couple-diff', (tbody) => {
+  if (!rows('re_prices')) return message(tbody, stateWord('re_prices'));
+  if (!ready()) return message(tbody, ask);
+  if (!coupleReady()) return message(tbody, stateWord('re_couple_loans'));
+  const pay = (b) => (b ? `${fmt(b.monthly, 0)}만원 (${b.l.name.replace(/^신혼부부 /, '').replace(/\(.*\)/, '')})` : '—');
+  tbody.replaceChildren(...rows('re_prices').filter((r) => r.type === 'apt').map((r) => ({r, one: bestLoan(r), two: bestLoan(r, coupleBuy(false), jointIncome(false)), dual: bestLoan(r, coupleBuy(true), jointIncome(true))}))
+    .filter((x) => x.two).sort((a, b) => a.two.cash - b.two.cash)
+    .map(({r, one, two, dual}) => tr(r.id, [`${r.label} ${won(r.price)}`, dual && dual.cash < two.cash ? `${won(two.cash)} (맞벌이 ${won(dual.cash)})` : won(two.cash), pay(one), pay(two), pay(dual)])));
+});
+dash.draw('re-couple-homes', (box) => {
+  if (emptyBox(box, 're_couple_homes')) return;
+  box.replaceChildren(...rows('re_couple_homes').filter((r) => r.group === box.dataset.group).map((r) => {
+    const card = el('article', 'mt-card mt-tech-card'), dl = el('dl', 'mt-re-dl');
+    card.id = `re-couple-home-${r.id}`;
+    for (const [k, f] of [['비용', 'cost'], ['거주', 'stay'], ['소득', 'income']]) dl.append(el('dt', null, k), mark(el('dd', null, r[f]), 're_couple_homes', f, r.id));
+    if (r.one_cap) dl.append(el('dt', null, '월 상한'), el('dd', null, r.one_cap === r.dual_cap ? `${fmt(r.one_cap, 0)}만원` : `외벌이 ${fmt(r.one_cap, 0)}만원, 맞벌이 ${fmt(r.dual_cap, 0)}만원`));
+    card.append(mark(el('h3', 'mt-h3', r.name), 're_couple_homes', 'name', r.id), mark(el('p', 'mt-note', r.what), 're_couple_homes', 'what', r.id));
+    if (r.one_cap && me.income) card.append(el('p', 'mt-re-fit', fitWords(jointIncome(false) / 12 <= r.one_cap, jointIncome(true) / 12 <= r.dual_cap)));
+    card.append(dl, mark(el('p', 'mt-lede', r.tip), 're_couple_homes', 'tip', r.id), srcLine(r));
+    return card;
+  }));
+});
+dash.draw('re-couple-loans', (box) => {
+  if (emptyBox(box, 're_couple_loans')) return;
+  box.replaceChildren(...rows('re_couple_loans').map((r) => {
+    const card = el('article', 'mt-card mt-tech-card'), head = el('div', 'mt-tech-head'), dl = el('dl', 'mt-re-dl');
+    card.id = `re-couple-loan-${r.id}`;
+    head.append(mark(el('h3', 'mt-h3', r.name), 're_couple_loans', 'name', r.id), mark(el('span', 'mt-tag', r.status), 're_couple_loans', 'status', r.id));
+    for (const [k, f] of [['대상', 'target'], ['금리', 'rate']]) dl.append(el('dt', null, k), mark(el('dd', null, r[f]), 're_couple_loans', f, r.id));
+    dl.append(el('dt', null, '한도'), el('dd', null, `${r.kind === '전세' ? '보증금' : '집값'}의 ${fmt(r.ltv * 100, 0)}%, 최대 ${won(r.cap)}`));
+    const caps = [r.income_cap && `합산 ${won(r.income_cap)}`, r.dual_cap && `맞벌이 ${won(r.dual_cap)}`, r.solo_cap && `한 명 ${won(r.solo_cap)}`].filter(Boolean);
+    if (caps.length) dl.append(el('dt', null, '소득'), el('dd', null, `${caps.join(' 또는 ')} 이하`));
+    if (r.kind === '구입' && r.limit_basis !== 'none' && me.income) dl.append(el('dt', null, '소득별 한도'), el('dd', null, `외벌이 ${won(Math.min(r.cap, incomeLimit(r, jointIncome(false))))}, 맞벌이 ${won(Math.min(r.cap, incomeLimit(r, jointIncome(true))))}`));
+    card.append(head);
+    if (me.income && caps.length) card.append(el('p', 'mt-re-fit', fitWords(coupleFit(r, false), coupleFit(r, true))));
+    card.append(dl, mark(el('p', 'mt-note', r.note), 're_couple_loans', 'note', r.id), srcLine(r));
+    return card;
+  }));
+});
+const RE_PERSONAL = ['re-verdict', 're-scen-head', 're-scen', 're-ladder', 're-loans', 're-couple-verdict', 're-couple-scen-head', 're-couple-scen', 're-couple-caps', 're-couple-diff', 're-couple-homes', 're-couple-loans'];
+const reForms = () => [...document.querySelectorAll('.mt-re-form')];
+const readForm = (form) => { for (const k of ME_KEYS) { const v = form.elements[k]?.value; if (v != null) me[k] = v === '' ? null : Number(v); } };
 reForms().forEach((form) => {
   form.addEventListener('input', () => {
     me.edited = true;
     readForm(form);
-    document.querySelectorAll('#re-saved, #re-unsaved').forEach((p) => { p.hidden = true; });
+    document.querySelectorAll('.re-saved, .re-unsaved').forEach((p) => { p.hidden = true; });
     RE_PERSONAL.forEach((name) => dash.draw(name));
   });
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     readForm(form);
-    const {income, cash, saving, birth} = me;
+    const row = Object.fromEntries(ME_KEYS.map((k) => [k, me[k]]));
     let ok = true;
     try {
       const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
-      await db.doc(`data/users/${await user.id()}/realestate/profile/main`).set({income, cash, saving, birth});
+      await db.doc(`data/users/${await user.id()}/realestate/profile/main`).set(row);
     } catch { ok = false; }
-    document.querySelectorAll('#re-saved').forEach((p) => { p.hidden = !ok; });
-    document.querySelectorAll('#re-unsaved').forEach((p) => { p.hidden = ok; });
+    form.parentElement.querySelectorAll('.re-saved').forEach((p) => { p.hidden = !ok; });
+    form.parentElement.querySelectorAll('.re-unsaved').forEach((p) => { p.hidden = ok; });
   });
 });
 dash.onData(() => {  // runs before the drawings: take the saved row unless the reader is typing
@@ -557,7 +664,7 @@ dash.onData(() => {  // runs before the drawings: take the saved row unless the 
   const saved = (rows('re_profile') || []).find((r) => r.id === 'main');
   if (!saved) return;
   const before = JSON.stringify(me);
-  for (const k of ['income', 'cash', 'saving', 'birth']) {
+  for (const k of ME_KEYS) {
     me[k] = saved[k] == null ? null : Number(saved[k]);
     reForms().forEach((form) => { if (form.elements[k]) form.elements[k].value = me[k] ?? ''; });
   }

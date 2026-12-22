@@ -36,7 +36,7 @@ from .sources import _get
 
 KST = ZoneInfo(config.TIMEZONE)
 RE_DIR = config.DATA_DIR / "realestate"
-CURATED = ["article", "kpis", "regions", "prices", "types", "loans", "rules", "experts"]
+CURATED = ["article", "kpis", "regions", "prices", "types", "loans", "rules", "experts", "couple_loans", "couple_homes"]
 PER_TOPIC = 4
 HOUSE_TYPES = {"apt", "officetel", "villa", "presale"}
 LIMIT_BASES = {"dti60", "dsr40", "none"}
@@ -179,6 +179,15 @@ def previous(day: date) -> dict:
     return json.loads(files[0].read_text(encoding="utf-8")) if files else {}
 
 
+def carried(day: date, part: str):
+    """The newest non-empty version of a curated part (a file written by older code may lack it)."""
+    for path in sorted((p for p in RE_DIR.glob("*.json") if p.stem <= day.isoformat()), reverse=True):
+        rows = json.loads(path.read_text(encoding="utf-8")).get(part)
+        if rows:
+            return rows
+    return {} if part == "article" else []
+
+
 def run(day: date) -> tuple:
     """Refresh news and BIS series, carry the curated parts over; returns (path, data)."""
     prev, errors = previous(day), []
@@ -189,7 +198,7 @@ def run(day: date) -> tuple:
     out = {
         "as_of": day.isoformat(), "fetched_at": datetime.now(KST).isoformat(timespec="seconds"),
         "curated_at": prev.get("curated_at"), "errors": errors,
-        **{k: prev.get(k) or ({} if k == "article" else []) for k in CURATED},
+        **{k: carried(day, k) for k in CURATED},
         "series": [r for r in old if not r["key"].startswith("bis_")] + (bis or [r for r in old if r["key"].startswith("bis_")]),
         "news": news or prev.get("news", []),
     }
@@ -233,7 +242,10 @@ def check(data: dict) -> list:
             bad.append(f"prices/{r.get('id')}: type and numeric price (만원) are required")
         if r.get("region") and r["region"] not in regions:
             bad.append(f"prices/{r.get('id')}: unknown region {r['region']}")
-    for r in data.get("loans") or []:
+    for r in data.get("couple_homes") or []:
+        if r.get("group") not in {"구입", "임대"}:
+            bad.append(f"couple_homes/{r.get('id')}: group must be 구입 or 임대")
+    for r in (data.get("loans") or []) + (data.get("couple_loans") or []):
         if r.get("limit_basis") not in LIMIT_BASES or set((r.get("house_types") or "").split(",")) - HOUSE_TYPES - {""}:
             bad.append(f"loans/{r.get('id')}: bad limit_basis or house_types")
     return bad
