@@ -6,7 +6,9 @@ Writes ``data/realestate/<date>.json``. The file has two kinds of content:
 
 * Fetched here, no key: ``news`` (Google News RSS per topic, plus expert posts on small
   buildings) and ``series`` rows with key ``bis_*`` (BIS residential property prices).
-* Curated: everything in ``CURATED``. The Korean statistics and loan rules have no keyless
+  The Korea Real Estate Board weekly press release (PDF) fills ``chg`` in ``regions`` and
+  the three weekly ``kpis``; when it can't be read, last week's figures stay with their date.
+* Curated: everything else in ``CURATED``. The Korean statistics and loan rules have no keyless
   API, so whoever runs the daily job (Claude) looks them up and edits the file. ``run``
   carries them over from the newest earlier file, so each row keeps its own ``as_of``,
   ``source`` and ``link`` and an unchanged fact visibly ages instead of disappearing.
@@ -115,6 +117,63 @@ def fetch_bis(errors: list) -> list:
     return sorted(rows, key=lambda r: (r["key"], r["period"]))
 
 
+REB = "https://www.reb.or.kr/reb"
+_REB_ROW = re.compile(r"^\s*([가-힣][가-힣 ]*?)\s*((?:(?:-?\d+\.\d+|-)\s+){7}-?\d+\.\d+)\s*$", re.M)
+_REB_NAME = {"중구": "중", "덕양": "고양덕양", "일산동": "고양일산동", "일산서": "고양일산서", "분당": "성남분당",
+             "영통": "수원영통", "기흥": "용인기흥", "수지": "용인수지", "동탄": "화성동탄"}
+
+
+def parse_reb(text: str) -> dict:
+    """{"sale"|"rent": {region: (last week, this week)}} from the text of the weekly release.
+
+    The tables repeat for sale and rent. The last one (four metropolitan cities) is cut off:
+    it reuses district names such as 강서 and 중.
+    """
+    text = text.split("주간 아파트 시도별 통계표", 1)[-1].split("4대광역시 통계표")[0]
+    out = {"sale": {}, "rent": {}}
+    parts = re.split(r"□ (매매|전세)가격지수 변동률", text)
+    for kind, body in zip(parts[1::2], parts[2::2]):
+        table = out["sale" if kind == "매매" else "rent"]
+        for name, cells in _REB_ROW.findall(body):
+            values = cells.split()
+            if values[-2] != "-":
+                # spacing differs from row to row ("서  울", "고 양  일 산 동")
+                table.setdefault(name.replace(" ", ""), (float(values[-2]), float(values[-1])))
+    return out
+
+
+def fetch_reb(errors: list) -> dict:
+    """Newest weekly apartment price release: {"as_of", "link", "sale", "rent"}, or {} on failure."""
+    try:
+        from pypdf import PdfReader
+
+        post = re.search(r"nttSn=(\d+)\">\s*주간아파트가격동향\((\d{8})기준\)", _get(f"{REB}/main.do").text)
+        link = f"{REB}/na/ntt/selectNttInfo.do?mi=9565&nttSn={post[1]}"
+        key = re.search(r"\.pdf', '', '\d+', '([0-9a-f]{32})'", _get(link).text)[1]
+        pdf = _get(f"{REB}/common/nttFileDownload.do", params={"fileKey": key}).content
+        tables = parse_reb("\n".join(page.extract_text() for page in PdfReader(io.BytesIO(pdf)).pages))
+        if "서울" not in tables["sale"] or "서울" not in tables["rent"]:
+            raise ValueError("table not found")
+        return {"as_of": datetime.strptime(post[2], "%Y%m%d").date().isoformat(), "link": link, **tables}
+    except Exception as exc:
+        errors.append(f"reb weekly: {type(exc).__name__}")
+        return {}
+
+
+def apply_reb(out: dict, reb: dict) -> None:
+    source = {"source": "한국부동산원", "link": reb["link"], "as_of": reb["as_of"]}
+    for r in out["regions"]:
+        row = reb["sale"].get(_REB_NAME.get(r["name"], r["name"]))
+        if row:
+            r.update(chg=row[1], **source)
+    weekly = {"seoul_w": ("sale", "서울"), "gg_w": ("sale", "경기"), "jeonse_w": ("rent", "서울")}
+    for k in out["kpis"]:
+        if k["id"] in weekly:
+            table, name = weekly[k["id"]]
+            before, now = reb[table][name]
+            k.update(value=now, note=f"전주 {before:+.2f}%", **source)
+
+
 def previous(day: date) -> dict:
     files = sorted((p for p in RE_DIR.glob("*.json") if p.stem <= day.isoformat()), reverse=True) if RE_DIR.exists() else []
     return json.loads(files[0].read_text(encoding="utf-8")) if files else {}
@@ -134,6 +193,9 @@ def run(day: date) -> tuple:
         "series": [r for r in old if not r["key"].startswith("bis_")] + (bis or [r for r in old if r["key"].startswith("bis_")]),
         "news": news or prev.get("news", []),
     }
+    reb = fetch_reb(errors)
+    if reb and reb["as_of"] <= day.isoformat():
+        apply_reb(out, reb)
     if not news:  # keep the honest collection time of the stories we still show
         out["fetched_at"] = prev.get("fetched_at")
     RE_DIR.mkdir(parents=True, exist_ok=True)

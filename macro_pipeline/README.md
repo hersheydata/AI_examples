@@ -67,7 +67,7 @@ python -m macro_pipeline.dashboard_export --article-only
   통상·에너지·군사·제재는 렌즈 태그(연결 시장: 환율·유가·금·금리)로 붙인다. 지역별로 최근 3일 보도량이 많은 사건 4건.
   소스는 Google News RSS 한국어·영어판(키 불필요).
 - `data/realestate/<날짜>.json`: "수도권 부동산" 탭. `python -m macro_pipeline.realestate` 가 만든다(daily 작업에 포함).
-  자동: 주제별 뉴스(Google News)와 BIS 주택가격지수. 사람이 읽고 채우는 부분
+  자동: 주제별 뉴스(Google News), BIS 주택가격지수, 한국부동산원 주간 아파트 가격동향(보도자료 PDF: 지역 지도와 주간 지표 3개). 사람이 읽고 채우는 부분
   (`article, kpis, regions, prices, types, loans, rules, experts`)은 직전 파일에서 이어받고, 웹 검색으로 갱신한다.
   모든 행에 `source`·`link`·`as_of`가 필요하며 `--check` 로 검사한다. 가격과 한도 단위는 만원.
 - 부동산 탭의 개인 조건(소득, 현금 등)은 화면에서 입력하고 아티팩트의 사용자별 저장소(`re_profile`)에만 저장한다.

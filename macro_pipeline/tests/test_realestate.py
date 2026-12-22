@@ -57,3 +57,22 @@ def test_export_has_every_dataset_and_no_profile(data_dir):
                     ("article", "kpis", "regions", "prices", "types", "loans", "rules", "experts", "series", "news")}
     assert all(out[k] for k in keys)
     assert dashboard_export.RE_DIR.name == "realestate"
+
+
+def test_weekly_release_parse_and_apply():
+    sale = "서  울 8.25 8.75 0.07 0.03 0.01 -0.01 -0.05 -0.10 \n경  기 1.15 7.43 0.21 0.21 0.17 0.15 0.10 0.07 \n"
+    rent = "서  울 3.00 9.00 0.07 0.03 0.01 0.01 0.10 0.06 \n"
+    text = (
+        "주간 아파트 시도별 통계표\n□ 매매가격지수 변동률\n" + sale + "□ 전세가격지수 변동률\n" + rent
+        + "□ 매매가격지수 변동률\n강서 4.65 14.13 0.16 0.20 0.15 0.14 0.04 0.02 \n"
+        "고 양  일 산 동-3.46 -2.97 -0.01 -0.03 -0.11 -0.10 -0.01 -0.07 \n제물포 - -0.11 0.06 0.08 -0.03 -0.09 -0.10 -0.09 \n"
+        "4대광역시 통계표\n강서 -9.00 -9.00 -9.00 -9.00 -9.00 -9.00 -9.00 -9.00 \n"
+    )
+    tables = re_.parse_reb(text)
+    assert tables["sale"]["서울"] == (-0.05, -0.10) and tables["rent"]["서울"] == (0.10, 0.06)
+    assert tables["sale"]["강서"] == (0.04, 0.02) and tables["sale"]["제물포"] == (-0.10, -0.09)
+    out = {"regions": [{"id": "x", "name": "일산동", "chg": None}, {"id": "y", "name": "없는곳", "chg": 0.5}],
+           "kpis": [{"id": "gg_w", "value": 9}, {"id": "vol", "value": 1}]}
+    re_.apply_reb(out, {"as_of": "2026-12-14", "link": "https://x.test", **tables})
+    assert [r["chg"] for r in out["regions"]] == [-0.07, 0.5]
+    assert [k["value"] for k in out["kpis"]] == [0.07, 1]

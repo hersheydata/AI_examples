@@ -1,11 +1,11 @@
 {
  "as_of": "2026-12-22",
- "fetched_at": "2026-12-22T09:01:28+09:00",
+ "fetched_at": "2026-12-22T09:12:51+09:00",
  "curated_at": "2026-12-22",
  "errors": [],
  "article": {
   "title": "서울 집값은 꺾였지만, 첫 집의 문턱은 가격이 아니라 현금이다",
-  "dek": "서울 아파트값이 3주째 내렸다. 그런데 크게 내린 곳은 강남이고, 첫 집 후보로 꼽히는 금천·노원·관악은 아직 오른다. 서두를 이유는 줄었고, 준비할 이유는 늘었다.",
+  "dek": "서울 아파트값이 3주째 내렸다. 크게 내린 곳은 강남이고, 금천·관악·노원은 오르는 힘이 거의 빠졌으며 일산은 이미 내린다. 서두를 이유는 줄었고, 준비할 이유는 늘었다.",
   "sections": [
    {
     "heading": "한 줄 결론",
@@ -14,10 +14,10 @@
     ]
    },
    {
-    "heading": "아파트: 강남이 내리고 외곽은 버틴다",
+    "heading": "아파트: 강남이 내리고 외곽도 식는다",
     "paragraphs": [
-     "12월 14일 기준 서울 아파트 매매가격은 한 주 동안 0.10% 내렸다. 송파가 0.76%, 강남이 0.45% 내려 하락을 이끌었다. 반면 노원은 0.09% 올랐고, KB부동산 기준으로 금천은 0.12%, 관악은 0.21% 올랐다. 11월 거래는 3,287건으로 한 달 새 26.7% 줄었다.",
-     "외곽의 상승폭도 줄고 있다. 노원은 한 주 전 0.20%에서 절반 아래로 내려왔다. 상급지의 약세가 외곽으로 번지는지가 매수 시점을 가를 것이다. (필자 해석)"
+     "12월 14일 기준 서울 아파트 매매가격은 한 주 동안 0.10% 내렸다. 송파가 0.76%, 강남이 0.45% 내려 하락을 이끌었다. 외곽은 아직 플러스지만 폭이 빠르게 줄었다. 한 주 사이 금천은 0.10%에서 0.02%로, 노원은 0.20%에서 0.09%로 낮아졌다. 일산동구와 일산서구는 각각 0.07% 내렸다. 11월 서울 거래는 3,287건으로 한 달 새 26.7% 줄었다.",
+     "상급지의 약세가 외곽으로 번지는 모습이다. 다만 서울 전세는 0.06%, 금천 전세는 0.23% 올라 세입자의 부담은 커지고 있다. 매수는 기다릴 여유가 있지만 전세는 그렇지 않다. (필자 해석)"
     ]
    },
    {
@@ -41,7 +41,7 @@
    {
     "heading": "다음에 볼 것",
     "paragraphs": [
-     "첫째는 청년미래보금자리론 공고의 수도권 LTV와 금리, 둘째는 1월 한국은행 금리 결정, 셋째는 금천의 상승폭이 0에 가까워지는지다."
+     "첫째는 청년미래보금자리론 공고의 수도권 LTV와 금리, 둘째는 1월 한국은행 금리 결정, 셋째는 금천이 하락으로 돌아서는지다."
     ]
    }
   ]
@@ -54,22 +54,22 @@
    "value": -0.1,
    "digits": 2,
    "unit": "%",
-   "note": "3주 연속 하락, 전주 -0.05%",
+   "note": "전주 -0.05%",
    "as_of": "2026-12-14",
    "source": "한국부동산원",
-   "link": "https://www.karnews.or.kr/news/articleView.html?idxno=26964"
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864"
   },
   {
    "id": "gg_w",
    "section": "home",
    "label": "경기 아파트 매매(주간)",
-   "value": 0.12,
+   "value": 0.07,
    "digits": 2,
    "unit": "%",
-   "note": "전주 +0.15%에서 둔화",
+   "note": "전주 +0.10%",
    "as_of": "2026-12-14",
    "source": "한국부동산원",
-   "link": "https://www.arunews.com/news/articleView.html?idxno=70897"
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864"
   },
   {
    "id": "jeonse_w",
@@ -78,10 +78,10 @@
    "value": 0.06,
    "digits": 2,
    "unit": "%",
-   "note": "매매는 내리고 전세는 상승",
+   "note": "전주 +0.10%",
    "as_of": "2026-12-14",
    "source": "한국부동산원",
-   "link": "https://www.karnews.or.kr/news/articleView.html?idxno=26964"
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864"
   },
   {
    "id": "vol",
@@ -274,7 +274,7 @@
    "regulated": true,
    "chg": 0.08,
    "source": "한국부동산원",
-   "link": "https://news.bizwatch.co.kr/article/real_estate/2026/12/18/0035",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -286,7 +286,7 @@
    "regulated": true,
    "chg": 0.09,
    "source": "한국부동산원",
-   "link": "https://news.bizwatch.co.kr/article/real_estate/2026/12/18/0035",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -296,7 +296,10 @@
    "row": 1,
    "area": "경기·인천",
    "regulated": false,
-   "chg": null
+   "chg": -0.07,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "ilsan_dong",
@@ -305,7 +308,10 @@
    "row": 1,
    "area": "경기·인천",
    "regulated": false,
-   "chg": null
+   "chg": -0.07,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "deogyang",
@@ -314,7 +320,10 @@
    "row": 1,
    "area": "경기·인천",
    "regulated": false,
-   "chg": null
+   "chg": 0.08,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "eunpyeong",
@@ -323,7 +332,10 @@
    "row": 1,
    "area": "서울",
    "regulated": true,
-   "chg": null
+   "chg": 0.01,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "gangbuk",
@@ -334,7 +346,7 @@
    "regulated": true,
    "chg": 0.03,
    "source": "한국부동산원",
-   "link": "https://news.bizwatch.co.kr/article/real_estate/2026/12/18/0035",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -344,7 +356,10 @@
    "row": 2,
    "area": "서울",
    "regulated": true,
-   "chg": null
+   "chg": 0.04,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "jongno",
@@ -353,7 +368,10 @@
    "row": 2,
    "area": "서울",
    "regulated": true,
-   "chg": null
+   "chg": 0.07,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "seongbuk",
@@ -362,10 +380,10 @@
    "row": 2,
    "area": "서울",
    "regulated": true,
-   "chg": 0.05,
+   "chg": 0.04,
    "source": "한국부동산원",
-   "link": "https://www.fnnews.com/news/202612101400564282",
-   "as_of": "2026-12-07"
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "dongdaemun",
@@ -374,7 +392,10 @@
    "row": 2,
    "area": "서울",
    "regulated": true,
-   "chg": null
+   "chg": 0.02,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "jungnang",
@@ -385,7 +406,7 @@
    "regulated": true,
    "chg": 0.06,
    "source": "한국부동산원",
-   "link": "https://news.bizwatch.co.kr/article/real_estate/2026/12/18/0035",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -397,7 +418,7 @@
    "regulated": false,
    "chg": -0.01,
    "source": "한국부동산원",
-   "link": "https://supple.kr/news/cmxr7yzq269dfsz9ujqx2ymna",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -407,9 +428,9 @@
    "row": 3,
    "area": "서울",
    "regulated": true,
-   "chg": 0.16,
-   "source": "KB부동산",
-   "link": "https://m.news.nate.com/view/20261220n08222",
+   "chg": 0.02,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -421,7 +442,7 @@
    "regulated": true,
    "chg": -0.06,
    "source": "한국부동산원",
-   "link": "https://www.karnews.or.kr/news/articleView.html?idxno=26964",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -433,7 +454,7 @@
    "regulated": true,
    "chg": -0.04,
    "source": "한국부동산원",
-   "link": "https://news.bizwatch.co.kr/article/real_estate/2026/12/18/0035",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -443,10 +464,10 @@
    "row": 3,
    "area": "서울",
    "regulated": true,
-   "chg": -0.06,
+   "chg": -0.07,
    "source": "한국부동산원",
-   "link": "https://www.fnnews.com/news/202612101400564282",
-   "as_of": "2026-12-07"
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "gwangjin",
@@ -457,7 +478,7 @@
    "regulated": true,
    "chg": -0.04,
    "source": "한국부동산원",
-   "link": "https://www.kukinews.com/article/view/kuk202612200023",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -467,7 +488,10 @@
    "row": 3,
    "area": "경기·인천",
    "regulated": true,
-   "chg": null
+   "chg": 0.21,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "yangcheon",
@@ -476,7 +500,10 @@
    "row": 4,
    "area": "서울",
    "regulated": true,
-   "chg": null
+   "chg": 0.01,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "yeongdeungpo",
@@ -487,7 +514,7 @@
    "regulated": true,
    "chg": 0.0,
    "source": "한국부동산원",
-   "link": "https://news.bizwatch.co.kr/article/real_estate/2026/12/18/0035",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -497,10 +524,10 @@
    "row": 4,
    "area": "서울",
    "regulated": true,
-   "chg": -0.07,
+   "chg": -0.08,
    "source": "한국부동산원",
-   "link": "https://www.fnnews.com/news/202612101400564282",
-   "as_of": "2026-12-07"
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "yongsan",
@@ -509,10 +536,10 @@
    "row": 4,
    "area": "서울",
    "regulated": true,
-   "chg": -0.04,
+   "chg": -0.08,
    "source": "한국부동산원",
-   "link": "https://www.fnnews.com/news/202612101400564282",
-   "as_of": "2026-12-07"
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "gangdong",
@@ -521,9 +548,9 @@
    "row": 4,
    "area": "서울",
    "regulated": true,
-   "chg": -0.16,
-   "source": "KB부동산",
-   "link": "https://www.kukinews.com/article/view/kuk202612200023",
+   "chg": -0.13,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -533,9 +560,9 @@
    "row": 5,
    "area": "서울",
    "regulated": true,
-   "chg": 0.09,
-   "source": "KB부동산",
-   "link": "https://m.news.nate.com/view/20261220n08222",
+   "chg": 0.08,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -545,9 +572,9 @@
    "row": 5,
    "area": "서울",
    "regulated": true,
-   "chg": 0.12,
-   "source": "KB부동산",
-   "link": "https://m.news.nate.com/view/20261220n08222",
+   "chg": 0.02,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -557,9 +584,9 @@
    "row": 5,
    "area": "서울",
    "regulated": true,
-   "chg": 0.21,
-   "source": "KB부동산",
-   "link": "https://m.news.nate.com/view/20261220n08222",
+   "chg": 0.07,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -571,7 +598,7 @@
    "regulated": true,
    "chg": -0.27,
    "source": "한국부동산원",
-   "link": "https://www.karnews.or.kr/news/articleView.html?idxno=26964",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -583,7 +610,7 @@
    "regulated": true,
    "chg": -0.45,
    "source": "한국부동산원",
-   "link": "https://www.karnews.or.kr/news/articleView.html?idxno=26964",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -595,7 +622,7 @@
    "regulated": true,
    "chg": -0.76,
    "source": "한국부동산원",
-   "link": "https://www.karnews.or.kr/news/articleView.html?idxno=26964",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -605,7 +632,10 @@
    "row": 5,
    "area": "경기·인천",
    "regulated": true,
-   "chg": null
+   "chg": 0.14,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "gwangmyeong",
@@ -614,7 +644,10 @@
    "row": 6,
    "area": "경기·인천",
    "regulated": true,
-   "chg": null
+   "chg": 0.14,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "anyang",
@@ -623,7 +656,10 @@
    "row": 6,
    "area": "경기·인천",
    "regulated": true,
-   "chg": null
+   "chg": 0.21,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "gwacheon",
@@ -632,7 +668,10 @@
    "row": 6,
    "area": "경기·인천",
    "regulated": true,
-   "chg": null
+   "chg": -0.08,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "bundang",
@@ -641,7 +680,10 @@
    "row": 6,
    "area": "경기·인천",
    "regulated": true,
-   "chg": null
+   "chg": 0.01,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "uiwang",
@@ -650,7 +692,10 @@
    "row": 7,
    "area": "경기·인천",
    "regulated": true,
-   "chg": null
+   "chg": 0.31,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "yeongtong",
@@ -661,7 +706,7 @@
    "regulated": true,
    "chg": 0.13,
    "source": "한국부동산원",
-   "link": "https://www.arunews.com/news/articleView.html?idxno=70897",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
    "as_of": "2026-12-14"
   },
   {
@@ -671,7 +716,10 @@
    "row": 7,
    "area": "경기·인천",
    "regulated": true,
-   "chg": null
+   "chg": 0.26,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "suji",
@@ -680,7 +728,10 @@
    "row": 7,
    "area": "경기·인천",
    "regulated": true,
-   "chg": null
+   "chg": 0.06,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   },
   {
    "id": "dongtan",
@@ -689,7 +740,10 @@
    "row": 8,
    "area": "경기·인천",
    "regulated": true,
-   "chg": null
+   "chg": 0.19,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
   }
  ],
  "prices": [
@@ -1680,20 +1734,20 @@
    "topic": "officetel",
    "topic_label": "오피스텔·빌라",
    "rank": 3,
-   "title": "빌라 4채 팔아도 아파트 한 채 못 산다…서울 집값 격차 역대 최대 [부동산360]",
-   "source": "헤럴드경제",
-   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTFBXSHcxbEYyTmJ2aURqV3kyUnZBMGx5T0stUU1wSVhhWENxOS1oNDhhTzl5SjlqeElTMWZtYXVnbjdienAwMnlrUDl5d2RndUc0bThTaG1B?oc=5",
-   "published": "2026-12-16"
+   "title": "아파트 거래 늘고 오피스텔 줄고…엇갈린 부동산 시장",
+   "source": "더팩트",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XelhZaXdMU1ZMWGduenFjNU5oRi1teUc3SUJvU0ZFNVFjc20yRDNtdWNxQjA1RV9BWkM2ei1OYU4xUXZkTUEzaGVKYVBEYm5Oam9Ba1Q2aG5pd9IBVEFVX3lxTE8wcUxxRXlWZ0ZCWEUzS2lBNkY3SEVCQ2RBb0gwZWJNLXdQUDllSWVEMXVKRS0zLU9IYzA5ajE4ZENuZUJoSmUzYnhac0lJOUF3VmthZg?oc=5",
+   "published": "2026-12-15"
   },
   {
    "id": "officetel-4",
    "topic": "officetel",
    "topic_label": "오피스텔·빌라",
    "rank": 4,
-   "title": "아파트 거래 늘고 오피스텔 줄고…엇갈린 부동산 시장",
-   "source": "더팩트",
-   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE9XelhZaXdMU1ZMWGduenFjNU5oRi1teUc3SUJvU0ZFNVFjc20yRDNtdWNxQjA1RV9BWkM2ei1OYU4xUXZkTUEzaGVKYVBEYm5Oam9Ba1Q2aG5pd9IBVEFVX3lxTE8wcUxxRXlWZ0ZCWEUzS2lBNkY3SEVCQ2RBb0gwZWJNLXdQUDllSWVEMXVKRS0zLU9IYzA5ajE4ZENuZUJoSmUzYnhac0lJOUF3VmthZg?oc=5",
-   "published": "2026-12-15"
+   "title": "서울 빌라값 올해 9.15% 상승…아파트 매수 부담에 2030세대 비아파트로 눈 돌린다",
+   "source": "패트론타임스",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTFBqWFo2akNIa3ZFc3ZxUkhzMFc4MFh3cTdSaElDYjVBblp3el8xNTMxSE1GSHVXQ24yWG5pTU1PYTRnNHZDeGZCXzg5WlJVWXlxN3Nr?oc=5",
+   "published": "2026-12-16"
   },
   {
    "id": "rent-1",
