@@ -45,10 +45,10 @@ python -m macro_pipeline.dashboard_export --article-only
 
 - `dashboard/` (`index.html`, `style.css`, `app.js`): Claude 아티팩트 "Daily Macro Tracker"의
   화면 파일. "요약 리포트"(기본으로 열림), "대시보드", "테크 트렌드", "지정학·국제관계", "수도권 부동산" 다섯 탭으로 나뉜다.
-  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 26개 데이터셋
+  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 28개 데이터셋
   (`meta, kpis, macro, policy, futures, curve, history, news, brief, article, tech_schema, tech_news,
   tech_takeaways, geo_schema, geo_news, geo_takeaways, re_article, re_kpis, re_regions, re_prices, re_types, re_loans,
-  re_rules, re_experts, re_series, re_news`)이 나눠 읽는다.
+  re_rules, re_experts, re_couple_loans, re_couple_homes, re_series, re_news`)이 나눠 읽는다.
 - `data/brief/<날짜>.json`: 주요 뉴스 요약. 키는 `top, price, employment, fx, rates, oil, gold`,
   값은 불릿 문자열 목록. 수집된 헤드라인을 읽고 Claude가 작성한다.
 - `data/article/<날짜>.json`: "요약 리포트" 탭의 서술형 글.
@@ -68,7 +68,7 @@ python -m macro_pipeline.dashboard_export --article-only
   소스는 Google News RSS 한국어·영어판(키 불필요).
 - `data/realestate/<날짜>.json`: "수도권 부동산" 탭. `python -m macro_pipeline.realestate` 가 만든다(daily 작업에 포함).
   자동: 주제별 뉴스(Google News), BIS 주택가격지수, 한국부동산원 주간 아파트 가격동향(보도자료 PDF: 지역 지도와 주간 지표 3개). 사람이 읽고 채우는 부분
-  (`article, kpis, regions, prices, types, loans, rules, experts`)은 직전 파일에서 이어받고, 웹 검색으로 갱신한다.
+  (`article, kpis, regions, prices, types, loans, rules, experts, couple_loans, couple_homes`)은 직전 파일에서 이어받고, 웹 검색으로 갱신한다.
   모든 행에 `source`·`link`·`as_of`가 필요하며 `--check` 로 검사한다. 가격과 한도 단위는 만원.
 - 부동산 탭의 개인 조건(소득, 현금 등)은 화면에서 입력하고 아티팩트의 사용자별 저장소(`re_profile`)에만 저장한다.
   이 저장소는 공개이므로 데이터 파일, 글, 커밋에 개인 수치를 적지 않는다. 로컬 서버에서는 저장되지 않는다.

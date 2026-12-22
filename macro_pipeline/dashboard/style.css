@@ -137,9 +137,10 @@ a.mt-tech-title:hover { text-decoration-color: currentColor; }
 .mt-re-src { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); overflow-wrap: anywhere; }
 .mt-re-src a { color: inherit; text-underline-offset: 3px; }
 .mt-re-fit { margin: 0; font-weight: var(--cds-font-weight-medium); }
-.mt-re #re-map td:first-child { white-space: normal; min-width: 8em; }
+.mt-re #re-map td:first-child, .mt-re #re-couple td { white-space: normal; min-width: 4.2em; }
+.mt-re #re-map td:first-child, .mt-re #re-couple td:first-child { min-width: 7em; }
 .mt-re #re-market .mt-grid { align-items: start; }
-@media (max-width: 560px) { .mt-re #re-map .mt-table th, .mt-re #re-map .mt-table td { padding-inline: 4px; font-size: 12px; } .mt-re #re-map .mt-table th { white-space: normal; } }
+@media (max-width: 560px) { .mt-re .mt-table th, .mt-re .mt-table td { padding-inline: 4px; font-size: 12px; } .mt-re .mt-table th { white-space: normal; } }
 .mt-re-tiles { display: grid; gap: var(--cds-gap-sm); }
 .mt-re-grid { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 3px; }
 .mt-re-tile { font: inherit; font-size: 11px; line-height: 1.25; color: var(--color-fg); background: transparent; border: 1px solid var(--color-border-line); border-radius: 4px; padding: 4px 0; min-height: 40px; cursor: pointer; font-variant-numeric: tabular-nums; overflow: hidden; }

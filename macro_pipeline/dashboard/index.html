@@ -194,6 +194,7 @@
       <button type="button" role="tab" data-re-tab="re-report" aria-pressed="true">요약 리포트</button>
       <button type="button" role="tab" data-re-tab="re-map" aria-pressed="false">내 집 찾기</button>
       <button type="button" role="tab" data-re-tab="re-loan" aria-pressed="false">대출·규제</button>
+      <button type="button" role="tab" data-re-tab="re-couple" aria-pressed="false">신혼부부</button>
       <button type="button" role="tab" data-re-tab="re-market" aria-pressed="false">시장 데이터</button>
       <button type="button" role="tab" data-re-tab="re-building" aria-pressed="false">꼬마빌딩</button>
     </div>
@@ -219,8 +220,8 @@
           <button type="submit">저장</button>
         </form>
         <p class="mt-note">무주택·미혼·생애최초 기준입니다. 숫자를 바꾸면 바로 다시 계산하고, 저장한 값은 본인에게만 보입니다.</p>
-        <p class="mt-note" id="re-saved" role="status" hidden>저장했습니다.</p>
-        <p class="mt-note" id="re-unsaved" role="alert" hidden>저장하지 못했습니다. 지금 화면에만 적용됩니다.</p>
+        <p class="mt-note re-saved" role="status" hidden>저장했습니다.</p>
+        <p class="mt-note re-unsaved" role="alert" hidden>저장하지 못했습니다. 지금 화면에만 적용됩니다.</p>
         <p class="mt-re-verdict" data-draw="re-verdict" data-source="re_loans re_prices">—</p>
       </div>
       <div class="mt-section">
@@ -250,6 +251,52 @@
       <h2 class="mt-h2" id="re-rate-h">금리</h2>
       <div class="mt-kpis" data-draw="re-kpis" data-section="rate" data-source="re_kpis"></div>
       <p class="mt-note">자격과 한도는 보도와 안내 자료를 정리한 것입니다. 신청 전에 한국주택금융공사, 기금e든든, 은행에서 확인하세요.</p>
+    </section>
+
+    <section class="mt-re-pane" id="re-couple" hidden>
+      <div class="mt-card mt-re-calc" id="re-couple-calc">
+        <h2 class="mt-h2">결혼한다면</h2>
+        <form class="mt-re-form" id="re-couple-form">
+          <label>배우자 연소득(만원)<input type="number" name="spouse_income" min="0" step="100" inputmode="numeric"></label>
+          <label>배우자 현금(만원)<input type="number" name="spouse_cash" min="0" step="100" inputmode="numeric"></label>
+          <button type="submit">저장</button>
+        </form>
+        <p class="mt-note">내 소득과 현금은 '내 집 찾기'의 값을 씁니다. 배우자 연소득을 비워 두면 맞벌이는 나와 같은 소득으로 가정합니다.</p>
+        <p class="mt-note re-saved" role="status" hidden>저장했습니다.</p>
+        <p class="mt-note re-unsaved" role="alert" hidden>저장하지 못했습니다. 지금 화면에만 적용됩니다.</p>
+        <p class="mt-re-verdict" data-draw="re-couple-verdict" data-source="re_couple_loans re_loans re_prices">—</p>
+      </div>
+      <div class="mt-section">
+        <h2 class="mt-h2" id="re-couple-scen-h">합친 현금별 살 수 있는 아파트 가격</h2>
+        <div class="mt-scroll"><table class="mt-table">
+          <thead data-draw="re-couple-scen-head"></thead>
+          <tbody data-draw="re-couple-scen" data-source="re_couple_loans re_loans"></tbody>
+        </table></div>
+        <p class="mt-note">집값과 부대비용 2%를 모두 낼 수 있는 가장 높은 가격입니다. 상품마다 계산해 가장 큰 값을 보여 줍니다. 출산이 조건인 대출과 청약 당첨자 대출은 뺐습니다.</p>
+      </div>
+      <div class="mt-section">
+        <h2 class="mt-h2" id="re-couple-diff-h">같은 집, 결혼 전후 비교</h2>
+        <div class="mt-scroll"><table class="mt-table">
+          <thead><tr><th>집</th><th>필요 현금</th><th>월 상환 결혼 전</th><th>월 상환 신혼 외벌이</th><th>월 상환 신혼 맞벌이</th></tr></thead>
+          <tbody data-draw="re-couple-diff" data-source="re_prices re_couple_loans re_loans"></tbody>
+        </table></div>
+        <p class="mt-note">필요 현금이 같으면 금리가 낮은 상품으로 계산합니다. 필요 현금은 신혼 기준입니다.</p>
+      </div>
+      <div class="mt-section">
+        <h2 class="mt-h2" id="re-couple-caps-h">부부 합산 소득에 따라 달라지는 자격(맞벌이)</h2>
+        <div class="mt-scroll"><table class="mt-table">
+          <thead data-draw="re-couple-caps-head"></thead>
+          <tbody data-draw="re-couple-caps" data-source="re_couple_loans re_couple_homes"></tbody>
+        </table></div>
+        <p class="mt-note">'한 명 기준'은 합산 소득이 넘어도 부부 중 한 명의 소득이 상한 이하면 신청할 수 있다는 뜻입니다. '경계'는 그 한 명의 소득이 상한에 가까운 경우로, 연봉이 조금만 올라도 자격이 사라질 수 있습니다.</p>
+      </div>
+      <h2 class="mt-h2" id="re-couple-buy-h">살 수 있는 집</h2>
+      <div class="mt-tech-grid" data-draw="re-couple-homes" data-group="구입" data-source="re_couple_homes"></div>
+      <h2 class="mt-h2" id="re-couple-rent-h">빌려 사는 집(임대, 내 집이 되지는 않습니다)</h2>
+      <div class="mt-tech-grid" data-draw="re-couple-homes" data-group="임대" data-source="re_couple_homes"></div>
+      <h2 class="mt-h2" id="re-couple-loans-h">신혼부부 대출 상품</h2>
+      <div class="mt-tech-grid" data-draw="re-couple-loans" data-source="re_couple_loans"></div>
+      <p class="mt-note">보도와 안내 자료를 정리한 것입니다. 소득 기준 금액은 2인 가구 월소득이며 공고마다 다를 수 있습니다. 신청 전에 LH청약플러스, SH공사, 청약홈, 기금e든든에서 확인하세요.</p>
     </section>
 
     <section class="mt-re-pane" id="re-market" hidden>
