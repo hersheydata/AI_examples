@@ -33,6 +33,8 @@ BRIEF_DIR = config.DATA_DIR / "brief"
 ARTICLE_DIR = config.DATA_DIR / "article"
 TECH_DIR = config.DATA_DIR / "tech"
 GEO_DIR = config.DATA_DIR / "geo"
+RE_DIR = config.DATA_DIR / "realestate"
+RE_PARTS = ["kpis", "regions", "prices", "types", "loans", "rules", "experts", "series", "news"]
 DEFAULT_OUT = config.DATA_DIR / "dashboard.json"
 HISTORY_DAYS = 370
 HISTORY_KEYS = ["usdkrw", "dxy", "wti", "brent", "gold", "tlt", "ief"]
@@ -132,6 +134,18 @@ def history_rows(day: date) -> list:
     return rows
 
 
+def realestate_rows(day: date) -> dict:
+    """Newest real estate file (``python -m macro_pipeline.realestate``) as datasets re_article, re_kpis, ..."""
+    files = sorted((p for p in RE_DIR.glob("*.json") if p.stem <= day.isoformat()), reverse=True) if RE_DIR.exists() else []
+    if not files:
+        return {f"re_{part}": [] for part in ["article", *RE_PARTS]}
+    feed = json.loads(files[0].read_text(encoding="utf-8"))
+    meta = {"fetched_at": feed.get("fetched_at"), "stale_days": (day - date.fromisoformat(files[0].stem)).days}
+    return {"re_article": _article_to_rows(feed["article"], feed.get("curated_at")) if feed.get("article") else [],
+            **{f"re_{part}": feed.get(part) or [] for part in RE_PARTS},
+            "re_news": [{**row, **meta} for row in feed.get("news") or []]}
+
+
 def brief_rows(day: date) -> list:
     """Latest news brief within the last 3 days, as [{id, section, text, as_of}]."""
     for i in range(3):
@@ -151,6 +165,20 @@ def brief_rows(day: date) -> list:
     return []
 
 
+def _article_to_rows(art: dict, as_of: str | None) -> list:
+    rows = [{"id": "title", "kind": "title", "text": art["title"], "as_of": as_of}]
+    if art.get("dek"):
+        rows.append({"id": "dek", "kind": "dek", "text": art["dek"], "as_of": as_of})
+    for s, sec in enumerate(art.get("sections", []), 1):
+        if sec.get("heading"):
+            rows.append({"id": f"s{s}", "kind": "h2", "text": sec["heading"], "as_of": as_of})
+        paras = sec.get("paragraphs") or []
+        if isinstance(paras, str):
+            paras = [p for p in paras.split("\n\n") if p.strip()]
+        rows += [{"id": f"s{s}-p{n}", "kind": "p", "text": text, "as_of": as_of} for n, text in enumerate(paras, 1)]
+    return rows
+
+
 def article_rows(day: date) -> list:
     """Latest narrative article within the last 3 days, as ordered rows [{id, kind, text, as_of}].
 
@@ -161,19 +189,7 @@ def article_rows(day: date) -> list:
         path = ARTICLE_DIR / f"{d.isoformat()}.json"
         if not path.exists():
             continue
-        art = json.loads(path.read_text(encoding="utf-8"))
-        rows = [{"id": "title", "kind": "title", "text": art["title"], "as_of": d.isoformat()}]
-        if art.get("dek"):
-            rows.append({"id": "dek", "kind": "dek", "text": art["dek"], "as_of": d.isoformat()})
-        for s, sec in enumerate(art.get("sections", []), 1):
-            if sec.get("heading"):
-                rows.append({"id": f"s{s}", "kind": "h2", "text": sec["heading"], "as_of": d.isoformat()})
-            paras = sec.get("paragraphs") or []
-            if isinstance(paras, str):
-                paras = [p for p in paras.split("\n\n") if p.strip()]
-            rows += [{"id": f"s{s}-p{n}", "kind": "p", "text": text, "as_of": d.isoformat()}
-                     for n, text in enumerate(paras, 1)]
-        return rows
+        return _article_to_rows(json.loads(path.read_text(encoding="utf-8")), d.isoformat())
     return []
 
 
@@ -274,6 +290,7 @@ def build(day: date, history: list | None = None) -> dict:
         "article": article_rows(day),
         **dict(zip(("tech_schema", "tech_news", "tech_takeaways"), tech_rows(day))),
         **dict(zip(("geo_schema", "geo_news", "geo_takeaways"), geo_rows(day))),
+        **realestate_rows(day),
     }
 
 
@@ -287,6 +304,7 @@ def run(day: date, out=DEFAULT_OUT, article_only: bool = False, reuse_history: b
         data["brief"] = brief_rows(day)
         data["tech_schema"], data["tech_news"], data["tech_takeaways"] = tech_rows(day)
         data["geo_schema"], data["geo_news"], data["geo_takeaways"] = geo_rows(day)
+        data.update(realestate_rows(day))
     else:
         history = None
         if reuse_history and os.path.exists(out):  # light rebuild: keep charts, re-read snapshots
@@ -310,7 +328,7 @@ def main() -> None:
     parser.add_argument("--date", help="date (KST), default today")
     parser.add_argument("--out", default=str(DEFAULT_OUT))
     parser.add_argument("--article-only", action="store_true",
-                        help="only refresh the article, brief, tech and geo keys of an existing output file (no network)")
+                        help="only refresh the article, brief, tech, geo and real estate keys of an existing output file (no network)")
     args = parser.parse_args()
     day = date.fromisoformat(args.date) if args.date else today_kst()
     _, data = run(day, args.out, args.article_only)

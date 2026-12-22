@@ -42,6 +42,7 @@
         const ins = inputs.map((i) => status(i));
         store.set(id, ins.every((s) => s.status === 'ok') ? {status: 'ok', data: fn(...ins.map((s) => s.data))} : {status: 'error', data: null});
       }
+      store.set('re_profile', {status: 'ok', data: []});  // saved per reader in the artifact only; type it in locally
       const meta = (answer.meta || [])[0] || {};
       const tech = (answer.tech_news || [])[0] || {};
       const t = (v) => (v ? v.replace('T', ' ').slice(5, 16) : '—');

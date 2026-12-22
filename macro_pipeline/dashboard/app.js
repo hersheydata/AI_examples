@@ -15,6 +15,16 @@ dash.loader('geo_news', {description: '파일의 geo_news 키: 지역별 주요 
 dash.loader('tech_takeaways', {description: '파일의 tech_takeaways 키: 분야 카드별 핵심 요약 3줄 (Claude 작성)', fn: ({answer}) => answer.tech_takeaways || []});
 dash.loader('geo_takeaways', {description: '파일의 geo_takeaways 키: 지역 카드별 핵심 요약 3줄 (Claude 작성)', fn: ({answer}) => answer.geo_takeaways || []});
 dash.loader('article', {description: '파일의 article 키: 요약 리포트 본문 (제목·리드·소제목·문단 순서대로)', fn: ({answer}) => answer.article || []});
+dash.loader('re_article', {description: '파일의 re_article 키: 부동산 리포트 본문', fn: ({answer}) => answer.re_article || []});
+dash.loader('re_kpis', {description: '파일의 re_kpis 키: 시장·금리·꼬마빌딩 핵심 수치', fn: ({answer}) => answer.re_kpis || []});
+dash.loader('re_regions', {description: '파일의 re_regions 키: 지역별 주간 아파트값과 규제 여부', fn: ({answer}) => answer.re_regions || []});
+dash.loader('re_prices', {description: '파일의 re_prices 키: 독산·일산 등 후보 시세', fn: ({answer}) => answer.re_prices || []});
+dash.loader('re_types', {description: '파일의 re_types 키: 주거 유형 비교', fn: ({answer}) => answer.re_types || []});
+dash.loader('re_loans', {description: '파일의 re_loans 키: 대출 상품 조건', fn: ({answer}) => answer.re_loans || []});
+dash.loader('re_rules', {description: '파일의 re_rules 키: 주요 규제', fn: ({answer}) => answer.re_rules || []});
+dash.loader('re_experts', {description: '파일의 re_experts 키: 꼬마빌딩 전문가 글 정리', fn: ({answer}) => answer.re_experts || []});
+dash.loader('re_series', {description: '파일의 re_series 키: 거래량과 BIS 주택가격지수', fn: ({answer}) => answer.re_series || []});
+dash.loader('re_news', {description: '파일의 re_news 키: 주제별 부동산 뉴스', fn: ({answer}) => answer.re_news || []});
 
 dash.calc('rebased', {
   title: 'Rebase 100 (1년 전 = 100)',
@@ -150,13 +160,14 @@ dash.onData(() => {
 
 // ---- report (narrative article) -------------------------------------------
 dash.draw('art-body', (el) => {
-  const data = rows('article');
+  const source = el.dataset.source;
+  const data = rows(source);
   const body = data ? data.filter((r) => r.kind === 'h2' || r.kind === 'p') : [];
   if (!body.length) {
     const p = document.createElement('p');
     p.className = 'mt-note';
-    p.textContent = data ? '오늘 작성된 요약 리포트가 없습니다. 대시보드 탭에서 수치를 확인하세요.' : stateWord('article');
-    el.classList.toggle('dash-skeleton', dash.data('article').status === 'loading');
+    p.textContent = data ? '오늘 작성된 요약 리포트가 없습니다. 대시보드 탭에서 수치를 확인하세요.' : stateWord(source);
+    el.classList.toggle('dash-skeleton', dash.data(source).status === 'loading');
     return el.replaceChildren(p);
   }
   el.classList.remove('dash-skeleton');
@@ -164,7 +175,7 @@ dash.draw('art-body', (el) => {
     const node = document.createElement(r.kind === 'h2' ? 'h3' : 'p');
     node.className = r.kind === 'h2' ? 'mt-art-h' : 'mt-art-p';
     node.textContent = r.text;
-    Object.assign(node.dataset, {source: 'article', field: 'text', where: `id=${encodeURIComponent(r.id)}`});
+    Object.assign(node.dataset, {source, field: 'text', where: `id=${encodeURIComponent(r.id)}`});
     return node;
   }));
 });
@@ -303,7 +314,262 @@ dash.draw('geo-schema-rows', (tbody) => {
   }));
 });
 
-// ---- pages: 요약 리포트 / 대시보드 / 테크 트렌드 / 지정학 ------------------------------
+// ---- metropolitan real estate -------------------------------------------------
+// The reader's own numbers live only in their saved row (re_profile) and in the form, never in the data file.
+const HOUSE_COST = {apt: 0.02, villa: 0.02, officetel: 0.055};  // tax, broker and registration, share of price
+const HOUSE_NAME = {apt: '아파트', villa: '빌라', officetel: '오피스텔'};
+const CASH_STEPS = [5000, 10000, 15000];
+const me = {income: null, cash: null, saving: null, birth: null, edited: false};
+const won = (v) => {  // 만원 -> 억/만원
+  const n = Math.round(v / 10) * 10;
+  if (n < 10000) return `${fmt(n, 0)}만원`;
+  return `${fmt(n / 10000, 2).replace(/\.?0+$/, '')}억`;
+};
+const payment = (loan, rate, years) => { const i = rate / 1200, n = years * 12; return loan * i / (1 - (1 + i) ** -n); };
+const perWon = (rate, years) => payment(1, rate, years);
+const incomeLimit = (l) => {
+  if (l.limit_basis === 'none' || !me.income) return Infinity;
+  const share = l.limit_basis === 'dti60' ? 0.6 : 0.4;
+  return (me.income * share / 12) / perWon(l.calc_rate + (l.stress || 0), l.term);
+};
+const types = (l) => (l.house_types || '').split(',');
+// {ok, text}: age by calendar year, so a birthday later this year is not assumed to have passed
+const eligible = (l) => {
+  if (l.income_cap && me.income > l.income_cap) return {ok: false, text: `소득 기준(${won(l.income_cap)}) 초과`};
+  if (me.birth) {
+    const oldest = +(rows('re_article')?.[0]?.as_of || String(new Date().getFullYear())).slice(0, 4) - me.birth;
+    if (l.max_age && oldest - 1 > l.max_age) return {ok: false, text: `나이 기준(만 ${l.max_age}세) 초과`};
+    if (l.min_age && oldest < l.min_age) return {ok: false, text: `${me.birth + l.min_age}년 생일부터 가능`};
+  }
+  if (l.income_cap && me.income >= l.income_cap * 0.95) return {ok: true, text: '소득이 기준선에 가까워 증빙 소득 확인 필요'};
+  return {ok: true, text: '나이·소득 요건 충족'};
+};
+const buyLoans = () => (rows('re_loans') || []).filter((l) => l.kind === '구입');
+const loanFor = (l, price) => Math.min(l.ltv * price, l.cap, incomeLimit(l));
+const maxPrice = (l, cash, type) => {
+  const k = HOUSE_COST[type], top = Math.min(l.cap, incomeLimit(l));
+  return Math.min(cash / (1 - l.ltv + k), (cash + top) / (1 + k), l.price_cap || Infinity);
+};
+const bestLoan = (p) => {  // least cash, then lowest rate
+  const options = buyLoans().filter((l) => types(l).includes(p.type) && eligible(l).ok && (!l.price_cap || p.price <= l.price_cap)).map((l) => {
+    const loan = loanFor(l, p.price);
+    return {l, loan, cash: p.price * (1 + HOUSE_COST[p.type]) - loan, monthly: payment(loan, l.calc_rate, l.term)};
+  });
+  return options.sort((a, b) => Math.round(a.cash - b.cash) || a.l.calc_rate - b.l.calc_rate)[0];
+};
+const ready = () => me.income > 0 && me.cash != null;
+const ask = '연소득과 보유 현금을 입력하면 계산합니다.';
+const srcLine = (r) => {
+  const p = el('p', 'mt-re-src', '출처 ');
+  const safe = /^https?:\/\//.test(r.link || '');
+  const a = el(safe ? 'a' : 'span', null, r.source);
+  if (safe) Object.assign(a, {href: r.link, target: '_blank', rel: 'noopener noreferrer'});
+  p.append(a, ` · ${r.as_of} 기준`);
+  return p;
+};
+const mark = (node, source, field, id) => { Object.assign(node.dataset, {source, field, where: `id=${encodeURIComponent(id)}`}); return node; };
+const emptyBox = (box, id) => { const d = rows(id); if (d && d.length) return false; box.replaceChildren(el('p', 'mt-note', d ? '아직 데이터가 없습니다.' : stateWord(id))); return true; };
+
+dash.draw('re-kpis', (box) => {
+  if (emptyBox(box, 're_kpis')) return;
+  box.replaceChildren(...rows('re_kpis').filter((r) => r.section === box.dataset.section).map((r) => {
+    const card = el('article', 'mt-kpi');
+    card.id = `re-kpi-${r.id}`;
+    const signed = r.unit === '%' && /주간|지수/.test(r.label) && r.value > 0 ? '+' : '';
+    card.append(el('h3', 'mt-kpi-label', r.label), mark(el('div', 'mt-kpi-value', signed + fmt(r.value, r.digits) + r.unit), 're_kpis', 'value', r.id), el('div', 'mt-kpi-foot', r.note), srcLine(r));
+    return card;
+  }));
+});
+dash.draw('re-verdict', (p) => {
+  const prices = rows('re_prices'), loans = rows('re_loans');
+  if (!prices || !loans) { p.textContent = '—'; return; }
+  if (!ready()) { p.textContent = ask; return; }
+  const fits = prices.map((r) => ({r, b: bestLoan(r)})).filter((x) => x.b).sort((a, b) => a.b.cash - b.b.cash);
+  if (!fits.length) { p.textContent = '지금 조건으로 계산할 수 있는 상품이 없습니다.'; return; }
+  const open = fits.filter((x) => x.b.cash <= me.cash);
+  const next = fits.find((x) => x.b.cash > me.cash);
+  const wait = next && me.saving > 0 ? ` 매월 ${won(me.saving)}씩 모으면 약 ${Math.ceil((next.b.cash - me.cash) / me.saving)}개월 걸립니다.` : '';
+  const head = open.length ? `현금 ${won(me.cash)}으로 후보 ${fits.length}곳 중 ${open.length}곳을 살 수 있습니다.` : `현금 ${won(me.cash)}으로는 아직 살 수 있는 후보가 없습니다.`;
+  p.textContent = head + (next ? ` 가장 가까운 다음 목표는 ${next.r.label}(${won(next.r.price)})이고, 현금 ${won(next.b.cash)}이 필요합니다.${wait}` : '');
+});
+const steps = () => [...new Set([me.cash, ...CASH_STEPS.filter((c) => c > (me.cash || 0))])].filter((c) => c != null);
+dash.draw('re-scen-head', (thead) => {
+  const tr0 = el('tr');
+  tr0.append(el('th', null, '대출 상품'), ...(ready() ? steps() : []).map((c, i) => el('th', null, i ? `현금 ${won(c)}` : `지금 ${won(c)}`)));
+  thead.replaceChildren(tr0);
+});
+dash.draw('re-scen', (tbody) => {
+  if (!rows('re_loans')) return message(tbody, stateWord('re_loans'));
+  if (!ready()) return message(tbody, ask);
+  const lines = buyLoans().flatMap((l) => {
+    const names = [...new Set(types(l).map((t) => HOUSE_NAME[t]))].filter(Boolean).join('·');
+    const e = eligible(l);
+    return [tr(l.id, [`${l.name} (${names})${e.ok ? '' : ' · ' + e.text}`, ...steps().map((c) => won(maxPrice(l, c, types(l)[0])))])];
+  });
+  const rent = rows('re_loans').find((l) => l.kind === '전세');
+  if (rent) lines.push(tr(rent.id, [`${rent.name} · 보증금 상한`, ...steps().map((c) => won(Math.min(c / (1 - rent.ltv), c + rent.cap, rent.price_cap)))]));
+  tbody.replaceChildren(...lines);
+});
+dash.draw('re-ladder', (box) => {
+  if (emptyBox(box, 're_prices')) return;
+  if (!ready()) return box.replaceChildren(el('p', 'mt-note', ask));
+  const list = rows('re_prices').map((r) => ({r, b: bestLoan(r)}));
+  const fits = list.filter((x) => x.b).sort((a, b) => a.b.cash - b.b.cash);
+  const top = Math.max(me.cash, ...fits.map((x) => x.b.cash)) * 1.02;
+  box.replaceChildren(...fits.map(({r, b}) => {
+    const row = el('div', 'mt-re-row');
+    row.id = `re-home-${r.id}`;
+    const head = el('div', 'mt-re-row-head');
+    const name = el('span');
+    name.append(el('b', null, r.label), ` ${won(r.price)}`);
+    const short = b.cash - me.cash;
+    head.append(name, el('span', null, short <= 0 ? `필요 현금 ${won(b.cash)} · 지금 가능` : `필요 현금 ${won(b.cash)} · ${won(short)} 부족`));
+    const bar = el('div', 'mt-re-bar'), fill = el('i'), now = el('u');
+    fill.style.width = `${b.cash / top * 100}%`;
+    fill.style.background = short <= 0 ? dash.colors[2] : dash.colors[0];
+    now.style.left = `${me.cash / top * 100}%`;
+    bar.append(fill, now);
+    const share = b.monthly / (me.income / 12) * 100;
+    const soon = /예정/.test(b.l.status) ? '(1월 출시 예정)' : '';
+    const reg = (rows('re_regions') || []).find((g) => g.id === r.region);
+    const permit = r.type === 'apt' && reg && reg.regulated ? ' · 토지거래허가, 2년 실거주' : '';
+    row.append(head, bar, el('span', 'mt-re-src', `${b.l.name}${soon} ${won(b.loan)} · 월 ${fmt(b.monthly, 0)}만원(세전 월소득의 ${fmt(share, 0)}%)${permit}`));
+    const src = srcLine(r);
+    src.prepend(`${r.basis} · `);
+    row.append(src);
+    return row;
+  }));
+});
+dash.draw('re-types', (box) => {
+  if (emptyBox(box, 're_types')) return;
+  box.replaceChildren(...rows('re_types').map((r) => {
+    const card = el('article', 'mt-card mt-tech-card'), dl = el('dl', 'mt-re-dl');
+    card.id = `re-type-${r.id}`;
+    for (const [k, f] of [['장점', 'good'], ['주의', 'bad'], ['대출', 'loan'], ['취득세', 'tax']]) dl.append(el('dt', null, k), mark(el('dd', null, r[f]), 're_types', f, r.id));
+    card.append(mark(el('h3', 'mt-h3', r.name), 're_types', 'name', r.id), mark(el('p', 'mt-note', r.what), 're_types', 'what', r.id), dl, srcLine(r));
+    return card;
+  }));
+});
+dash.draw('re-loans', (box) => {
+  if (emptyBox(box, 're_loans')) return;
+  box.replaceChildren(...rows('re_loans').map((r) => {
+    const card = el('article', 'mt-card mt-tech-card'), head = el('div', 'mt-tech-head'), dl = el('dl', 'mt-re-dl');
+    card.id = `re-loan-${r.id}`;
+    head.append(mark(el('h3', 'mt-h3', r.name), 're_loans', 'name', r.id), mark(el('span', 'mt-tag', r.status), 're_loans', 'status', r.id));
+    for (const [k, f] of [['대상', 'target'], ['금리', 'rate']]) dl.append(el('dt', null, k), mark(el('dd', null, r[f]), 're_loans', f, r.id));
+    dl.append(el('dt', null, '한도'), el('dd', null, `${r.kind === '전세' ? '보증금' : '집값'}의 ${fmt(r.ltv * 100, 0)}%, 최대 ${won(r.cap)}`));
+    if (r.kind === '구입' && me.income) dl.append(el('dt', null, '내 소득 한도'), el('dd', null, won(Math.min(r.cap, incomeLimit(r)))));
+    card.append(head, el('p', 'mt-re-fit', me.income && me.birth ? eligible(r).text : '내 집 찾기에서 조건을 입력하면 자격을 확인합니다.'), dl, mark(el('p', 'mt-note', r.note), 're_loans', 'note', r.id), srcLine(r));
+    return card;
+  }));
+});
+dash.draw('re-rules', (ul) => {
+  if (emptyBox(ul, 're_rules')) return;
+  ul.replaceChildren(...rows('re_rules').map((r) => { const li = el('li'); li.append(mark(el('b', null, r.title), 're_rules', 'title', r.id), mark(el('span', null, r.text), 're_rules', 'text', r.id), srcLine(r)); return li; }));
+});
+dash.draw('re-experts', (box) => {
+  if (emptyBox(box, 're_experts')) return;
+  box.replaceChildren(...rows('re_experts').map((r) => {
+    const card = el('article', 'mt-card mt-tech-card');
+    card.id = `re-expert-${r.id}`;
+    card.append(mark(el('span', 'mt-tech-en', r.author), 're_experts', 'author', r.id), mark(el('h3', 'mt-h3', r.title), 're_experts', 'title', r.id), mark(el('p', 'mt-lede', r.text), 're_experts', 'text', r.id), srcLine(r));
+    return card;
+  }));
+});
+dash.draw('re-news', (box) => {
+  if (emptyBox(box, 're_news')) return;
+  box.replaceChildren(...box.dataset.topics.split(',').map((topic) => {
+    const items = rows('re_news').filter((r) => r.topic === topic);
+    if (!items.length) return null;
+    const card = el('article', 'mt-card mt-tech-card'), list = el('ol', 'mt-tech-list');
+    card.id = `re-news-${topic}`;
+    for (const n of items) {
+      const li = el('li'), safe = /^https?:\/\//.test(n.link || '');
+      const title = mark(el(safe ? 'a' : 'span', 'mt-tech-title', n.title), 're_news', 'title', n.id);
+      if (safe) Object.assign(title, {href: n.link, target: '_blank', rel: 'noopener noreferrer'});
+      li.append(title, el('span', 'mt-news-meta', [n.source, n.published.slice(5).replace('-', '/')].join(' · ')));
+      list.append(li);
+    }
+    card.append(el('h3', 'mt-h3', items[0].topic_label), list);
+    return card;
+  }).filter(Boolean));
+});
+let pickedTile = 'geumcheon';
+dash.draw('re-tiles', (box) => {
+  if (emptyBox(box, 're_regions')) return;
+  const data = rows('re_regions'), grid = el('div', 'mt-re-grid');
+  for (const r of [...data].sort((a, b) => a.row - b.row || a.col - b.col)) {
+    const b = el('button', 'mt-re-tile');
+    b.type = 'button';
+    b.style.gridArea = `${r.row + 1} / ${r.col + 1}`;
+    b.dataset.free = String(!r.regulated);
+    b.setAttribute('aria-pressed', String(r.id === pickedTile));
+    if (r.chg) b.style.background = `color-mix(in srgb, ${dash.colors[r.chg > 0 ? 1 : 0]} ${Math.round(15 + Math.min(Math.abs(r.chg) / 0.5, 1) * 50)}%, transparent)`;
+    b.append(el('span', null, r.name), el('span', null, r.chg == null ? '—' : `${r.chg > 0 ? '+' : ''}${fmt(r.chg)}`));
+    b.onclick = () => { pickedTile = r.id; dash.draw('re-tiles'); };
+    grid.append(b);
+  }
+  const p = data.find((r) => r.id === pickedTile) || data[0], info = el('div');
+  info.setAttribute('role', 'status');
+  info.append(el('p', 'mt-re-fit', `${p.name}: ${p.chg == null ? '확인된 주간 수치 없음' : `${p.chg > 0 ? '+' : ''}${fmt(p.chg)}%`} · ${p.regulated ? '규제지역' : '비규제지역'}`));
+  if (p.source) info.append(srcLine(p));
+  box.replaceChildren(grid, info);
+});
+dash.draw('re-vol', (box) => {
+  const data = rows('re_series');
+  if (!data) { box.replaceChildren(); box.textContent = stateWord('re_series'); return; }
+  const pts = data.filter((r) => r.key === 'vol');
+  chart(box, {domain: pts.map((r) => r.period), digits: 0, unit: '건', label: '서울 아파트 월별 매매 거래량', xFormat: (d) => `${+d.slice(5, 7)}월`,
+    series: [{name: '거래량', color: dash.colors[0], dots: true, pts: pts.map((r) => ({x: r.period, y: r.value}))}]});
+});
+dash.draw('re-bis', (box) => {
+  const data = rows('re_series');
+  if (!data) { box.replaceChildren(); box.textContent = stateWord('re_series'); return; }
+  const pts = (key) => data.filter((r) => r.key === key).map((r) => ({x: r.period, y: r.value}));
+  chart(box, {domain: pts('bis_nominal').map((p) => p.x), digits: 0, label: '전국 주택가격지수, 명목과 실질', xFormat: (d) => `${d.slice(2, 4)}.${+d.slice(5, 7)}`,
+    series: [{name: '명목', color: dash.colors[0], pts: pts('bis_nominal')}, {name: '실질(물가 반영)', color: dash.colors[1], dash: 1, pts: pts('bis_real')}]});
+});
+const RE_PERSONAL = ['re-verdict', 're-scen-head', 're-scen', 're-ladder', 're-loans'];
+const reForms = () => [...document.querySelectorAll('#re-form')];
+const readForm = (form) => { for (const k of ['income', 'cash', 'saving', 'birth']) { const v = form.elements[k]?.value; me[k] = v === '' || v == null ? null : Number(v); } };
+reForms().forEach((form) => {
+  form.addEventListener('input', () => {
+    me.edited = true;
+    readForm(form);
+    document.querySelectorAll('#re-saved, #re-unsaved').forEach((p) => { p.hidden = true; });
+    RE_PERSONAL.forEach((name) => dash.draw(name));
+  });
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    readForm(form);
+    const {income, cash, saving, birth} = me;
+    let ok = true;
+    try {
+      const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+      await db.doc(`data/users/${await user.id()}/realestate/profile/main`).set({income, cash, saving, birth});
+    } catch { ok = false; }
+    document.querySelectorAll('#re-saved').forEach((p) => { p.hidden = !ok; });
+    document.querySelectorAll('#re-unsaved').forEach((p) => { p.hidden = ok; });
+  });
+});
+dash.onData(() => {  // runs before the drawings: take the saved row unless the reader is typing
+  if (me.edited) return;
+  const saved = (rows('re_profile') || []).find((r) => r.id === 'main');
+  if (!saved) return;
+  const before = JSON.stringify(me);
+  for (const k of ['income', 'cash', 'saving', 'birth']) {
+    me[k] = saved[k] == null ? null : Number(saved[k]);
+    reForms().forEach((form) => { if (form.elements[k]) form.elements[k].value = me[k] ?? ''; });
+  }
+  if (JSON.stringify(me) !== before) RE_PERSONAL.forEach((name) => dash.draw(name));
+});
+const showPane = (id) => {
+  document.querySelectorAll('[data-re-tab]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.reTab === id)));
+  document.querySelectorAll('.mt-re-pane').forEach((sec) => { sec.hidden = sec.id !== id; });
+};
+document.querySelectorAll('[data-re-tab]').forEach((b) => b.addEventListener('click', () => { showPane(b.dataset.reTab); dash.setLink(b.dataset.reTab); }));
+
+// ---- pages: 요약 리포트 / 대시보드 / 테크 트렌드 / 지정학 / 수도권 부동산 ------------------------------
 const showPage = (name, link = true) => {
   document.querySelectorAll('[data-page]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.page === name)));
   document.querySelectorAll('.mt-page').forEach((sec) => { sec.hidden = sec.id !== name; });
@@ -315,16 +581,20 @@ document.querySelectorAll('[data-page]').forEach((btn) => btn.addEventListener('
   const target = hash && document.getElementById(hash);
   const page = target && target.closest('.mt-page');
   if (page && page.id !== 'report') showPage(page.id, false);
+  const pane = target && target.closest('.mt-re-pane');
+  if (pane) showPane(pane.id);
 }
-let printOpen = null;
+let printOpen = null, panesOpen = [];
 window.addEventListener('beforeprint', () => {
   if (printOpen) return;
   printOpen = [...document.querySelectorAll('.mt-page')].filter((sec) => !sec.hidden).map((sec) => sec.id);
-  document.querySelectorAll('.mt-page').forEach((sec) => { sec.hidden = false; });
+  panesOpen = [...document.querySelectorAll('.mt-re-pane')].filter((sec) => !sec.hidden).map((sec) => sec.id);
+  document.querySelectorAll('.mt-page, .mt-re-pane').forEach((sec) => { sec.hidden = false; });
 });
 window.addEventListener('afterprint', () => {
   if (!printOpen) return;
   document.querySelectorAll('.mt-page').forEach((sec) => { sec.hidden = !printOpen.includes(sec.id); });
+  document.querySelectorAll('.mt-re-pane').forEach((sec) => { sec.hidden = !panesOpen.includes(sec.id); });
   printOpen = null;
 });
 
