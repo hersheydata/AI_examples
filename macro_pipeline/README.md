@@ -44,11 +44,12 @@ python -m macro_pipeline.dashboard_export --article-only
 ```
 
 - `dashboard/` (`index.html`, `style.css`, `app.js`): Claude 아티팩트 "Daily Macro Tracker"의
-  화면 파일. "요약 리포트"(기본으로 열림), "대시보드", "테크 트렌드", "지정학·국제관계", "수도권 부동산" 다섯 탭으로 나뉜다.
-  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 30개 데이터셋
+  화면 파일. "요약 리포트"(기본으로 열림), "대시보드", "테크 트렌드", "지정학·국제관계", "디지털 자산", "수도권 부동산" 여섯 탭으로 나뉜다.
+  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 37개 데이터셋
   (`meta, kpis, macro, policy, futures, curve, history, news, brief, article, weekly, weekly_moves, tech_schema, tech_news,
   tech_takeaways, geo_schema, geo_news, geo_takeaways, re_article, re_kpis, re_regions, re_prices, re_types, re_loans,
-  re_rules, re_experts, re_couple_loans, re_couple_homes, re_series, re_news`)이 나눠 읽는다.
+  re_rules, re_experts, re_couple_loans, re_couple_homes, re_series, re_news,
+  da_schema, da_brief, da_kpis, da_prices, da_cells, da_outlook, da_news`)이 나눠 읽는다.
 - `data/brief/<날짜>.json`: 주요 뉴스 요약. 키는 `top, price, employment, fx, rates, oil, gold`,
   값은 불릿 문자열 목록. 수집된 헤드라인을 읽고 Claude가 작성한다.
 - `data/article/<날짜>.json`: "요약 리포트" 탭의 서술형 글.
@@ -77,6 +78,13 @@ python -m macro_pipeline.dashboard_export --article-only
   모든 행에 `source`·`link`·`as_of`가 필요하며 `--check` 로 검사한다. 가격과 한도 단위는 만원.
 - 부동산 탭의 개인 조건(소득, 현금 등)은 화면에서 입력하고 아티팩트의 사용자별 저장소(`re_profile`)에만 저장한다.
   이 저장소는 공개이므로 데이터 파일, 글, 커밋에 개인 수치를 적지 않는다. 로컬 서버에서는 저장되지 않는다.
+- `data/digital/<날짜>.json`: "디지털 자산" 탭. `python -m macro_pipeline.digital_assets` 가 만든다(daily 작업에 포함).
+  구조는 나라 × 주제 격자다. 나라는 `COUNTRIES`(미국·싱가포르 = 필수, 태국·인도네시아·베트남·말레이시아·필리핀 = 동남아 주요국,
+  나머지 아세안 = 관찰 한 줄), 주제는 `THEMES`(규제·라이선스, 스테이블코인·결제, 토큰화·CBDC, 투자상품·시장) 네 가지.
+  나라를 늘리려면 `COUNTRIES`·`DISPLAY_ORDER` 에 한 줄씩 추가하고 `cells` 4행, `outlook` 1행을 쓰면 된다(화면·API 수정 불필요).
+  자동: 가격(Yahoo: BTC·ETH·COIN·CRCL, 1년 일별 값은 `history` 에 합류)과 나라별 뉴스(Google News, 14일). 사람이 읽고 채우는 부분:
+  `brief`(결론), `kpis`(시장 규모), `cells`(격자, `stage` = live·pilot·draft·blocked·unknown), `outlook`(한 줄 판단·다음 볼 것),
+  뉴스의 `title_ko`. 직전 파일에서 이어받고, 출처·링크·기준일이 없으면 `--check` 가 잡는다. 확인하지 못한 칸은 `unknown` 으로 둔다.
 - `design_system/`: 대시보드 UI의 디자인 시스템 원본 (`tokens.json`, `components/bundle.css`,
   컴포넌트별 `preview.html` = 스토리, `README.md` = 가이드). 아티팩트
   "Macro Tracker Design System"에 같은 파일이 게시돼 있다.
@@ -97,12 +105,12 @@ python -m macro_pipeline.backend --offline       # 네트워크 없이 캐시로
 | `GET /dashboard/` | 대시보드 (아티팩트와 같은 `dashboard/` 파일 + 로컬용 `dash` 셤) |
 | `GET /api/health` | 네트워크 모드, HTTP 캐시 현황, 최신 스냅샷·대시보드 기준일 |
 | `GET /api/dashboard[/{dataset}]` | `dashboard.json` 전체 또는 데이터셋 하나 |
-| `GET /api/{snapshots,briefs,articles,weekly,tech,geo}[/latest\|/{날짜}]` | 날짜별 파일 |
+| `GET /api/{snapshots,briefs,articles,weekly,tech,geo,realestate,digital}[/latest\|/{날짜}]` | 날짜별 파일 |
 | `PUT /api/{briefs,articles,weekly}/{날짜}` | 요약·서술형·위클리 글 저장 (스키마 검증, weekly 는 그 주 월요일 날짜) |
 | `PUT /api/{tech,geo}/{날짜}/takeaways` | 카드별 핵심 요약 3줄 저장 (카드 id·3줄 이하 검증) |
 | `GET /api/reports/weekly[/{날짜}?format=md\|html]` | 주간 리포트 |
 | `GET /api/stream` | 실시간 스트림(SSE). `dashboard.json`이 바뀌면 `update` 이벤트 → 대시보드가 자동으로 다시 그림 |
-| `POST /api/jobs/{collect,tech,geo,dashboard,report,daily}` | 파이프라인 실행 (`daily` = collect→tech→geo→dashboard, `live-markets`·`live-news`·`live-macro` = 소스 묶음별 부분 갱신), `GET /api/jobs/{id}`로 로그 확인 |
+| `POST /api/jobs/{collect,tech,geo,realestate,digital,dashboard,report,daily}` | 파이프라인 실행 (`daily` = collect→tech→geo→realestate→digital→dashboard, `live-markets`·`live-news`·`live-macro` = 소스 묶음별 부분 갱신), `GET /api/jobs/{id}`로 로그 확인 |
 
 - **HTTP 캐시와 오프라인 모드** (`net.py`): 모든 외부 요청 응답을 `data/cache/http/`에 저장한다.
   `MACRO_NET_MODE=online`(기본)은 실패 시 마지막 캐시로 대체, `offline`은 캐시만 사용, `refresh`는 캐시 대체 없음.
@@ -146,6 +154,7 @@ Claude Code 예약 작업 "Daily Macro Dashboard"가 매일 06:47 KST에 이 저
    요약 리포트(`data/article`) 작성 -> `tech_news` 후 한국어 제목·카드별 핵심 요약 3줄 채우기 ->
    `geopolitics` 후 지역 카드별 핵심 요약 3줄 채우기 ->
    `realestate` 후 바뀐 수치·대출 조건 갱신, `realestate --check` ->
+   `digital_assets` 후 뉴스 제목 번역·바뀐 제도 갱신, `digital_assets --check` ->
    `dashboard_export --article-only` ->
    대시보드 아티팩트의 데이터 파일 교체 -> 이 브랜치에 커밋·푸시
 2. 월요일: 끝난 주의 위클리 요약(`data/weekly/<지난주 월요일>.json`) 작성. 이어서 웹 검색으로 코멘터리(한국 PPI 등 API 미제공 지표, 최신 발표치, 주간 일정

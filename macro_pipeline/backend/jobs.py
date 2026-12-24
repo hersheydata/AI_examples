@@ -15,7 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime
 from zoneinfo import ZoneInfo
 
-from .. import collect, config, dashboard_export, geopolitics, net, realestate, report, tech_news
+from .. import collect, config, dashboard_export, digital_assets, geopolitics, net, realestate, report, tech_news
 from .schemas import JobRequest
 
 KST = ZoneInfo(config.TIMEZONE)
@@ -56,6 +56,13 @@ def step_realestate(day: date, req: JobRequest, log) -> None:
         log(f"  WARN {err}")
 
 
+def step_digital(day: date, req: JobRequest, log) -> None:
+    path, out = digital_assets.run(day)
+    log(f"digital: {path.name} ({len(out['news'])} stories, {len(out['prices'])} prices)")
+    for err in out["errors"] + digital_assets.check(out):
+        log(f"  WARN {err}")
+
+
 def step_dashboard(day: date, req: JobRequest, log) -> None:
     out, data = dashboard_export.run(day, article_only=req.article_only)
     log("dashboard: " + ", ".join(f"{k}={len(v)}" for k, v in data.items()))
@@ -93,12 +100,13 @@ PIPELINES = {
     "tech": [step_tech],
     "geo": [step_geo],
     "realestate": [step_realestate],
+    "digital": [step_digital],
     "dashboard": [step_dashboard],
     "report": [step_report],
-    "daily": [step_collect, step_tech, step_geo, step_realestate, step_dashboard],
+    "daily": [step_collect, step_tech, step_geo, step_realestate, step_digital, step_dashboard],
     # live tiers (backend.scheduler): partial snapshot refresh, then dashboard rebuild
     "live-markets": [_live(TIERS["markets"], "markets"), step_dashboard],
-    "live-news": [_live(TIERS["news"], "news"), step_tech, step_geo, step_realestate, step_dashboard_light],
+    "live-news": [_live(TIERS["news"], "news"), step_tech, step_geo, step_realestate, step_digital, step_dashboard_light],
     "live-macro": [_live(TIERS["macro"], "macro"), step_dashboard_light],
 }
 

@@ -9,6 +9,7 @@
       <button type="button" role="tab" data-page="dashboard" aria-selected="false">대시보드</button>
       <button type="button" role="tab" data-page="tech" aria-selected="false">테크 트렌드</button>
       <button type="button" role="tab" data-page="geo" aria-selected="false">지정학·국제관계</button>
+      <button type="button" role="tab" data-page="digital" aria-selected="false">디지털 자산</button>
       <button type="button" role="tab" data-page="realestate" aria-selected="false">수도권 부동산</button>
     </nav>
   </header>
@@ -207,6 +208,43 @@
         <tbody data-draw="geo-schema-rows"></tbody>
       </table></div>
     </details>
+  </section>
+  <section class="mt-page mt-da" id="digital" aria-label="디지털 자산" hidden>
+    <div class="mt-head" id="da-brief">
+      <p class="mt-eyebrow">디지털 자산 트렌드 · 미국·싱가포르·동남아시아 · <span data-draw="txt" data-source="da_brief" data-field="as_of" data-row="0">—</span></p>
+      <h2 class="mt-art-title" id="da-title" data-draw="txt" data-source="da_brief" data-field="text" data-where="id=title">—</h2>
+      <ul class="mt-brief-top" data-draw="da-points" data-source="da_brief"></ul>
+    </div>
+
+    <div class="mt-section">
+      <h2 class="mt-h2" id="da-market-h">시장</h2>
+      <div class="mt-kpis" data-draw="da-prices" data-source="da_prices history"></div>
+      <div class="mt-kpis" data-draw="da-kpis" data-source="da_kpis"></div>
+      <figure class="mt-card mt-fig" id="da-rebase"><figcaption class="mt-h3">비트코인·이더리움·금, 1년 전 = 100</figcaption><div class="mt-chart" data-draw="da-rebase" data-source="da_rebased"></div></figure>
+      <p class="mt-note">가격 타일의 증감은 전일 대비이고 선은 최근 60개 종가입니다. 비트코인·이더리움은 주말에도 거래되며, 오늘 값은 장중 가격입니다.</p>
+    </div>
+
+    <div class="mt-section">
+      <h2 class="mt-h2" id="da-grid-h">나라별 제도, 한눈에 보기</h2>
+      <div class="mt-scroll"><table class="mt-table mt-da-grid" data-source="da_cells" data-row-key="country">
+        <thead data-draw="da-grid-head"></thead>
+        <tbody data-draw="da-grid"></tbody>
+      </table></div>
+      <p class="mt-note">시행 = 규칙이나 상품이 확정됐거나 이미 작동, 시험 = 시범사업·샌드박스, 논의 = 법안·의견수렴 단계, 미확인 = 믿을 만한 자료를 찾지 못한 칸입니다.</p>
+    </div>
+
+    <div class="mt-section">
+      <h2 class="mt-h2" id="da-country-h">나라별 자세히</h2>
+      <div class="mt-seg" role="group" aria-label="권역 선택">
+        <button type="button" data-da-group="all" aria-pressed="true">전체</button>
+        <button type="button" data-da-group="us" aria-pressed="false">미국</button>
+        <button type="button" data-da-group="sg" aria-pressed="false">싱가포르</button>
+        <button type="button" data-da-group="sea" aria-pressed="false">동남아시아</button>
+      </div>
+      <p class="mt-note mt-fresh" data-draw="fresh" data-source="da_news"></p>
+      <div class="mt-tech-grid" id="da-cards" data-draw="da-cards" data-source="da_schema da_outlook da_cells da_news"></div>
+      <p class="mt-note">제도 설명은 Claude가 공개 자료와 보도를 정리한 것입니다. 기준일은 자료 날짜이고, 자료에 날짜가 없으면 확인한 날입니다. 뉴스는 Google News에서 최근 14일 보도량이 많은 순서로 자동 수집합니다. 투자 권유가 아닙니다.</p>
+    </div>
   </section>
   <section class="mt-page mt-re" id="realestate" aria-label="수도권 부동산" hidden>
     <div class="mt-seg" role="tablist" aria-label="수도권 부동산 보기">
