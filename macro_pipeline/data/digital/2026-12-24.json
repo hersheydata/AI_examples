@@ -1,0 +1,1123 @@
+{
+ "as_of": "2026-12-24",
+ "fetched_at": "2026-12-24T14:25:42+09:00",
+ "errors": [],
+ "schema": [
+  {
+   "id": "kr",
+   "type": "country",
+   "order": 1,
+   "name_ko": "한국",
+   "name_en": "South Korea",
+   "group": "home",
+   "group_label": "국내",
+   "scope": "금융위원회, 한국은행"
+  },
+  {
+   "id": "us",
+   "type": "country",
+   "order": 2,
+   "name_ko": "미국",
+   "name_en": "United States",
+   "group": "core",
+   "group_label": "필수",
+   "scope": "SEC, CFTC, OCC, 연준"
+  },
+  {
+   "id": "sg",
+   "type": "country",
+   "order": 3,
+   "name_ko": "싱가포르",
+   "name_en": "Singapore",
+   "group": "core",
+   "group_label": "필수",
+   "scope": "MAS(통화청)"
+  },
+  {
+   "id": "th",
+   "type": "country",
+   "order": 4,
+   "name_ko": "태국",
+   "name_en": "Thailand",
+   "group": "sea",
+   "group_label": "동남아 주요국",
+   "scope": "SEC, 태국중앙은행"
+  },
+  {
+   "id": "id",
+   "type": "country",
+   "order": 5,
+   "name_ko": "인도네시아",
+   "name_en": "Indonesia",
+   "group": "sea",
+   "group_label": "동남아 주요국",
+   "scope": "OJK(금융감독청), 인도네시아은행"
+  },
+  {
+   "id": "vn",
+   "type": "country",
+   "order": 6,
+   "name_ko": "베트남",
+   "name_en": "Vietnam",
+   "group": "sea",
+   "group_label": "동남아 주요국",
+   "scope": "재무부, 국가증권위원회(SSC)"
+  },
+  {
+   "id": "my",
+   "type": "country",
+   "order": 7,
+   "name_ko": "말레이시아",
+   "name_en": "Malaysia",
+   "group": "sea",
+   "group_label": "동남아 주요국",
+   "scope": "증권위원회(SC), 네가라은행(BNM)"
+  },
+  {
+   "id": "ph",
+   "type": "country",
+   "order": 8,
+   "name_ko": "필리핀",
+   "name_en": "Philippines",
+   "group": "sea",
+   "group_label": "동남아 주요국",
+   "scope": "SEC, 필리핀중앙은행(BSP)"
+  },
+  {
+   "id": "asean",
+   "type": "country",
+   "order": 9,
+   "name_ko": "기타 아세안",
+   "name_en": "Other ASEAN",
+   "group": "watch",
+   "group_label": "관찰",
+   "scope": "캄보디아·라오스·미얀마·브루나이·동티모르"
+  },
+  {
+   "id": "rules",
+   "type": "theme",
+   "order": 1,
+   "name_ko": "규제·라이선스",
+   "scope": "거래소와 사업자에게 적용되는 법이 있는가, 누가 허가하는가"
+  },
+  {
+   "id": "stable",
+   "type": "theme",
+   "order": 2,
+   "name_ko": "스테이블코인·결제",
+   "scope": "법정화폐 연동 코인을 발행하고 결제에 쓸 수 있는가"
+  },
+  {
+   "id": "token",
+   "type": "theme",
+   "order": 3,
+   "name_ko": "토큰화·CBDC",
+   "scope": "채권·예금·펀드의 토큰화와 중앙은행 디지털화폐가 어디까지 왔는가"
+  },
+  {
+   "id": "invest",
+   "type": "theme",
+   "order": 4,
+   "name_ko": "투자상품·시장",
+   "scope": "ETF, 선물, 거래소를 통해 누가 어떻게 투자하는가"
+  }
+ ],
+ "brief": [
+  {
+   "id": "title",
+   "kind": "title",
+   "text": "가격은 1년 전의 절반 수준, 제도 정비는 계속됩니다",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "p1",
+   "kind": "point",
+   "text": "한국: 토큰증권법이 내년 2월 4일 시행됩니다. 원화 스테이블코인을 담은 디지털자산기본법은 내년 입법이 목표이고, 코인 과세는 2029년으로 미뤄졌습니다.",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "p2",
+   "kind": "point",
+   "text": "미국: 스테이블코인 규칙이 1월 18일 발효됩니다. 시장구조법은 상원에서 막혀 SEC와 CFTC가 규칙을 만듭니다.",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "p3",
+   "kind": "point",
+   "text": "싱가포르: 개인 투자보다 기관용 토큰화에 집중합니다. 11월에 1억 달러 규모의 토큰화 채권을 중앙은행 디지털화폐로 결제했습니다.",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "p4",
+   "kind": "point",
+   "text": "동남아: 말레이시아가 비트코인 ETF를 상장했고, 태국은 ETF를 허용하면서 스테이블코인 이체 한도를 추진합니다. 베트남은 첫 거래소 허가를 기다립니다.",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "p5",
+   "kind": "point",
+   "text": "공통 흐름은 자국 통화 스테이블코인과 토큰화 채권·예금입니다. 달러 코인 확산에 각국이 자국 통화로 대응하는 것으로 읽힙니다(필자 해석).",
+   "as_of": "2026-12-23"
+  }
+ ],
+ "kpis": [
+  {
+   "id": "stable_cap",
+   "label": "스테이블코인 시가총액",
+   "value": 2776,
+   "digits": 0,
+   "unit": "억 달러",
+   "note": "5월 고점 3,138억 달러보다 감소",
+   "source": "Au79 Macro(DefiLlama 인용)",
+   "link": "https://martyau79.substack.com/p/21dec2026-crypto-and-macro-liquidity",
+   "as_of": "2026-12-21"
+  },
+  {
+   "id": "etf_flow",
+   "label": "미국 비트코인 ETF 주간 순유입",
+   "value": -9.02,
+   "digits": 2,
+   "unit": "억 달러",
+   "note": "Farside 집계, 12월 18일로 끝난 주",
+   "source": "CoinCentral",
+   "link": "https://coincentral.com/bitcoin-btc-price-rebounds-above-45000-but-1-billion-in-etf-outflows-threatens-recovery/",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "rwa",
+   "label": "토큰화 실물자산",
+   "value": 417.7,
+   "digits": 1,
+   "unit": "억 달러",
+   "note": "스테이블코인 제외, 11월 초 394억 달러",
+   "source": "Crypto Times(RWA.xyz 인용)",
+   "link": "https://www.cryptotimes.io/insights/will-2027-be-the-year-of-real-world-assets-top-rwa-tokens-and-platforms-to-watch/",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "tbill",
+   "label": "그중 미국 국채 토큰",
+   "value": 153.7,
+   "digits": 1,
+   "unit": "억 달러",
+   "note": "30일 동안 약 11억 달러 증가",
+   "source": "Crypto Times(RWA.xyz 인용)",
+   "link": "https://www.cryptotimes.io/insights/will-2027-be-the-year-of-real-world-assets-top-rwa-tokens-and-platforms-to-watch/",
+   "as_of": "2026-12-18"
+  }
+ ],
+ "cells": [
+  {
+   "id": "kr/rules",
+   "country": "kr",
+   "theme": "rules",
+   "stage": "draft",
+   "short": "기본법 내년 입법 추진",
+   "text": "디지털자산기본법은 11월 26일 유동수 정무위원장이 대표 발의했고, 정부는 12월 22일 내년에 입법을 추진하겠다고 밝혔습니다. 거래소 대주주 지분을 원칙 20%로 묶는 조항이 쟁점입니다.",
+   "source": "뉴스1",
+   "link": "https://www.news1.kr/finance/general-finance/6394162",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "kr/stable",
+   "country": "kr",
+   "theme": "stable",
+   "stage": "draft",
+   "short": "은행 과반 컨소시엄안",
+   "text": "원화 코인은 아직 발행 근거 법이 없습니다. 정부안은 은행이 지분 과반을 가진 컨소시엄부터 허용합니다. 해외 송금과 무역 결제는 내년 하반기 외국환거래법 개정으로 제도화할 계획입니다.",
+   "source": "디지털애셋",
+   "link": "https://www.digitalasset.works/news/articleView.html?idxno=45106",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "kr/token",
+   "country": "kr",
+   "theme": "token",
+   "stage": "live",
+   "short": "토큰증권 내년 2월 시행",
+   "text": "토큰증권법은 올해 1월 국회를 통과해 2027년 2월 4일 시행됩니다. 세부 규정은 입법예고(11월 11일 마감)를 마쳤고, 개인의 장외 순매수 한도는 거래소별 연 1억원으로 제시됐습니다.",
+   "source": "법률신문",
+   "link": "https://www.lawtimes.co.kr/news/articleView.html?idxno=227713",
+   "as_of": "2026-11-11"
+  },
+  {
+   "id": "kr/invest",
+   "country": "kr",
+   "theme": "invest",
+   "stage": "blocked",
+   "short": "현물 ETF 아직 불가",
+   "text": "국내 현물 ETF 법안은 1년 넘게 국회에 묶여 있고, 상장사 등 법인의 투자 허용 지침도 늦어지고 있습니다. 코인 소득 과세는 2029년 1월로 2년 더 미뤄졌습니다(12월 2일 통과).",
+   "source": "와이드경제",
+   "link": "https://www.widedaily.com/news/articleView.html?idxno=306825",
+   "as_of": "2026-12-16"
+  },
+  {
+   "id": "us/rules",
+   "country": "us",
+   "theme": "rules",
+   "stage": "draft",
+   "short": "시장구조법 상원에서 부결",
+   "text": "시장구조법(CLARITY Act)은 9월 15일 상원 절차 표결에서 49 대 50으로 막혔습니다(60표 필요). 입법이 멈춰 SEC와 CFTC의 규칙 제정이 대신 중심이 됩니다.",
+   "source": "American Banker",
+   "link": "https://www.americanbanker.com/news/crypto-market-structure-bill-fails-in-senate-vote-49-50",
+   "as_of": "2026-09-15"
+  },
+  {
+   "id": "us/stable",
+   "country": "us",
+   "theme": "stable",
+   "stage": "live",
+   "short": "GENIUS법 내년 1월 시행",
+   "text": "OCC(10월)와 FDIC(12월 10일)가 최종 규칙을 확정했고 2027년 1월 18일 발효됩니다. 보유자에게 이자를 주는 것은 금지되고, 코인은 예금보험 대상이 아닙니다.",
+   "source": "FDIC",
+   "link": "https://www.fdic.gov/news/press-releases/2026/fdic-board-approves-final-rule-implementing-genius-act",
+   "as_of": "2026-12-10"
+  },
+  {
+   "id": "us/token",
+   "country": "us",
+   "theme": "token",
+   "stage": "pilot",
+   "short": "토큰화 주식 5년 특례",
+   "text": "SEC가 9월에 토큰화 주식 거래를 5년간 시험할 수 있는 예외를 열었고, 12월 3일 위원장이 정식 규칙을 만들겠다고 밝혔습니다.",
+   "source": "Paul Hastings",
+   "link": "https://www.paulhastings.com/thought-leadership/senate-committees-advance-sec-and-cftc-nominees-sec-chairman-signals-tokenized-securities-rulemaking",
+   "as_of": "2026-12-03"
+  },
+  {
+   "id": "us/invest",
+   "country": "us",
+   "theme": "invest",
+   "stage": "live",
+   "short": "현물 ETF에서 자금 유출",
+   "text": "비트코인 현물 ETF가 자리 잡았지만 최근 한 주에 약 9억 달러가 빠져나갔습니다. 반등이 기관 매수보다 공매도 청산에 기댄 것이라는 분석이 많습니다.",
+   "source": "CoinCentral",
+   "link": "https://coincentral.com/bitcoin-btc-price-rebounds-above-45000-but-1-billion-in-etf-outflows-threatens-recovery/",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "sg/rules",
+   "country": "sg",
+   "theme": "rules",
+   "stage": "live",
+   "short": "해외 영업까지 허가제",
+   "text": "국내 고객 대상 사업자는 결제서비스법으로, 해외 고객만 받는 싱가포르 법인도 2025년 6월 30일부터 별도 허가가 필요합니다. 해외용 허가는 예외적으로만 나옵니다.",
+   "source": "private.law wiki",
+   "link": "https://wiki.private.law/en/singapore-dtsp",
+   "as_of": "2026-08-03"
+  },
+  {
+   "id": "sg/stable",
+   "country": "sg",
+   "theme": "stable",
+   "stage": "draft",
+   "short": "스테이블코인법 의견수렴 끝",
+   "text": "싱가포르달러와 G10 통화 연동 코인의 발행 허가제, 해외 코인 인정 제도, 이자 지급 금지를 담은 개정안의 의견수렴이 10월 16일 끝났습니다. 최종 법안은 아직 확인되지 않았습니다.",
+   "source": "Lumx",
+   "link": "https://lumx.io/blog-posts/stablecoin-regulation-singapore-mas",
+   "as_of": "2026-10-16"
+  },
+  {
+   "id": "sg/token",
+   "country": "sg",
+   "theme": "token",
+   "stage": "pilot",
+   "short": "1억 달러 토큰화 채권",
+   "text": "11월에 통화청 채권(MAS Bills) 1억 달러어치를 토큰으로 발행하고 도매용 중앙은행 디지털화폐로 결제했습니다. 외국 국채와 MMF 토큰화도 다음 후보입니다.",
+   "source": "싱가포르 통화청(MAS)",
+   "link": "https://www.mas.gov.sg/news/speeches/2026/keynote-address-by-md-at-the-singapore-fintech-festival-2026",
+   "as_of": "2026-11-19"
+  },
+  {
+   "id": "sg/invest",
+   "country": "sg",
+   "theme": "invest",
+   "stage": "live",
+   "short": "SGX 무기한 선물, 기관용",
+   "text": "싱가포르거래소의 비트코인·이더리움 무기한 선물은 전문·기관 투자자만 거래합니다. 9월에 미국 기관에도 열렸고, 8월까지 누적 거래액은 약 58억 달러입니다.",
+   "source": "crypto.news",
+   "link": "https://crypto.news/cftc-clears-singapore-exchange-crypto-perpetual-futures-for-us-institutional-access/",
+   "as_of": "2026-09-10"
+  },
+  {
+   "id": "th/rules",
+   "country": "th",
+   "theme": "rules",
+   "stage": "live",
+   "short": "SEC 허가제",
+   "text": "디지털자산 사업자는 태국 SEC의 허가를 받습니다. 바트 연동 코인은 중앙은행 소관입니다. 비공식 정리 자료 기준이라 원문 확인이 필요합니다.",
+   "source": "achivx.org",
+   "link": "https://achivx.org/regulation/thailand/",
+   "as_of": "2026-11-01"
+  },
+  {
+   "id": "th/stable",
+   "country": "th",
+   "theme": "stable",
+   "stage": "draft",
+   "short": "하루 이체 한도 추진",
+   "text": "1인당 사업자별로 하루 500만 바트까지만 스테이블코인을 옮기게 하는 안을 의견수렴했습니다. USDT 같은 외화 코인도 포함되며, 아직 확정되지 않았습니다.",
+   "source": "MediaNama",
+   "link": "https://world.medianama.com/thailand-proposes-daily-limits-on-stablecoin-transfers-and-tighter-rules-for-crypto-exchanges/",
+   "as_of": "2026-11-26"
+  },
+  {
+   "id": "th/token",
+   "country": "th",
+   "theme": "token",
+   "stage": "pilot",
+   "short": "중앙은행과 샌드박스",
+   "text": "SEC와 중앙은행이 토큰화 샌드박스를 운영하며, 디지털 증권·바트 코인·전자화폐를 하나의 결제망으로 잇는 구상을 밝혔습니다(5월 기준).",
+   "source": "서울경제(영문판)",
+   "link": "https://en.sedaily.com/finance/2026/05/20/thailand-maps-out-on-chain-finance-blueprint-with-etfs-and",
+   "as_of": "2026-05-20"
+  },
+  {
+   "id": "th/invest",
+   "country": "th",
+   "theme": "invest",
+   "stage": "live",
+   "short": "ETF 허용, 상장은 아직",
+   "text": "10월 16일부터 비트코인·이더리움 ETF를 증권거래소에 상장할 수 있습니다. 다만 규칙 시행 무렵까지 정식 신청은 없었습니다.",
+   "source": "Crypto Briefing",
+   "link": "https://cryptobriefing.com/thailand-sec-crypto-etf-interest-no-applications/",
+   "as_of": "2026-10-16"
+  },
+  {
+   "id": "id/rules",
+   "country": "id",
+   "theme": "rules",
+   "stage": "live",
+   "short": "OJK 감독, 121개 과제",
+   "text": "감독권이 2025년 1월 상품선물감독청에서 금융감독청(OJK)으로 넘어왔고, 12월 11일 2027~2031년 로드맵(121개 실행 과제)이 나왔습니다.",
+   "source": "Asia Daily",
+   "link": "https://asiadaily.org/news/22746/",
+   "as_of": "2026-12-11"
+  },
+  {
+   "id": "id/stable",
+   "country": "id",
+   "theme": "stable",
+   "stage": "pilot",
+   "short": "루피아 코인 시험 중",
+   "text": "루피아 연동 코인 IDRP가 OJK 샌드박스에 들어갔고, 2027년 1분기 출시가 목표입니다. 법정통화로는 쓸 수 없습니다.",
+   "source": "Jakarta Post",
+   "link": "http://www.thejakartapost.com/business/2026/12/18/in-change-of-tune-govt-warms-to-wider-use-of-crypto-transactions",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "id/token",
+   "country": "id",
+   "theme": "token",
+   "stage": "draft",
+   "short": "금·수쿠크 토큰화 규칙",
+   "text": "금, 수쿠크(이슬람 채권), 부동산 토큰화 규칙을 12월 목표로 준비한다고 밝혔습니다. 실제로 나왔는지는 확인되지 않았습니다.",
+   "source": "Jakarta Post",
+   "link": "http://www.thejakartapost.com/business/2026/12/18/in-change-of-tune-govt-warms-to-wider-use-of-crypto-transactions",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "id/invest",
+   "country": "id",
+   "theme": "invest",
+   "stage": "live",
+   "short": "계좌 2,369만, 거래는 감소",
+   "text": "10월 기준 계좌가 1년 새 24% 늘어 2,369만 개입니다. 반면 1~10월 거래액은 251조 루피아로 39% 줄었습니다.",
+   "source": "Media Indonesia",
+   "link": "https://mediaindonesia.com/ekonomi/970082/jumlah-investor-kripto-tembus-2369-juta-di-akhir-2026",
+   "as_of": "2026-10-31"
+  },
+  {
+   "id": "vn/rules",
+   "country": "vn",
+   "theme": "rules",
+   "stage": "pilot",
+   "short": "보고 의무 시행, 허가 0곳",
+   "text": "5년 시범사업 아래 12월 18일부터 공시·보고 규칙(Circular 165)이 시행됐습니다. 5개사가 1차 심사를 통과했지만 허가받은 거래소는 확인되지 않습니다.",
+   "source": "Blockchain Reporter",
+   "link": "https://blockchainreporter.net/vietnam-crypto-reporting-rules-dec-18/",
+   "as_of": "2026-12-18"
+  },
+  {
+   "id": "vn/stable",
+   "country": "vn",
+   "theme": "stable",
+   "stage": "unknown",
+   "short": "확인된 제도 없음",
+   "text": "시범사업 규정에서 스테이블코인 결제 제도는 찾지 못했습니다. 확인되면 채웁니다.",
+   "source": null,
+   "link": null,
+   "as_of": null
+  },
+  {
+   "id": "vn/token",
+   "country": "vn",
+   "theme": "token",
+   "stage": "unknown",
+   "short": "확인된 제도 없음",
+   "text": "감독기관이 실물자산 토큰화 교육을 진행했다는 보도만 있고, 별도 제도는 찾지 못했습니다.",
+   "source": null,
+   "link": null,
+   "as_of": null
+  },
+  {
+   "id": "vn/invest",
+   "country": "vn",
+   "theme": "invest",
+   "stage": "draft",
+   "short": "은행계 5곳 허가 경쟁",
+   "text": "테크콤뱅크, VP뱅크, LP뱅크, VIX증권, 선그룹 계열이 첫 거래소 허가를 두고 경쟁합니다. 자본금 요건은 10조 동(약 4억 달러)입니다.",
+   "source": "CoinReporter",
+   "link": "https://www.coinreporter.io/2026/11/vietnam-crypto-exchange-race-five-firms-first-licence/",
+   "as_of": "2026-11-01"
+  },
+  {
+   "id": "my/rules",
+   "country": "my",
+   "theme": "rules",
+   "stage": "live",
+   "short": "증권위 등록제",
+   "text": "증권위원회(SC)에 등록한 거래소만 영업합니다. 등록 거래소의 2025년 거래액은 171억 링깃으로 23% 늘었습니다.",
+   "source": "Free Malaysia Today",
+   "link": "https://www.freemalaysiatoday.com/category/opinion/2026/10/05/bursa-once-said-no-to-crypto-lidac26-showed-how-far-malaysia-has-come-since",
+   "as_of": "2026-10-05"
+  },
+  {
+   "id": "my/stable",
+   "country": "my",
+   "theme": "stable",
+   "stage": "draft",
+   "short": "링깃 코인 규제안 의견수렴",
+   "text": "네가라은행이 12월 1일 링깃 연동 코인 규제 방향을 담은 토론 문서를 냈습니다. 도매용부터 시작하는 안이며, 의견은 2027년 3월 14일까지 받습니다.",
+   "source": "네가라은행(BNM)",
+   "link": "https://www.bnm.gov.my/news-publications/all-news/discussion-paper-on-regulatory-approach-to-malaysian-ringgit-denominated-stablecoins/",
+   "as_of": "2026-12-01"
+  },
+  {
+   "id": "my/token",
+   "country": "my",
+   "theme": "token",
+   "stage": "pilot",
+   "short": "첫 토큰화 수쿠크 발행",
+   "text": "국부펀드 카자나가 4월 28일 증권위원회와 함께 1억 링깃 규모의 첫 토큰화 수쿠크(이슬람 채권)를 시범 발행했습니다.",
+   "source": "말레이시아 증권위원회(SC)",
+   "link": "https://www.sc.com.my/resources/media/media-release/khazanah-leads-malaysias-first-tokenised-sukuk-pilot-in-collaboration-with-the-sc",
+   "as_of": "2026-04-28"
+  },
+  {
+   "id": "my/invest",
+   "country": "my",
+   "theme": "invest",
+   "stage": "live",
+   "short": "첫 비트코인 ETF 상장",
+   "text": "12월 2일 샤리아 기준 비트코인 현물 ETF가 말레이시아거래소에 상장했습니다. 증권위가 3월에 만든 디지털화폐 ETF 제도의 첫 상품입니다.",
+   "source": "TechNode Global",
+   "link": "https://technode.global/2026/12/07/halogen-lists-shariah-bitcoin-etf-bursa-malaysia/",
+   "as_of": "2026-12-02"
+  },
+  {
+   "id": "ph/rules",
+   "country": "ph",
+   "theme": "rules",
+   "stage": "live",
+   "short": "중앙은행·SEC 공동 감독",
+   "text": "12월 22일 두 기관이 공동 감독 체계를 발표했습니다. 새 허가 요건은 없고, 인가·검사·정보 공유를 맞춥니다.",
+   "source": "Manila Bulletin",
+   "link": "https://mb.com.ph/2026/12/22/bsp-sec-tighten-digital-asset-oversight-without-imposing-new-licensing-requirements",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "ph/stable",
+   "country": "ph",
+   "theme": "stable",
+   "stage": "pilot",
+   "short": "페소 코인 샌드박스",
+   "text": "전용 법은 없습니다. 페소 연동 코인 PHPC가 중앙은행 샌드박스를 거쳤습니다.",
+   "source": "Law.asia",
+   "link": "https://law.asia/philippines-stablecoin-regulation/",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "ph/token",
+   "country": "ph",
+   "theme": "token",
+   "stage": "pilot",
+   "short": "토큰화 국채 발행 경험",
+   "text": "재무부가 토큰화 국채를 발행한 적이 있고, 중앙은행은 도매용 디지털화폐로 국채를 결제하는 방안을 검토합니다. 기사 날짜가 분명하지 않아 최신 여부는 확인이 필요합니다.",
+   "source": "CoinGeek",
+   "link": "https://coingeek.com/philippines-bsp-plans-cbdc-for-government-bond-settlements/",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "ph/invest",
+   "country": "ph",
+   "theme": "invest",
+   "stage": "unknown",
+   "short": "확인된 상품 없음",
+   "text": "ETF 같은 제도권 투자상품은 찾지 못했습니다. 확인되면 채웁니다.",
+   "source": null,
+   "link": null,
+   "as_of": null
+  },
+  {
+   "id": "asean/rules",
+   "country": "asean",
+   "theme": "rules",
+   "stage": "pilot",
+   "short": "캄보디아만 허가제 확인",
+   "text": "캄보디아는 은행은 중앙은행, 그 밖의 사업자는 증권당국이 허가합니다. 미얀마는 거래 금지로 보도되며, 라오스·브루나이·동티모르는 자료가 엇갈리거나 전용 제도가 없습니다.",
+   "source": "4pillars",
+   "link": "https://policy.4pillars.io/cambodia",
+   "as_of": "2026-12-22"
+  },
+  {
+   "id": "asean/stable",
+   "country": "asean",
+   "theme": "stable",
+   "stage": "unknown",
+   "short": "확인된 제도 없음",
+   "text": "국가별로 확인되면 채웁니다.",
+   "source": null,
+   "link": null,
+   "as_of": null
+  },
+  {
+   "id": "asean/token",
+   "country": "asean",
+   "theme": "token",
+   "stage": "unknown",
+   "short": "확인된 제도 없음",
+   "text": "국가별로 확인되면 채웁니다.",
+   "source": null,
+   "link": null,
+   "as_of": null
+  },
+  {
+   "id": "asean/invest",
+   "country": "asean",
+   "theme": "invest",
+   "stage": "unknown",
+   "short": "확인된 제도 없음",
+   "text": "국가별로 확인되면 채웁니다.",
+   "source": null,
+   "link": null,
+   "as_of": null
+  }
+ ],
+ "outlook": [
+  {
+   "id": "kr",
+   "stance": "토큰증권은 내년 2월 시행이 정해졌고, 스테이블코인과 현물 ETF는 법 통과를 기다립니다.",
+   "watch": "2월 4일 토큰증권법 시행, 디지털자산기본법 국회 심사",
+   "as_of": "2026-12-24"
+  },
+  {
+   "id": "us",
+   "stance": "스테이블코인은 제도권에 들어왔고, 나머지 코인의 규칙은 입법 대신 감독기관이 정하는 국면입니다.",
+   "watch": "1월 18일 스테이블코인 규칙 발효, SEC의 토큰화 증권 규칙안",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "sg",
+   "stance": "개인 투기는 막고 기관용 토큰화 금융에 집중하는 쪽입니다.",
+   "watch": "스테이블코인법 최종안과 해외 코인 인정 범위",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "th",
+   "stance": "ETF는 열고 스테이블코인 이동은 조이는 양방향 정책입니다.",
+   "watch": "이체 한도 확정 여부, 첫 ETF 신청",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "id",
+   "stance": "계좌는 늘고 거래는 줄어든 큰 시장으로, 5년치 제도 정비 계획이 나왔습니다.",
+   "watch": "루피아 코인(IDRP) 출시, 토큰화 규칙 발표",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "vn",
+   "stance": "규칙은 시행됐지만 허가받은 거래소가 아직 없습니다.",
+   "watch": "첫 거래소 허가",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "my",
+   "stance": "동남아에서 현물 비트코인 ETF가 실제 거래되는 것이 확인된 시장입니다.",
+   "watch": "링깃 코인 규제안 의견수렴(3월 14일 마감)",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "ph",
+   "stance": "새 규제보다 두 감독기관의 중복을 정리하는 단계입니다.",
+   "watch": "중앙은행의 사업자 규정(Circular 1108) 개정안",
+   "as_of": "2026-12-23"
+  },
+  {
+   "id": "asean",
+   "stance": "제도보다 온라인 사기 조직 단속 뉴스가 더 많은 지역입니다.",
+   "watch": "캄보디아 디지털자산 기본법 통과 여부",
+   "as_of": "2026-12-23"
+  }
+ ],
+ "prices": [
+  {
+   "key": "btc",
+   "label": "비트코인 ($)",
+   "value": 47329.0,
+   "digits": 0,
+   "chg_unit": "%",
+   "as_of": "2026-12-24",
+   "chg_1d": -1.36,
+   "chg_1w": 5.71,
+   "chg_1m": -20.79,
+   "chg_1y": -45.98
+  },
+  {
+   "key": "eth",
+   "label": "이더리움 ($)",
+   "value": 1537.0,
+   "digits": 0,
+   "chg_unit": "%",
+   "as_of": "2026-12-24",
+   "chg_1d": -0.51,
+   "chg_1w": 7.1,
+   "chg_1m": -8.38,
+   "chg_1y": -47.82
+  },
+  {
+   "key": "coin",
+   "label": "코인베이스 ($, 거래소)",
+   "value": 97.08,
+   "digits": 2,
+   "chg_unit": "%",
+   "as_of": "2026-12-22",
+   "chg_1d": 0.26,
+   "chg_1w": 7.51,
+   "chg_1m": -4.8,
+   "chg_1y": -60.84
+  },
+  {
+   "key": "crcl",
+   "label": "서클 ($, USDC 발행사)",
+   "value": 46.59,
+   "digits": 2,
+   "chg_unit": "%",
+   "as_of": "2026-12-22",
+   "chg_1d": 0.89,
+   "chg_1w": 14.28,
+   "chg_1m": -1.94,
+   "chg_1y": -46.45
+  }
+ ],
+ "news": [
+  {
+   "id": "kr-1",
+   "country": "kr",
+   "rank": 1,
+   "title": "[금융 HOT 뉴스] 카카오페이, 코인베이스와 맞손…원화 스테이블코인 사업 협력",
+   "title_ko": null,
+   "source": "비즈월드",
+   "link": "https://news.google.com/rss/articles/CBMiakFVX3lxTFBOZDlNTlVQLVhNY1FPanRmRWcwMTlvZlJEWVRJVVBfQnZoUWNUVzA2OUFmSExZczQzeVFKYVhpbjE5Z0g0TjRsSlBkekp0ay0xMmJLQlpKd2VoQzNWTmRGVndwTWxaZmJSRmc?oc=5",
+   "lang": "kr",
+   "published": "2026-12-21",
+   "themes": "stable"
+  },
+  {
+   "id": "kr-2",
+   "country": "kr",
+   "rank": 2,
+   "title": "역외 스테이블코인의 국내 상품권 거래 활용 관련 규제 공백 우려",
+   "title_ko": null,
+   "source": "KDI 경제교육정보센터",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOZnZ2TDU5ZGFPV0t5QVk2bm53bFdBVUREZmNFdDhFN1JpTGRnSXVoVkZ6NDA0Qi04NmQwdUQtTk9SbU5pSHpHQ3BtaWxkLW5vUFJLLS1KQjVvYnJhOGxWWFZiaGNhSFc3bmlTNWZZYWxjcHdjNGp0Rl9yNVJuLVdUWA?oc=5",
+   "lang": "kr",
+   "published": "2026-12-24",
+   "themes": "rules, stable"
+  },
+  {
+   "id": "kr-3",
+   "country": "kr",
+   "rank": 3,
+   "title": "금융권, 원화 스테이블코인 시장 선점 경쟁…컨소시엄 구축 속도",
+   "title_ko": null,
+   "source": "블루밍비트",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTE1FbFlaQTdwREFqTDNNZlNXR2hOQ0ZQWmNDeUFYU1NEWWpGUEx1SWZHWmJ2Vk41cHN2b2tZYXVZaERlUnhsOGh0bUk0allsekpD?oc=5",
+   "lang": "kr",
+   "published": "2026-12-22",
+   "themes": "stable"
+  },
+  {
+   "id": "kr-4",
+   "country": "kr",
+   "rank": 4,
+   "title": "인젝티브, 국회 토큰증권 정책토론회서 해외 금융 인프라 사례 소개",
+   "title_ko": null,
+   "source": "파이낸스투데이",
+   "link": "https://news.google.com/rss/articles/CBMibEFVX3lxTE1JbFMwSEMzdXBBMFN0NE5qQnBfSDB5S3JEcTVkRUFValZhQkwzQjlkdUdTQmx6VTBGNlNHd2Z5VzJjbm9Wd3VXZlBWcWVJejI2UWZER3NERlowUEVCU21SUUFYcXc3elBmLW9hVw?oc=5",
+   "lang": "kr",
+   "published": "2026-12-14",
+   "themes": "token"
+  },
+  {
+   "id": "us-1",
+   "country": "us",
+   "rank": 1,
+   "title": "Stablecoin Issuers Have Five Weeks to Beat the GENIUS Act Deadline as OCC Opens Its Doors",
+   "title_ko": "스테이블코인 발행사, GENIUS법 시한까지 5주…OCC 신청 접수 시작",
+   "source": "Decrypt",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxPTkRPZk5zd0FtdGd0Nll5OVNOTHRKODVXSk9pdlRRdUpsVEctT0ltZnBka0FhQ3JkcExDZjFXQ3JMUGxRYlliQ093UGV5eUxFLVIydHZCZlE3bGIwYnZCN0w2Vzg1eWxydEpBdmJkRlVoeFZPX2lwSzVxcldlTDlpVUVZbzAtc1k5dU5HOEc3UHljTTg1bHc?oc=5",
+   "lang": "us",
+   "published": "2026-12-17",
+   "themes": "rules, stable"
+  },
+  {
+   "id": "us-2",
+   "country": "us",
+   "rank": 2,
+   "title": "Senate confirms SEC and CFTC commissioners as crypto, prediction markets oversight looms",
+   "title_ko": "미 상원, SEC·CFTC 위원 인준…가상자산·예측시장 감독 본격화 앞둬",
+   "source": "The Block",
+   "link": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxPbUsxajBFd0pTdnFrTU1ETnRNTFFjRWk0OTFsNjBYQ3ZwQkpWa2I2b0RYRFBOenBnMzhScV93LXlqU0FRY1ZMV1BVTWczc2tDSjJvNEFIdkxxQ21pUzdtYTV6aDN5a3pHb1JWVmZtSTVPQldBeGNPc184R3dFdmptZlByczVIY0s5Z19waEUtNXFwbnJlTEkxUDRTZkVjT0xyUzhZaWZ5VlJwemRRN3E5RnFPUFhSbkJ6el9vaTB4OGZjV3RFaUV5MWhUcjNVVHNCUllHNQ?oc=5",
+   "lang": "us",
+   "published": "2026-12-20",
+   "themes": null
+  },
+  {
+   "id": "us-3",
+   "country": "us",
+   "rank": 3,
+   "title": "Early Signs Of What's Next In The SEC's New Approach To Crypto Assets And The Blockchain Industry",
+   "title_ko": "SEC의 가상자산·블록체인 정책, 다음 방향을 보여 주는 초기 신호",
+   "source": "Legal 500",
+   "link": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxOTkxXMDh3NEVURWZ2TW9YT3RSRl9wcWdwQVlBM1VwODhFR1JJdU1vc1FMYnBrVTNEY2VBMC1YOE1IZ1RoM0ozTHV5WmI1azEwRjdWeVZaNjRyLTlwS1FKSTdQRGJZSXhsTW1qb09jSHJ2Um8xYnVJUFQtYVJhZl9HNzhuYXduVjgtSllWS0hPNm11bEdoeUpNc0VHWG9xWE12dnlKMGxKNWdQV0VNTjlDZzhadWdqc2gxS3JIUXdWVDZGcndfY2ZoaXVzT21Xb00wOUJwNHNHSDF4ZzFIZExtX0FqeEpPZGFPamViZ2t1UDgyZw?oc=5",
+   "lang": "us",
+   "published": "2026-12-16",
+   "themes": null
+  },
+  {
+   "id": "us-4",
+   "country": "us",
+   "rank": 4,
+   "title": "UAE Royal Withdraws $500 Million Trump Crypto Stake as Democrats Take Congress",
+   "title_ko": "UAE 왕족, 민주당 의회 장악 속 트럼프 가상자산 지분 5억 달러 회수",
+   "source": "조선일보",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNWWk1YjFxSDQ5ZFp6dXRCVFV3MW10M1BMRTNydDNJQnlueGVQdUQzcEItTUFmaEpnNWd0ekpFaHQ2ZUlPUmlrcjZMUWdId3dJTzl3QS15QmRUcmYzNmZ4TmczVDFkZmkxeFRFeHJnMnE1VVQyY0Y3VXBBMDZyb2hWOWx1U2o?oc=5",
+   "lang": "us",
+   "published": "2026-12-24",
+   "themes": null
+  },
+  {
+   "id": "sg-1",
+   "country": "sg",
+   "rank": 1,
+   "title": "Singapore Police, Tether Recover $3.84 Million in Stolen Crypto Within Six Hours: 5 outlets compared",
+   "title_ko": "싱가포르 경찰·테더, 도난 가상자산 384만 달러 6시간 만에 회수",
+   "source": "NewsCord",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQcmhmWVR4RTUxV2QyRkk0WTN3bU1tUGI3NURRYmd5OVhCWkVJWDA1VTNZOExPbnFteFM2dUN6dUZZWldRLU04OHc1bThVVEhjaE1DYy02cGNqOWozY09jZGlLSlZpS1ZnY0RRUUFJLWtibzZvb2l0TEFuNThfOTRqb1dOZk5tUkROZ3p5bEV5WTR6b1dtNmluQy0xMTB3NXVudkQ3UGtOcnNTUXc5bkxKdWdKemlxTWtZZ3p0OEtCOVVWUndrUHdhU0VmQXlLS3lUTl94aXZxU0tjNlZpTkZKUjljcVdTdw?oc=5",
+   "lang": "us",
+   "published": "2026-12-24",
+   "themes": "stable"
+  },
+  {
+   "id": "sg-2",
+   "country": "sg",
+   "rank": 2,
+   "title": "업비트 싱가포르, 가상자산 선물 모의거래 서비스 출시",
+   "title_ko": null,
+   "source": "블루밍비트",
+   "link": "https://news.google.com/rss/articles/CBMiUEFVX3lxTFBrZHVjREUwYjd6b0JXWEFGbldEbjlKWEJLT1ZLclNoRFJMUklEWWVwT1FuS2ZBVnloUG5nSjVYblhza0xjRUZGR1lNbUxGTHFS?oc=5",
+   "lang": "kr",
+   "published": "2026-12-22",
+   "themes": null
+  },
+  {
+   "id": "sg-3",
+   "country": "sg",
+   "rank": 3,
+   "title": "싱가포르통화청장 \"규제수준 맞는 해외 스테이블코인도 인정\"",
+   "title_ko": null,
+   "source": "이데일리",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNZzhSWWtFZ0ZHMURNTTJCRndwUnpqZ29rV1FKamNNbktVV0JmN2xCTFlHU1c5SHlsSFdOTWhTWGl0azVYZXp2OW9TYklZZWlHTGNOdHVkZS1ncmhmYmpjZjIwNHoyRWhEcTFZRXQ4U3FESy1qVU8zeU8xRFpEMFlwaw?oc=5",
+   "lang": "kr",
+   "published": "2026-12-17",
+   "themes": "rules, stable"
+  },
+  {
+   "id": "sg-4",
+   "country": "sg",
+   "rank": 4,
+   "title": "Crypto.com to set up global R&D hub in Singapore to focus on blockchain, Web3 and AI",
+   "title_ko": "크립토닷컴, 싱가포르에 블록체인·웹3·AI 글로벌 연구개발 거점 설립",
+   "source": "Singapore Economic Development Board (EDB)",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQVlRxSEs3UmNabWFxbHBvZjgzY2JsMGZJNEM5WHhYcFJ3d2lQTHZQTEYzOFUtR2VSZ05FcjBXdzBDVTdsWWFkRllQUGdmaDNJbldKYTg2d3FVUGtidFA0VXgtcTJUVDFDMUdMTXpzeTJQbDhzNlgxZmc1VjBUTXJWZGhMZ043RzMxWjl3TlJVUnpyZm94bUdvWl9VN1JYNkdpWk5SSXFDcnVjTHdqV01iTkVvRkJFWG1OZ25EVnFRNDh2LVF1Y2c?oc=5",
+   "lang": "us",
+   "published": "2026-12-13",
+   "themes": null
+  },
+  {
+   "id": "th-1",
+   "country": "th",
+   "rank": 1,
+   "title": "GMO Internet Group Selects New Buyer for Thai Digital Asset Business",
+   "title_ko": "GMO인터넷그룹, 태국 디지털자산 사업 새 인수자 선정",
+   "source": "marketscreener.com",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQZmVfTVJQX056dkp1THl3Ti1lak9nVVlILTRzWUFYZjNMek1aYkM3aE92ZlFIX3pHQm0yWFVRMEF3RE5TNGU2SmM3WGJtM2ZaWnc2eUNNbDQySFdLVGRCZUc0b3Z4dlZrdEt0Y2JFeEEwRGRBN1hDZThTZnB5Tkx0Z2QwSUFFMzloWGZDd2lJblVIcEJ4UGZscnhmX3ZXMEx5d3VROU1BWmhYbUxXOE5XMXg5eXJEbTBRWWpOZ0RR?oc=5",
+   "lang": "us",
+   "published": "2026-12-22",
+   "themes": null
+  },
+  {
+   "id": "th-2",
+   "country": "th",
+   "rank": 2,
+   "title": "Thai Authorities Find 2,236 Crypto Mining Machines in Power Theft Probe",
+   "title_ko": "태국 당국, 전력 절도 수사에서 가상자산 채굴기 2,236대 적발",
+   "source": "TOKENPOST",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4wRHlHbnFZd0VseGEySWhXRWVJQXZLR0VSSGxRazdXTm9ldVBRcWZ1bXlhOS1DX3dJblVsclZwVlRjMHo1SEROZFFPRDNweGpZV0xZNFYtUGZ6OUU?oc=5",
+   "lang": "us",
+   "published": "2026-12-24",
+   "themes": null
+  },
+  {
+   "id": "th-3",
+   "country": "th",
+   "rank": 3,
+   "title": "Some Thai Hotels Pay Ransomware Demands, Some in Cryptocurrency",
+   "title_ko": "태국 일부 호텔, 랜섬웨어 몸값 지급…가상자산으로 낸 곳도",
+   "source": "TOKENPOST",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1OVm04VDJkOFM4d29SMV80Ti1qQi1LUmtud19CdWRrVzFQZjdEUW9TTjJQamZmVnZ4akJRRWJzTGg4OFZIY0MtenBfRkpjNzFtU1BBdUNIdk5pU1U?oc=5",
+   "lang": "us",
+   "published": "2026-12-22",
+   "themes": null
+  },
+  {
+   "id": "th-4",
+   "country": "th",
+   "rank": 4,
+   "title": "Thailand Eyes New USDT and USDC Restrictions Ahead of December 24 Parliamentary Meeting",
+   "title_ko": "태국, USDT·USDC 새 제한 검토…12월 24일 의회 회의 앞둬",
+   "source": "Kriptofoni",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNLXQtY2VrSnV3N3pWeV83dS1UN2I2Tzc0eWVEZTVtYXdFTEdqd0NDRkdLOUJaay1SNnZqRzdHNGotMDFjWFJZNXdreDBRbVJRdkItM0VNRi16dVFmRVZoTUxEU2FBdVJNdTc3SzJ0NVUxa2VkSlFDREpEdFJidmNNMXV0b013VzlOTkE?oc=5",
+   "lang": "us",
+   "published": "2026-12-20",
+   "themes": "stable"
+  },
+  {
+   "id": "id-1",
+   "country": "id",
+   "rank": 1,
+   "title": "Indonesia’s OJK Sets 2027–2031 Roadmap for Crypto, Digital Finance",
+   "title_ko": "인도네시아 OJK, 2027~2031년 가상자산·디지털금융 로드맵 발표",
+   "source": "TOKENPOST",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE1BbEZydVRBOFNIcU01T1BfemI5aFpjX3QxQS1nd0g4VGpJUGh3S0xPTG1GSVdqVkMzblB0N056YU5LN1VqMnRBdmRTeC1NRU9HVFlCeV9SVXZTMEU?oc=5",
+   "lang": "us",
+   "published": "2026-12-11",
+   "themes": null
+  },
+  {
+   "id": "id-2",
+   "country": "id",
+   "rank": 2,
+   "title": "Indonesia Deports Wanted South Korean Crypto Fraud Suspect: Losses Total 690.9 Million Won",
+   "title_ko": "인도네시아, 수배 중이던 한국인 가상자산 사기 피의자 추방…피해액 6억 9,090만 원",
+   "source": "파이낸셜뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTFBhdlpJeVJSdGhyUWc3d2lTLTBoQ1RydXoyRDFjbFFBZUwteFlTQkdqWHdtV252VzJSZWpIVnlaaEo3S0hVMk9tOG83dFd2aHEtdjVfeGJka2U?oc=5",
+   "lang": "us",
+   "published": "2026-12-24",
+   "themes": null
+  },
+  {
+   "id": "id-3",
+   "country": "id",
+   "rank": 3,
+   "title": "Indonesia deports South Korean crypto fugitive",
+   "title_ko": "인도네시아, 한국인 가상자산 사기 도피범 추방",
+   "source": "ANTARA News",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNemdQOG9pZHZrVGJSWC1pVlpKQkVTYzY3SHZvckRpdk01Vk1XZDF4QV9lMXZoVWpjUXl4S2lkanBabE9yTndpRG9CckR0QkJWWTJ2QzM1Y0hFQnBLdk5ocVFpNk9TdkF3NURlMHNkZmtLNGd2MVJmTTRCeW92Zk1faDBQbGQyYlJiVzlF0gGQAUFVX3lxTE52V0F5NWlzZ01BOV9HamRjYmtRNmM5T1NJWHdac01xb095SFF3S2l4dkdUM3RRblVad3hSek9Hb3ljMUVQcjRTaUwtWWZBYUxOTVNRLVZHLTdnai1BX1BaeGduUm1iLTEzVW1vWENoT3dHNV9KQWtPQkRlejJTV0hONm96SUN5X3hYYW84TExPLQ?oc=5",
+   "lang": "us",
+   "published": "2026-12-23",
+   "themes": null
+  },
+  {
+   "id": "vn-1",
+   "country": "vn",
+   "rank": 1,
+   "title": "Solana and Sovico to Explore Vietnam RWA Tokenization",
+   "title_ko": "솔라나·소비코, 베트남 실물자산 토큰화 검토",
+   "source": "The Crypto Times",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPYWZwUGZBQUhzT25adlpJaGlsTFpBSXNjTVJWYzNNR1RjdEx4ZzI4dnBaRkd5VVhkSmNQMklCRU1KOFh6U3hlT05fQTczVWNmS2V3UkFNcFY1RWtRUmdJa2F0S2gwNlF2b21sdi1mNVdzU1pTVUtZRlV3bkhqTHJLZ0cwdVc3M2h3UmNIa0RPcUVkbXdJdXhv?oc=5",
+   "lang": "us",
+   "published": "2026-12-22",
+   "themes": "token"
+  },
+  {
+   "id": "vn-2",
+   "country": "vn",
+   "rank": 2,
+   "title": "Vietnam Securities Regulator Holds Tokenization Training With CertiK and Tether",
+   "title_ko": "베트남 증권당국, 서틱·테더와 토큰화 교육 진행",
+   "source": "tokenpost.com",
+   "link": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE52NTN1TGpUNHNHckQ4WDZmalhadHk3bVpNWEZEbVNDNDQzeGFsMWVPLUl6WGppbkY3TXFPQjZ6UXhjNzhWQlZ5d0FvWTVKaVl2YTJQLWpuSmhlTms?oc=5",
+   "lang": "us",
+   "published": "2026-12-22",
+   "themes": "rules, stable, token"
+  },
+  {
+   "id": "vn-3",
+   "country": "vn",
+   "rank": 3,
+   "title": "Vietnam Sets Crypto Market Disclosure and Reporting Rules Effective December 18",
+   "title_ko": "베트남, 가상자산 시장 공시·보고 규칙 12월 18일 시행",
+   "source": "TradingView",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQWkxIR2l6TDdiQkFnUW1xLWxrQlFoOV9OSjFCUGJoSVlQS1NubnJ5b3JfbnFJRXNqVzE2RXk1NV9UbEM4TG9QX25MOGRvaGZXNXM4TzlKYTFIZTFnQURFajZpMVdkQUVabTJvYllCbjhnMGJDX1JNV2tZb0wwbGVoOTJSUEVhazB2MGQ4Z2ZHOGdqZVdiN2tMN2YxRGJJcUppMEtibWhpNDVRcnd3M2h3dEpWUnIwdVZkU3JUbWlyeTQ4dFJzWlk4XzFWUUpUZWhrcXBtNkFRV0h0dw?oc=5",
+   "lang": "us",
+   "published": "2026-12-18",
+   "themes": "rules"
+  },
+  {
+   "id": "vn-4",
+   "country": "vn",
+   "rank": 4,
+   "title": "Vietnam, Japan step up cooperation in semiconductor and digital asset sectors",
+   "title_ko": "베트남·일본, 반도체·디지털자산 협력 강화",
+   "source": "Vietnam Economic Times",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPTW1fNk9yZGdseGtHS3Z1YzZ4c2FlajAwN1F4NUVlSUV4Q1BZWWhiRUtIMlVpVkF3Q3dQb0RUc1ljYjZjYjQ1Wm4wZDFrSkJQXzN0clE4Vm53cnhrQ3kyMHVVSFVxLV80NDM0LWc3MVFFYS1pbG9ESkZCeEwtWU1nM3F3TVZNSjh6d20xbjNQclJKMmtCZzhRZVBUa2hpVHZNeEg5Tm4zWQ?oc=5",
+   "lang": "us",
+   "published": "2026-12-24",
+   "themes": null
+  },
+  {
+   "id": "my-1",
+   "country": "my",
+   "rank": 1,
+   "title": "How Malaysia’s New National Blockchain Policy Could Impact",
+   "title_ko": "말레이시아 새 국가 블록체인 정책, 어떤 영향 줄까",
+   "source": "Coinfomania",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOTmF5d1FlOE1lQWI3aHNVd0JXcF94STJreVgxNWNvQlFIV0ZkUEpJX3dZdWJHbkJDRThqUVVoNzBlWkNsZGxqSW1VOHVSdlpaVFN5LXFDWFpBSXRneVFDTWlfRDlnRF93aE0zQXlCY0ozV1pFem1UOUNhUGxYUXFIeElDbEpSSHA2NlE?oc=5",
+   "lang": "us",
+   "published": "2026-12-13",
+   "themes": null
+  },
+  {
+   "id": "my-2",
+   "country": "my",
+   "rank": 2,
+   "title": "Hata to sue Universal Trustee (Malaysia) Bhd over US$3.45mil shortfall, putting Malaysia's digital asset safeguarding framework under scrutiny",
+   "title_ko": "하타, 345만 달러 부족분 두고 수탁사 유니버설 트러스티 제소 방침…말레이시아 자산 보호 제도 시험대",
+   "source": "Digital News Asia",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxOWmVlaXFIMVc0cmY2UDd2NlBPRDdILWp4V0trMEVLUXNuZ3JMc3NZSHBxcW1XcllIV0Z4OFpIaWVmazlkd2lwOFp5ZHVJTXRnY2wzS2VJb1hIdFFSMnBTV0gxYnNkUzFQaWxFdTJBX2lLSnNqME85MnJVVEFuRVVpS0NLMkRVcjRCLVhGX2x5ejlVc3pvOHRQLTNNNFRlX0s4cV9nLVJmTjhFcklpaTZ6TnVQaE1LbUhwT3JMYTNkMGNpYlJhd3QxQg?oc=5",
+   "lang": "us",
+   "published": "2026-12-23",
+   "themes": "rules"
+  },
+  {
+   "id": "my-3",
+   "country": "my",
+   "rank": 3,
+   "title": "Malaysian crypto exchange Hata takes legal action after RM14.37 million goes missing from trust account",
+   "title_ko": "말레이시아 거래소 하타, 신탁계좌 1,437만 링깃 사라져 법적 대응",
+   "source": "SoyaCincau",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxQRE9OelFwWXRxX0dHNjg5eTBDYjduSXd4NUtWZlZYOTVjT2g1MEZJc0NQV3k1WC00eTRDeHZUT3JTa2ZzZ2haMTYxMThMbTNCTTJjNThyNnlCdDMwaVRKUTdxYW9MZEVUNXRUdkt1ano2dnBYTG1QbzhXQjNlZ2RENFk0LXI4UzJYVW9zVHliamZ6RExQRjlVVGVmQWZoYlJJSlR6OVdTUUx2SDIwQkRmRHFvV2d6ZWEzVURmcXMyRE1vNzRoQmVhVTgxSHlIWm4wSzBLY0FKQ1h2UQ?oc=5",
+   "lang": "us",
+   "published": "2026-12-23",
+   "themes": "invest"
+  },
+  {
+   "id": "my-4",
+   "country": "my",
+   "rank": 4,
+   "title": "Washout or Warning? Bitcoin’s Worst November Since 2018 Leaves Malaysian Crypto Traders Divided",
+   "title_ko": "비트코인 2018년 이후 최악의 11월, 말레이시아 투자자 의견 갈려",
+   "source": "Newswav",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNdEc3R0JhZWNKLUlraGxnT3RtanVnRlVnak9Qb05mb2h0dTVJSl8teGkwWTJVSi1LYU9zNW9XMlFEX1kyWkV4ODZQVHpSR2R6NlZvUVNfR3QwOTVYMmNkYm1ySmJiSEE3ZFI2cVZvUUxzcHRud1ZCd1A1UzFDeE02dF9NTlFDUHFnSVdLdHY4MlpRc1FUeDQ4eUM0aGFQcHN3ZmZGeXRzSlQtS0NTU2g2QjF2RTgwX2M?oc=5",
+   "lang": "us",
+   "published": "2026-12-23",
+   "themes": null
+  },
+  {
+   "id": "ph-1",
+   "country": "ph",
+   "rank": 1,
+   "title": "Philippines Sets Joint BSP-SEC Oversight to Close Crypto Regulatory Gaps",
+   "title_ko": "필리핀, 가상자산 규제 공백 메우려 중앙은행·SEC 공동 감독 체계 마련",
+   "source": "bloomingbit",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE1CUWd2V0g1dlRPVGlYSVhTbVVhcGJsR1hvWUo3elNSUERuclg3M0ZpOER5aHcxTGlnZWdhQldEWmoxV0c4dk5hUVRnNTlabFUxeWJZbw?oc=5",
+   "lang": "us",
+   "published": "2026-12-24",
+   "themes": "rules"
+  },
+  {
+   "id": "ph-2",
+   "country": "ph",
+   "rank": 2,
+   "title": "빗썸, 필리핀 중앙은행·세계은행과 '자금세탁방지' 운영 경험 공유…가상자산 규제 협력 강화",
+   "title_ko": null,
+   "source": "비즈월드",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFBoUFRIR0x3MzRwenQ2aWxiU0tMT3c4dlFKcWhvYi0tYVpCMlNqRkE4eXFGUFRLdERKcmJiYzJhTXB0c2NFcE1tS3FJaEhiY3d3cHZha3YyTTg2OWxkczJZbjh2YnFocXhzSjFr?oc=5",
+   "lang": "kr",
+   "published": "2026-12-11",
+   "themes": "rules"
+  },
+  {
+   "id": "ph-3",
+   "country": "ph",
+   "rank": 3,
+   "title": "Philippine Crypto Strategist Plans to Expand Access to AI Tools in 2027",
+   "title_ko": "필리핀 가상자산 전략가, 2027년 AI 도구 보급 확대 계획",
+   "source": "TOKENPOST",
+   "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE1mVHg0c1ZMMXdRZWNYR3JxaE5WSHAzTHI3SEJXVlRnUGktX1VmSlppMm5raFNxYlNoX3lHcHN4ckRtSTZuNERNcGpacnhSVjlrLU56VWZn?oc=5",
+   "lang": "us",
+   "published": "2026-12-23",
+   "themes": null
+  },
+  {
+   "id": "ph-4",
+   "country": "ph",
+   "rank": 4,
+   "title": "Circle looking to tap Philippine stablecoin market",
+   "title_ko": "서클, 필리핀 스테이블코인 시장 진출 모색",
+   "source": "BusinessWorld",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOME5HNWszOUFPQUtYaXVEX3VpOTZlTEMtQURvSnV5OU1yT1p2VnFGNGdhSHVNUEpoN3BNa3VhM1MzNkt2T1JfZjJJbmdiR0NEbjZTaS04S2RENTRGQUVzNkpnWGlBSVNnT1VKeDlNM0dnTFhPTFNqd3ZHNTZjSEZmWXd2NVFFNkx5eGhvUlFxcW52OWJaQXlKZGcwYjRZWm9MZkllVUZMelI3WlNLUElv?oc=5",
+   "lang": "us",
+   "published": "2026-12-17",
+   "themes": "stable"
+  },
+  {
+   "id": "asean-1",
+   "country": "asean",
+   "rank": 1,
+   "title": "US charges alleged head of Myanmar crypto scam network after extradition from Japan",
+   "title_ko": "미국, 미얀마 가상자산 사기 조직 총책 혐의자 일본서 인도받아 기소",
+   "source": "Antigua News",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPQ1o3dVN5YmlxOFNUSjhNaFBRcXVEV3ZMYzlueHBUV3RsSDVkNV9FNDlvVkJtQUl4WmpwYmtUU0lUb2E3WlNyZjRNOUtGNGZKZmJncndlR1FrLWNRTlMzSTBtUWdkRHo2Y3R5Q1kzVU52TGZwdWJVSjNNa0wyMW1ZYTlSUEloZ012YVZzckc2Yw?oc=5",
+   "lang": "us",
+   "published": "2026-12-23",
+   "themes": null
+  },
+  {
+   "id": "asean-2",
+   "country": "asean",
+   "rank": 2,
+   "title": "Southeast Asia Emerges as Global Digital Asset Proving Ground: Hashed and SCBX Joint Report",
+   "title_ko": "동남아, 디지털자산의 세계적 시험장으로 부상: 해시드·SCBX 공동 보고서",
+   "source": "BigGo Finance",
+   "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE52cWZkenhra0R1RkRxcGs3LUFjSW9fLWlXQi0zSVJubm1vX200UlhDeTdDTmZqTktoaXUtZkNvOUV1RXVnTHpnc2xsSjh2anhTbzhNejdJVE9MdkN5TlZOVEVmZk9XSDY1VnJiT05zcUR2QUNGelE?oc=5",
+   "lang": "us",
+   "published": "2026-12-20",
+   "themes": null
+  },
+  {
+   "id": "asean-3",
+   "country": "asean",
+   "rank": 3,
+   "title": "Crypto Regulation Cambodia: An Operator's Plan for Budget, Banking and Compliance",
+   "title_ko": "캄보디아 가상자산 규제: 사업자를 위한 예산·은행·준법 계획",
+   "source": "Global Advisory Experts",
+   "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxObjEyeVZhVHNWdDBPdVhSYnBGY3dhX1FheHlmS0paUTBBRGtVWE9BWWpiajZjSUdLeDktbkZpQ1pWM1AwNm41dDBmVGFSRUFzLVZQMUtyTkpPTmFMaFo5Vy1RV2RrMTY3VXltRDJkbVBib2E4WWNYNlYzWDFGT2hlVnkyVGsyRTlQcnVidklUTWU2RERPSzJqX0ZKcUlweEE?oc=5",
+   "lang": "us",
+   "published": "2026-12-18",
+   "themes": "rules"
+  }
+ ]
+}

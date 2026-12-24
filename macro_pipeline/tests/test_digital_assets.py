@@ -17,6 +17,10 @@ def test_each_story_goes_to_one_country():
     assert da.country_of("Brazil's Senate approves crypto rules") is None
     assert da.country_of("Join us for a crypto meetup") is None
     assert da.country_of("싱가포르 스테이블코인 법안") == "sg"
+    assert da.country_of("금융위, 토큰증권 하위법규 입법예고") == "kr"
+    assert da.country_of("South Korea delays crypto tax to 2029") == "kr"
+    assert da.country_of("업비트 싱가포르, 기관 서비스 확대") == "sg"
+    assert da.country_of("North Korean hackers steal crypto") is None
 
 
 def test_news_drops_noise_and_repeated_events():

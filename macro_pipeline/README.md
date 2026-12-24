@@ -79,7 +79,7 @@ python -m macro_pipeline.dashboard_export --article-only
 - 부동산 탭의 개인 조건(소득, 현금 등)은 화면에서 입력하고 아티팩트의 사용자별 저장소(`re_profile`)에만 저장한다.
   이 저장소는 공개이므로 데이터 파일, 글, 커밋에 개인 수치를 적지 않는다. 로컬 서버에서는 저장되지 않는다.
 - `data/digital/<날짜>.json`: "디지털 자산" 탭. `python -m macro_pipeline.digital_assets` 가 만든다(daily 작업에 포함).
-  구조는 나라 × 주제 격자다. 나라는 `COUNTRIES`(미국·싱가포르 = 필수, 태국·인도네시아·베트남·말레이시아·필리핀 = 동남아 주요국,
+  구조는 나라 × 주제 격자다. 나라는 `COUNTRIES`(한국 = 국내, 미국·싱가포르 = 필수, 태국·인도네시아·베트남·말레이시아·필리핀 = 동남아 주요국,
   나머지 아세안 = 관찰 한 줄), 주제는 `THEMES`(규제·라이선스, 스테이블코인·결제, 토큰화·CBDC, 투자상품·시장) 네 가지.
   나라를 늘리려면 `COUNTRIES`·`DISPLAY_ORDER` 에 한 줄씩 추가하고 `cells` 4행, `outlook` 1행을 쓰면 된다(화면·API 수정 불필요).
   자동: 가격(Yahoo: BTC·ETH·COIN·CRCL, 1년 일별 값은 `history` 에 합류)과 나라별 뉴스(Google News, 14일). 사람이 읽고 채우는 부분:

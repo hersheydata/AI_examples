@@ -800,7 +800,7 @@ dash.draw('da-cards', (grid) => {
   if (emptyBox(grid, 'da_schema')) return;
   const themes = daSchema('theme'), themeName = Object.fromEntries(themes.map((t) => [t.id, t.name_ko]));
   const opened = new Set([...grid.querySelectorAll('details[open]')].map((d) => d.closest('article').id));
-  const shown = daSchema('country').filter((c) => daGroup === 'all' || c.id === daGroup || (daGroup === 'sea' && c.group !== 'core'));
+  const shown = daSchema('country').filter((c) => daGroup === 'all' || c.id === daGroup || (daGroup === 'sea' && ['sea', 'watch'].includes(c.group)));
   grid.replaceChildren(...shown.map((c) => {
     const card = el('article', 'mt-card mt-tech-card mt-da-card'), head = el('div', 'mt-tech-head');
     card.id = `da-${c.id}`;
