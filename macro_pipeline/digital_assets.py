@@ -1,4 +1,4 @@
-"""Digital asset trends tab: United States, Singapore and the rest of ASEAN.
+"""Digital asset trends tab: Korea, the United States, Singapore and the rest of ASEAN.
 
     python -m macro_pipeline.digital_assets [--date YYYY-MM-DD] [--check]
 
@@ -6,7 +6,7 @@ Writes ``data/digital/<date>.json``.
 
 Structure: a grid of country x theme
 ------------------------------------
-* ``COUNTRIES`` is the registry. The United States and Singapore are ``core``; the five other
+* ``COUNTRIES`` is the registry. Korea is ``home``; the United States and Singapore are ``core``; the five other
   large ASEAN markets are ``sea``; the remaining ASEAN members share one ``watch`` row, so the
   region is covered without gaps or overlaps. To add a country (or move one out of the watch
   row), add one entry here and its rows in ``cells`` and ``outlook``: the export, the API and
@@ -56,16 +56,21 @@ COUNTRIES = [
     ("ph", "필리핀", "Philippines", "sea", "SEC, 필리핀중앙은행(BSP)", "Philippines OR Philippine", r"philippin|\bBSP\b|\bPDAX\b|manila|필리핀"),
     ("asean", "기타 아세안", "Other ASEAN", "watch", "캄보디아·라오스·미얀마·브루나이·동티모르", "Cambodia OR Laos OR Myanmar OR Brunei OR ASEAN",
      r"cambodia|\blaos\b|myanmar|brunei|timor|\basean\b|southeast asia|캄보디아|라오스|미얀마|브루나이|아세안|동남아"),
+    # after the entries above: "업비트 싱가포르" or "빗썸, 필리핀 …" is a story about the other country
+    ("kr", "한국", "South Korea", "home", "금융위원회, 한국은행", "\"South Korea\" OR Korean",
+     r"(?<!north )(?<!north-)korea|\bkrw\b|upbit|bithumb|dunamu|한국|국내|금융위|금감원|한은|원화|정무위|국회|업비트|빗썸|두나무|토큰증권|디지털자산기본법"),
     ("us", "미국", "United States", "core", "SEC, CFTC, OCC, 연준", "SEC OR CFTC OR Senate OR Congress OR \"Bitcoin ETF\" OR \"GENIUS Act\"",
      None),  # matched by _US_NAMED and _US_BODY below
 ]
-_US_NAMED = re.compile(r"\bU\.?S\.?(?![\w.])|\bAmerican?\b|United States|\bCFTC\b|\bOCC\b|\bFDIC\b|GENIUS Act|CLARITY Act|White House|미국")
+_US_NAMED = re.compile(r"\bU\.?S\.?(?![\w.$])|\bAmerican?\b|United States|\bCFTC\b|\bOCC\b|\bFDIC\b|GENIUS Act|CLARITY Act|White House|미국")
 # bodies whose names other countries share: American unless the title names another place
 _US_BODY = re.compile(r"\bSEC\b|\bFed\b|Senat|Congress|Trump|Treasury|Bitcoin ETF|연준|트럼프")
 _ELSEWHERE = re.compile(r"brazil|korea|japan|hong kong|china|india\b|russia|\bE\.?U\b|europe|\bU\.?K\b|brit|canad|austral|nigeria|kenya|argentin|"
                         r"mexic|pakistan|turk|poland|ukrain|한국|일본|홍콩|중국|유럽|영국", re.I)
-DISPLAY_ORDER = ["us", "sg", "th", "id", "vn", "my", "ph", "asean"]
-GROUPS = {"core": "필수", "sea": "동남아 주요국", "watch": "관찰"}
+DISPLAY_ORDER = ["kr", "us", "sg", "th", "id", "vn", "my", "ph", "asean"]
+# subject of the Korean-language search, where the country name alone finds too little
+KO_QUERY = {"kr": "(금융위 OR 한국은행 OR 국회 OR 국내)", "asean": "동남아"}
+GROUPS = {"home": "국내", "core": "필수", "sea": "동남아 주요국", "watch": "관찰"}
 
 # id, Korean name, the question every country answers, title pattern for news tags
 THEMES = [
@@ -85,12 +90,12 @@ ASSETS = [("btc", "BTC-USD", "비트코인 ($)", 0), ("eth", "ETH-USD", "이더�
           ("coin", "COIN", "코인베이스 ($, 거래소)", 2), ("crcl", "CRCL", "서클 ($, USDC 발행사)", 2)]
 
 _TOPIC = re.compile(r"crypto|bitcoin|\bbtc\b|ether|stablecoin|tokeni[sz]|digital (?:asset|token|currency)|blockchain|\bcbdc\b|"
-                    r"\busd[ct]\b|\brwa\b|virtual asset|가상자산|암호화폐|코인|디지털 ?자산|토큰", re.I)
+                    r"\busd[ct]\b|\brwa\b|virtual asset|가상자산|암호화폐|(?<!포스)코인|디지털 ?자산|토큰", re.I)
 _NOISE = re.compile(r"price prediction|how to (?:buy|trade)|best .*(?:exchange|wallet|casino|card)|casino|presale|\bguide\b|airdrop|"
-                    r"weekly top ?10|horoscope|converter|price, |live chart|marketcap|notice concerning|news today|paper trading|시세 전망", re.I)
+                    r"weekly top ?10|horoscope|converter|price, |live chart|marketcap|notice concerning|news today|paper trading|convert \d|cashback|\| insights \||시세 전망", re.I)
 # words shared by unrelated headlines of one country do not make them the same event
 _GENERIC = {"crypto", "bitcoin", "digital", "asset", "assets", "stablecoin", "stablecoins", "tokenized", "new", "news", "market", "exchange",
-            "singapore", "mas", "indonesian", "malaysian", "vietnamese", "thailand", "thai", "indonesia", "vietnam", "malaysia", "philippines", "philippine", "myanmar", "cambodia",
+            "singapore", "mas", "indonesian", "malaysian", "vietnamese", "thailand", "thai", "indonesia", "vietnam", "malaysia", "philippines", "philippine", "korea", "korean", "south", "가상자산", "스테이블코인", "토큰증권", "디지털자산", "myanmar", "cambodia",
             "etf", "etfs", "2026", "2027", "its", "has", "are", "how", "why", "what", "rules", "december", "group", "business"}
 
 
@@ -122,7 +127,7 @@ def pick_news(items: list) -> list:
     rows = []
     for country in DISPLAY_ORDER:
         picked = []
-        for item in _coverage(pools[country]):
+        for item in _coverage(pools[country], _GENERIC):
             words = _words(item["title"]) - _GENERIC
             if any(len(words & (_words(p["title"]) - _GENERIC)) >= 2 for p in picked):
                 continue
@@ -140,7 +145,9 @@ def fetch_news(errors: list) -> list:
     items = []
     for cid, name, _, _, _, query, _ in COUNTRIES:
         for q, edition in ((f'({query}) (crypto OR stablecoin OR tokenization OR "digital asset")', "us"),
-                           (f"{name.replace('기타 아세안', '동남아')} (가상자산 OR 스테이블코인 OR 토큰화)", "kr")):
+                           (f"{KO_QUERY.get(cid, name)} (가상자산 OR 스테이블코인 OR {'토큰증권' if cid == 'kr' else '토큰화'})", "kr")):
+            if cid == "kr" and edition == "us":
+                continue  # Korean headlines need no translation and would repeat the English ones
             try:
                 feed = _parse_feed(_get("https://news.google.com/rss/search",
                                         params={"q": f"{q} when:{NEWS_DAYS}d", **_EDITIONS[edition]}).content, edition)
