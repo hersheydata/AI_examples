@@ -1,0 +1,2260 @@
+{
+ "as_of": "2026-12-27",
+ "fetched_at": "2026-12-27T06:53:03+09:00",
+ "curated_at": "2026-12-25",
+ "errors": [
+  "bis house prices: HTTPError",
+  "reb weekly: ConnectionError"
+ ],
+ "article": {
+  "title": "서울 집값은 4주째 내렸지만, 전세는 98주째 올라 기다리는 비용도 커진다",
+  "dek": "서울 아파트값이 3년 8개월 만에 가장 크게 내렸다. 하락은 강남권이 이끌고 외곽은 소폭 오름세다. 사는 쪽은 서두를 이유가 줄었지만, 빌려 사는 쪽의 부담은 계속 늘고 있다.",
+  "sections": [
+   {
+    "heading": "한 줄 결론",
+    "paragraphs": [
+     "매수는 1월에 나올 청년 대출의 확정 조건과 한국은행 결정을 본 뒤 판단해도 늦지 않다. 다만 전세로 기다릴 계획이라면 보증금의 안전부터 확인해야 한다. (필자 해석)"
+    ]
+   },
+   {
+    "heading": "아파트: 하락폭이 또 커졌다",
+    "paragraphs": [
+     "12월 21일 기준 서울 아파트 매매가격은 한 주 동안 0.11% 내려 4주 연속 하락했다. 송파가 0.73%, 강남이 0.46%, 서초가 0.31% 내렸다. 반면 강북 14개구는 0.02% 올랐고, 경기는 0.08%로 오름폭이 조금 커졌다. 11월 서울 거래는 3,287건으로 한 달 새 26.7% 줄었다.",
+     "비싼 곳부터 내리고 거래가 마르는 조정 초기의 모습이다. 한국은행은 기준금리를 한 번에 0.75%포인트 올리면 2년 뒤 서울 집값이 11.3% 낮아지는 효과가 있다고 추정했다. 다른 요인을 뺀 추정이라 실제 전망은 아니지만, 이미 올린 금리의 영향이 아직 남아 있다는 신호로는 읽을 수 있다. (필자 해석)"
+    ]
+   },
+   {
+    "heading": "전세: 오름폭은 줄어도 방향은 그대로",
+    "paragraphs": [
+     "서울 전세는 0.03% 올라 98주 연속 상승했다. 새해 1월 서울 아파트 입주는 465가구뿐이라 공급이 숨통을 틔워 주기 어렵다. 오피스텔로 옮긴 수요 탓에 서울 오피스텔 전세가율은 84.28%, 30㎡ 이하 초소형은 89.80%까지 올랐다. 보증금과 매매가의 차이가 이렇게 좁으면 집값이 조금만 내려도 보증금이 위험해진다. (필자 해석)"
+    ]
+   },
+   {
+    "heading": "대출: 1월이 분기점이다",
+    "paragraphs": [
+     "기준금리는 3.25%, 보금자리론 30년 금리는 5.20%다. 2027년 1월 출시 예정인 청년미래보금자리론은 만 39세 이하가 4억원 이하 비아파트를 살 때 쓰는 상품인데, 금리와 한도는 아직 확정되지 않았다. 생애최초 취득세 감면을 청년에게 300만원까지 늘리는 법안은 상임위와 법사위를 통과했고 본회의가 남아 있다."
+    ]
+   },
+   {
+    "heading": "꼬마빌딩: 버틸 시간이 수익을 가른다",
+    "paragraphs": [
+     "3분기 서울 상업·업무용 빌딩 거래는 557건으로 직전 분기보다 9.7% 줄었다. 전국에서는 50억원 미만 거래가 모두 줄고 100억~300억원대만 늘었다. 1~10월 강남권 꼬마빌딩 가격지수는 작년보다 9% 낮다. 김용남 칼럼은 전망을 맞히는 것보다 버틸 시간을 마련하는 것이 중요하다고 썼는데, 소규모 상가 수익률이 석 달에 0.60%인 지금은 대출이 많을수록 그 시간이 짧아진다. (필자 해석)"
+    ]
+   },
+   {
+    "heading": "다음에 볼 것",
+    "paragraphs": [
+     "첫째는 청년미래보금자리론 공고의 수도권 LTV와 금리, 둘째는 취득세 감면안의 본회의 표결, 셋째는 1월 한국은행 금리 결정이다."
+    ]
+   }
+  ]
+ },
+ "kpis": [
+  {
+   "id": "seoul_w",
+   "section": "home",
+   "label": "서울 아파트 매매(주간)",
+   "value": -0.11,
+   "digits": 2,
+   "unit": "%",
+   "note": "전주 -0.10%. 4주 연속 하락",
+   "as_of": "2026-12-21",
+   "source": "포인트데일리(부동산원 인용)",
+   "link": "https://www.pointdaily.co.kr/news/articleView.html?idxno=331364"
+  },
+  {
+   "id": "gg_w",
+   "section": "home",
+   "label": "경기 아파트 매매(주간)",
+   "value": 0.08,
+   "digits": 2,
+   "unit": "%",
+   "note": "전주 +0.07%",
+   "as_of": "2026-12-21",
+   "source": "포인트데일리(부동산원 인용)",
+   "link": "https://www.pointdaily.co.kr/news/articleView.html?idxno=331364"
+  },
+  {
+   "id": "jeonse_w",
+   "section": "home",
+   "label": "서울 아파트 전세(주간)",
+   "value": 0.03,
+   "digits": 2,
+   "unit": "%",
+   "note": "전주 +0.06%. 98주 연속 상승",
+   "as_of": "2026-12-21",
+   "source": "한국경제TV(부동산원 인용)",
+   "link": "https://www.wowtv.co.kr/NewsCenter/News/Read?articleId=A202612240143"
+  },
+  {
+   "id": "vol",
+   "section": "home",
+   "label": "서울 아파트 거래(11월)",
+   "value": 3287,
+   "digits": 0,
+   "unit": "건",
+   "note": "전월 대비 -26.7%, 신고기한 남아 늘 수 있음",
+   "as_of": "2026-12-15",
+   "source": "서울시",
+   "link": "https://www.etoday.co.kr/news/view/2663666"
+  },
+  {
+   "id": "seoul_med",
+   "section": "home",
+   "label": "서울 아파트 중위가격",
+   "value": 13.33,
+   "digits": 2,
+   "unit": "억",
+   "note": "평균은 16.42억",
+   "as_of": "2026-11-30",
+   "source": "KB부동산",
+   "link": "https://biz.heraldcorp.com/article/10953859"
+  },
+  {
+   "id": "villa_avg",
+   "section": "home",
+   "label": "서울 빌라 평균가격",
+   "value": 4.08,
+   "digits": 2,
+   "unit": "억",
+   "note": "11월 +0.83%, 아파트는 +0.24%",
+   "as_of": "2026-11-30",
+   "source": "한국부동산원",
+   "link": "https://www.fnnews.com/news/202612181302103259"
+  },
+  {
+   "id": "offi_avg",
+   "section": "home",
+   "label": "서울 오피스텔 평균가격",
+   "value": 3.11,
+   "digits": 2,
+   "unit": "억",
+   "note": "3분기. 초소형은 1.88억",
+   "as_of": "2026-09-30",
+   "source": "KB부동산",
+   "link": "https://www.ppss.kr/news/articleView.html?idxno=312763"
+  },
+  {
+   "id": "offi_jr",
+   "section": "home",
+   "label": "서울 오피스텔 전세가율",
+   "value": 84.28,
+   "digits": 2,
+   "unit": "%",
+   "note": "11월, 2011년 조사 이후 최고. 초소형은 89.80%",
+   "as_of": "2026-11-30",
+   "source": "더퍼블릭(KB부동산 인용)",
+   "link": "https://www.thepublic.kr/news/articleView.html?idxno=333091"
+  },
+  {
+   "id": "bok",
+   "section": "rate",
+   "label": "한국은행 기준금리",
+   "value": 3.25,
+   "digits": 2,
+   "unit": "%",
+   "note": "올해 세 번째 인상",
+   "as_of": "2026-11-26",
+   "source": "한국은행",
+   "link": "https://www.bok.or.kr/portal/bbs/P0000559/view.do?menuNo=200690&nttId=11067084"
+  },
+  {
+   "id": "cofix",
+   "section": "rate",
+   "label": "코픽스(신규, 11월)",
+   "value": 3.74,
+   "digits": 2,
+   "unit": "%",
+   "note": "2년 11개월 만에 최고",
+   "as_of": "2026-12-15",
+   "source": "은행연합회",
+   "link": "https://www.asiatoday.co.kr/kn/view.php?key=20261215010006152"
+  },
+  {
+   "id": "fix",
+   "section": "rate",
+   "label": "5대 은행 고정형 최저",
+   "value": 4.19,
+   "digits": 2,
+   "unit": "%",
+   "note": "최고 6.18%. 변동형은 4.45~6.75%",
+   "as_of": "2026-12-18",
+   "source": "비즈워치",
+   "link": "https://news.bizwatch.co.kr/article/finance/2026/12/18/0043"
+  },
+  {
+   "id": "bogeum",
+   "section": "rate",
+   "label": "보금자리론 30년",
+   "value": 5.2,
+   "digits": 2,
+   "unit": "%",
+   "note": "12월 동결, 우대는 최대 1.0%p",
+   "as_of": "2026-12-02",
+   "source": "주택금융공사",
+   "link": "https://view.asiae.co.kr/article/2026120214283598003"
+  },
+  {
+   "id": "b_gn",
+   "section": "building",
+   "label": "강남권 꼬마빌딩 가격지수",
+   "value": -9.0,
+   "digits": 1,
+   "unit": "%",
+   "note": "1~10월, 작년 대비. 2013년 이후 첫 하락",
+   "as_of": "2026-10-31",
+   "source": "NH농협은행",
+   "link": "https://www.hankyung.com/article/2026120623991"
+  },
+  {
+   "id": "b_gb",
+   "section": "building",
+   "label": "강북권 꼬마빌딩 가격지수",
+   "value": 6.6,
+   "digits": 1,
+   "unit": "%",
+   "note": "1~10월, 작년 대비",
+   "as_of": "2026-10-31",
+   "source": "NH농협은행",
+   "link": "https://www.hankyung.com/article/2026120623991"
+  },
+  {
+   "id": "b_avg",
+   "section": "building",
+   "label": "서울 꼬마빌딩 평균 거래가",
+   "value": 44.35,
+   "digits": 2,
+   "unit": "억",
+   "note": "1~8월, 연면적 1,000㎡ 이하",
+   "as_of": "2026-08-31",
+   "source": "알스퀘어",
+   "link": "https://biz.heraldcorp.com/article/10909808"
+  },
+  {
+   "id": "b_vol",
+   "section": "building",
+   "label": "서울 빌딩 거래(10월)",
+   "value": 134,
+   "digits": 0,
+   "unit": "건",
+   "note": "전월 대비 -22.5%",
+   "as_of": "2026-10-31",
+   "source": "부동산플래닛",
+   "link": "http://www.efnews.co.kr/news/articleView.html?idxno=134480"
+  },
+  {
+   "id": "b_vac",
+   "section": "building",
+   "label": "서울 일반상가 공실률",
+   "value": 9.6,
+   "digits": 1,
+   "unit": "%",
+   "note": "3분기. 전국은 13.7%",
+   "as_of": "2026-09-30",
+   "source": "한국부동산원",
+   "link": "https://www.metroseoul.co.kr/article/20261029500602"
+  },
+  {
+   "id": "b_ret",
+   "section": "building",
+   "label": "소규모 상가 투자수익률",
+   "value": 0.6,
+   "digits": 2,
+   "unit": "%",
+   "note": "전국, 3분기 석 달치 수익률",
+   "as_of": "2026-09-30",
+   "source": "한국부동산원",
+   "link": "https://www.metroseoul.co.kr/article/20261029500602"
+  }
+ ],
+ "regions": [
+  {
+   "id": "dobong",
+   "name": "도봉",
+   "col": 5,
+   "row": 0,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.08,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "nowon",
+   "name": "노원",
+   "col": 6,
+   "row": 0,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.09,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "ilsan_seo",
+   "name": "일산서",
+   "col": 0,
+   "row": 1,
+   "area": "경기·인천",
+   "regulated": false,
+   "chg": -0.07,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "ilsan_dong",
+   "name": "일산동",
+   "col": 1,
+   "row": 1,
+   "area": "경기·인천",
+   "regulated": false,
+   "chg": -0.07,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "deogyang",
+   "name": "덕양",
+   "col": 2,
+   "row": 1,
+   "area": "경기·인천",
+   "regulated": false,
+   "chg": 0.08,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "eunpyeong",
+   "name": "은평",
+   "col": 3,
+   "row": 1,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.01,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "gangbuk",
+   "name": "강북",
+   "col": 5,
+   "row": 1,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.03,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "seodaemun",
+   "name": "서대문",
+   "col": 3,
+   "row": 2,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.04,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "jongno",
+   "name": "종로",
+   "col": 4,
+   "row": 2,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.07,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "seongbuk",
+   "name": "성북",
+   "col": 5,
+   "row": 2,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.04,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "dongdaemun",
+   "name": "동대문",
+   "col": 6,
+   "row": 2,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.02,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "jungnang",
+   "name": "중랑",
+   "col": 7,
+   "row": 2,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.06,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "incheon",
+   "name": "인천",
+   "col": 0,
+   "row": 3,
+   "area": "경기·인천",
+   "regulated": false,
+   "chg": -0.01,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "gangseo",
+   "name": "강서",
+   "col": 1,
+   "row": 3,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.02,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "mapo",
+   "name": "마포",
+   "col": 3,
+   "row": 3,
+   "area": "서울",
+   "regulated": true,
+   "chg": -0.06,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "jung",
+   "name": "중구",
+   "col": 4,
+   "row": 3,
+   "area": "서울",
+   "regulated": true,
+   "chg": -0.04,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "seongdong",
+   "name": "성동",
+   "col": 5,
+   "row": 3,
+   "area": "서울",
+   "regulated": true,
+   "chg": -0.07,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "gwangjin",
+   "name": "광진",
+   "col": 6,
+   "row": 3,
+   "area": "서울",
+   "regulated": true,
+   "chg": -0.04,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "guri",
+   "name": "구리",
+   "col": 7,
+   "row": 3,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": 0.21,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "yangcheon",
+   "name": "양천",
+   "col": 1,
+   "row": 4,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.01,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "yeongdeungpo",
+   "name": "영등포",
+   "col": 2,
+   "row": 4,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.0,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "dongjak",
+   "name": "동작",
+   "col": 3,
+   "row": 4,
+   "area": "서울",
+   "regulated": true,
+   "chg": -0.08,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "yongsan",
+   "name": "용산",
+   "col": 4,
+   "row": 4,
+   "area": "서울",
+   "regulated": true,
+   "chg": -0.08,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "gangdong",
+   "name": "강동",
+   "col": 7,
+   "row": 4,
+   "area": "서울",
+   "regulated": true,
+   "chg": -0.13,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "guro",
+   "name": "구로",
+   "col": 1,
+   "row": 5,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.08,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "geumcheon",
+   "name": "금천",
+   "col": 2,
+   "row": 5,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.02,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "gwanak",
+   "name": "관악",
+   "col": 3,
+   "row": 5,
+   "area": "서울",
+   "regulated": true,
+   "chg": 0.07,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "seocho",
+   "name": "서초",
+   "col": 4,
+   "row": 5,
+   "area": "서울",
+   "regulated": true,
+   "chg": -0.27,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "gangnam",
+   "name": "강남",
+   "col": 5,
+   "row": 5,
+   "area": "서울",
+   "regulated": true,
+   "chg": -0.45,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "songpa",
+   "name": "송파",
+   "col": 6,
+   "row": 5,
+   "area": "서울",
+   "regulated": true,
+   "chg": -0.76,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "hanam",
+   "name": "하남",
+   "col": 7,
+   "row": 5,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": 0.14,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "gwangmyeong",
+   "name": "광명",
+   "col": 1,
+   "row": 6,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": 0.14,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "anyang",
+   "name": "안양동안",
+   "col": 2,
+   "row": 6,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": 0.21,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "gwacheon",
+   "name": "과천",
+   "col": 3,
+   "row": 6,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": -0.08,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "bundang",
+   "name": "분당",
+   "col": 5,
+   "row": 6,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": 0.01,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "uiwang",
+   "name": "의왕",
+   "col": 2,
+   "row": 7,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": 0.31,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "yeongtong",
+   "name": "영통",
+   "col": 3,
+   "row": 7,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": 0.13,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "giheung",
+   "name": "기흥",
+   "col": 4,
+   "row": 7,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": 0.26,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "suji",
+   "name": "수지",
+   "col": 5,
+   "row": 7,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": 0.06,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  },
+  {
+   "id": "dongtan",
+   "name": "동탄",
+   "col": 4,
+   "row": 8,
+   "area": "경기·인천",
+   "regulated": true,
+   "chg": 0.19,
+   "source": "한국부동산원",
+   "link": "https://www.reb.or.kr/reb/na/ntt/selectNttInfo.do?mi=9565&nttSn=118864",
+   "as_of": "2026-12-14"
+  }
+ ],
+ "prices": [
+  {
+   "id": "o_ilsan",
+   "region": "ilsan_dong",
+   "type": "officetel",
+   "label": "일산동구 오피스텔",
+   "price": 13500,
+   "basis": "9월 신고분 중앙값(평균 2.15억)",
+   "as_of": "2026-09-30",
+   "source": "시세.com",
+   "link": "https://www.xn--vj4b13a.com/officetel/gyeonggi/goyang-ilsandong-gu/"
+  },
+  {
+   "id": "o_gasan",
+   "region": "geumcheon",
+   "type": "officetel",
+   "label": "가산동 오피스텔 17㎡",
+   "price": 13900,
+   "basis": "가산센트럴푸르지오시티 11월 실거래",
+   "as_of": "2026-11-30",
+   "source": "당근부동산",
+   "link": "https://realty.daangn.com/complexes/10809409"
+  },
+  {
+   "id": "o_geum",
+   "region": "geumcheon",
+   "type": "officetel",
+   "label": "금천구 오피스텔 30~60㎡",
+   "price": 21750,
+   "basis": "8~10월 중위값, 거래가 한 단지에 몰림",
+   "as_of": "2026-10-31",
+   "source": "moneysem",
+   "link": "https://moneysem.kr/officetel/seoul-geumcheon/"
+  },
+  {
+   "id": "v_ilsan",
+   "region": "ilsan_dong",
+   "type": "villa",
+   "label": "일산동구 빌라",
+   "price": 23850,
+   "basis": "9월 신고 22건 중앙값(평균 3.18억)",
+   "as_of": "2026-09-30",
+   "source": "시세.com",
+   "link": "https://www.xn--vj4b13a.com/villa/gyeonggi/goyang-ilsandong-gu/"
+  },
+  {
+   "id": "v_doksan",
+   "region": "geumcheon",
+   "type": "villa",
+   "label": "독산동 빌라",
+   "price": 28570,
+   "basis": "올해 거래 202건 평균",
+   "as_of": "2026-12-22",
+   "source": "아파트봉",
+   "link": "https://www.aptbong.com/villa/110000000/115450000"
+  },
+  {
+   "id": "v_siheung",
+   "region": "geumcheon",
+   "type": "villa",
+   "label": "금천구 시흥동 빌라",
+   "price": 30620,
+   "basis": "올해 거래 156건 평균",
+   "as_of": "2026-12-22",
+   "source": "아파트봉",
+   "link": "https://www.aptbong.com/villa/110000000/115450000"
+  },
+  {
+   "id": "a_tanhyeon",
+   "region": "ilsan_seo",
+   "type": "apt",
+   "label": "일산 탄현동 아파트",
+   "price": 37458,
+   "basis": "최근 1년 606건 평균, 전 면적",
+   "as_of": "2026-09-30",
+   "source": "huzy",
+   "link": "https://land.huzy.net/en/real-estate/region/KR-41-41287"
+  },
+  {
+   "id": "a_ilseo",
+   "region": "ilsan_seo",
+   "type": "apt",
+   "label": "일산서구 아파트",
+   "price": 42148,
+   "basis": "최근 1년 평균, 전 면적",
+   "as_of": "2026-09-30",
+   "source": "huzy",
+   "link": "https://land.huzy.net/en/real-estate/region/KR-41-41287"
+  },
+  {
+   "id": "a_doksan",
+   "region": "geumcheon",
+   "type": "apt",
+   "label": "독산동 구축 아파트 59㎡",
+   "price": 44000,
+   "basis": "독산동아(1997년 준공) 5월 실거래",
+   "as_of": "2026-05-31",
+   "source": "당근부동산",
+   "link": "https://realty.daangn.com/complexes/10805393"
+  },
+  {
+   "id": "a_ildong",
+   "region": "ilsan_dong",
+   "type": "apt",
+   "label": "일산동구 아파트",
+   "price": 55869,
+   "basis": "최근 6개월 평균, 전 면적",
+   "as_of": "2026-10-31",
+   "source": "doorly",
+   "link": "https://doorly.kr/area/41285"
+  },
+  {
+   "id": "a_geum",
+   "region": "geumcheon",
+   "type": "apt",
+   "label": "금천구 아파트",
+   "price": 67518,
+   "basis": "올해 거래 348건 평균",
+   "as_of": "2026-12-22",
+   "source": "아파트봉",
+   "link": "https://www.aptbong.com/apt/110000000/115450000"
+  }
+ ],
+ "types": [
+  {
+   "id": "apt",
+   "name": "아파트",
+   "what": "5층 이상 공동주택. 단지와 관리사무소가 있습니다.",
+   "good": "되팔기 쉽고 시세 확인이 쉽습니다.",
+   "bad": "가장 비쌉니다. 서울은 토지거래허가와 2년 실거주 의무가 있습니다.",
+   "loan": "보금자리론·디딤돌·은행(가격 요건 충족 시)",
+   "tax": "1%대(6억 이하), 생애최초 최대 200만원 감면",
+   "as_of": "2025-11-13",
+   "source": "아시아경제",
+   "link": "https://cm.asiae.co.kr/article/2025111308090623203"
+  },
+  {
+   "id": "officetel",
+   "name": "오피스텔",
+   "what": "법적으로는 업무시설인데 집처럼 쓰는 건물. 역세권 원룸·투룸이 많습니다.",
+   "good": "가격이 낮고 위치가 좋습니다.",
+   "bad": "시세 상승이 더디고 관리비가 높은 편입니다. 전세로 살 때는 보증금 위험이 큽니다.",
+   "loan": "보금자리론 불가(법 개정 추진 중), 은행 담보대출",
+   "tax": "4.6%. 40㎡ 이하 생애최초 감면은 국회 심의 중",
+   "as_of": "2026-08-26",
+   "source": "네이트뉴스",
+   "link": "https://news.nate.com/view/20260826n25016"
+  },
+  {
+   "id": "villa",
+   "name": "빌라(연립·다세대)",
+   "what": "4층 이하 공동주택. 한 동이 660㎡를 넘으면 연립, 이하면 다세대입니다.",
+   "good": "금천구 기준 아파트의 절반 이하 가격입니다. 아파트 단지 밖이면 토지거래허가도 없습니다.",
+   "bad": "되팔기 어렵고 적정가를 알기 어렵습니다. 불법 증축과 하자를 확인해야 합니다.",
+   "loan": "보금자리론, 1월 청년미래보금자리론의 주 대상",
+   "tax": "1%대(6억 이하), 생애최초 감면. 요건에 맞는 소형은 최대 300만원",
+   "as_of": "2025-11-13",
+   "source": "아시아경제",
+   "link": "https://cm.asiae.co.kr/article/2025111308090623203"
+  }
+ ],
+ "loans": [
+  {
+   "id": "mirae",
+   "name": "청년미래보금자리론",
+   "kind": "구입",
+   "status": "2027년 1월 출시 예정",
+   "target": "만 39세 이하 생애최초, 4억·85㎡ 이하 비아파트(우선 빌라)",
+   "house_types": "villa",
+   "price_cap": 40000,
+   "ltv": 0.7,
+   "cap": 32000,
+   "income_cap": 7000,
+   "min_age": null,
+   "max_age": 39,
+   "rate": "3% 안팎(미확정)",
+   "calc_rate": 3.0,
+   "term": 30,
+   "limit_basis": "dti60",
+   "stress": 0,
+   "note": "LTV는 수도권 70%, 그 외 80%로 보도. 최종 조건은 출시 공고로 확정",
+   "as_of": "2026-08-13",
+   "source": "코리아데일리",
+   "link": "https://www.koreadaily.com/article/20260813130040698"
+  },
+  {
+   "id": "bogeum",
+   "name": "보금자리론",
+   "kind": "구입",
+   "status": "이용 가능",
+   "target": "소득 7천만원 이하, 6억 이하 주택",
+   "house_types": "apt,villa",
+   "price_cap": 60000,
+   "ltv": 0.7,
+   "cap": 42000,
+   "income_cap": 7000,
+   "min_age": null,
+   "max_age": null,
+   "rate": "5.00~5.30% 고정",
+   "calc_rate": 5.2,
+   "term": 30,
+   "limit_basis": "dti60",
+   "stress": 0,
+   "note": "생애최초 한도 4.2억. 저소득 청년 0.1%p 등 우대는 합계 1.0%p까지",
+   "as_of": "2026-12-02",
+   "source": "아시아경제",
+   "link": "https://view.asiae.co.kr/article/2026120214283598003"
+  },
+  {
+   "id": "didim",
+   "name": "디딤돌대출(미혼 1인)",
+   "kind": "구입",
+   "status": "만 30세부터",
+   "target": "생애최초, 3억·60㎡ 이하 주택",
+   "house_types": "apt,villa",
+   "price_cap": 30000,
+   "ltv": 0.7,
+   "cap": 20000,
+   "income_cap": 7000,
+   "min_age": 30,
+   "max_age": null,
+   "rate": "2.85~4.15%",
+   "calc_rate": 4.15,
+   "term": 30,
+   "limit_basis": "dti60",
+   "stress": 0,
+   "note": "만 30세 미만 단독세대주는 원칙적으로 제외. 단독세대주 소득 기준은 자료마다 6천·7천만원으로 엇갈림",
+   "as_of": "2026-12-22",
+   "source": "make2t",
+   "link": "https://www.make2t.kr/2026/12/single-household-didimdol-loan-requirements.html"
+  },
+  {
+   "id": "bank",
+   "name": "은행 주담대(생애최초)",
+   "kind": "구입",
+   "status": "이용 가능",
+   "target": "무주택 생애최초. 15억 이하 주택은 한도 6억",
+   "house_types": "apt,villa",
+   "price_cap": 150000,
+   "ltv": 0.7,
+   "cap": 60000,
+   "income_cap": null,
+   "min_age": null,
+   "max_age": null,
+   "rate": "고정 4.19~6.18%",
+   "calc_rate": 5.2,
+   "term": 30,
+   "limit_basis": "dsr40",
+   "stress": 3.0,
+   "note": "한도는 소득이 정합니다(DSR 40%, 스트레스 금리 3%p). 6개월 안에 전입해야 함",
+   "as_of": "2026-12-18",
+   "source": "비즈워치",
+   "link": "https://news.bizwatch.co.kr/article/finance/2026/12/18/0043"
+  },
+  {
+   "id": "offi",
+   "name": "오피스텔 담보대출(은행)",
+   "kind": "구입",
+   "status": "이용 가능",
+   "target": "주거용 오피스텔",
+   "house_types": "officetel",
+   "price_cap": null,
+   "ltv": 0.7,
+   "cap": 60000,
+   "income_cap": null,
+   "min_age": null,
+   "max_age": null,
+   "rate": "은행별 상이(5.2%로 가정)",
+   "calc_rate": 5.2,
+   "term": 30,
+   "limit_basis": "dsr40",
+   "stress": 3.0,
+   "note": "LTV 70%는 비주택 담보대출 보도 기준. 단지와 은행에 따라 더 낮을 수 있음",
+   "as_of": "2025-10-17",
+   "source": "서울경제",
+   "link": "https://www.sedaily.com/article/14138569"
+  },
+  {
+   "id": "dream",
+   "name": "청년주택드림 청약통장·대출",
+   "kind": "청약",
+   "status": "통장부터 준비",
+   "target": "만 19~34세 무주택, 소득 5천만원 이하",
+   "house_types": "presale",
+   "price_cap": 60000,
+   "ltv": 0.7,
+   "cap": 30000,
+   "income_cap": 5000,
+   "min_age": 19,
+   "max_age": 34,
+   "rate": "통장 최고 4.5%, 대출 2.40~4.15%",
+   "calc_rate": 4.15,
+   "term": 30,
+   "limit_basis": "dti60",
+   "stress": 0,
+   "note": "1년 이상 가입하고 1천만원 이상 납입한 뒤 당첨되면 분양가 6억 이하에 최대 3억. 군 복무 기간은 나이에서 최대 6년 차감",
+   "as_of": "2026-11-30",
+   "source": "make2t",
+   "link": "https://www.make2t.kr/2026/11/youth-housing-dream-savings-account.html"
+  },
+  {
+   "id": "beotim",
+   "name": "청년 버팀목 전세대출",
+   "kind": "전세",
+   "status": "이용 가능(2027년 요건 완화 예정)",
+   "target": "만 19~34세 무주택, 소득 5천만원·보증금 3억 이하",
+   "house_types": "",
+   "price_cap": 30000,
+   "ltv": 0.8,
+   "cap": 15000,
+   "income_cap": 5000,
+   "min_age": 19,
+   "max_age": 34,
+   "rate": "2.2~3.3%",
+   "calc_rate": 3.3,
+   "term": 30,
+   "limit_basis": "none",
+   "stress": 0,
+   "note": "보증금의 80%와 1.5억 중 작은 금액. 순자산 3.45억 이하. 정부가 12월 22일 나이는 만 39세, 수도권 보증금은 4억 이하로 넓힌다고 발표했습니다. 대출 한도는 그대로이고 시행일은 공고로 확인해야 합니다",
+   "as_of": "2026-12-22",
+   "source": "한국경제",
+   "link": "https://www.hankyung.com/article/2026122261081"
+  }
+ ],
+ "rules": [
+  {
+   "id": "zone",
+   "title": "서울 전역과 경기 15곳은 규제지역",
+   "text": "고양시(일산)와 인천은 빠져 있습니다. 경기는 과천·광명·의왕·하남·구리, 성남 3구, 수원 3구, 안양 동안, 용인 수지·기흥, 화성 동탄입니다.",
+   "as_of": "2026-12-18",
+   "source": "머니투데이",
+   "link": "https://www.mt.co.kr/estate/2026/12/18/2026121814201112891"
+  },
+  {
+   "id": "permit",
+   "title": "토지거래허가구역 2027년 6월 말까지 연장",
+   "text": "서울 아파트를 사려면 허가를 받고 2년 실거주해야 합니다. 아파트 단지 밖 빌라는 제외됩니다.",
+   "as_of": "2026-12-18",
+   "source": "머니투데이",
+   "link": "https://www.mt.co.kr/estate/2026/12/18/2026121814201112891"
+  },
+  {
+   "id": "ltv",
+   "title": "생애최초 LTV 70%, 일반 무주택자는 40%",
+   "text": "규제지역에서 생애최초 자격은 한 번뿐인 큰 이점입니다. 오피스텔이나 지분을 먼저 살 때는 이 자격에 영향이 있는지 은행에 확인해야 합니다.",
+   "as_of": "2025-10-16",
+   "source": "네이트뉴스",
+   "link": "https://news.nate.com/view/20251016n03659"
+  },
+  {
+   "id": "rw",
+   "title": "2027년 1분기 고위험 주담대 자본규제 강화",
+   "text": "15억 이하 주택도 LTV 60%를 넘으면 은행 부담이 커집니다. LTV를 꽉 채우는 은행 대출은 심사가 까다로워질 수 있습니다.",
+   "as_of": "2026-12-18",
+   "source": "데일리안",
+   "link": "https://www.dailian.co.kr/news/view/1726389/DSRLTV-%EC%9D%B4%EC%96%B4-%EC%9C%84%ED%97%98%EA%B0%80%EC%A4%91%EC%B9%98%EA%B9%8C%EC%A7%80%EC%A3%BC%EB%8B%B4%EB%8C%80-2026"
+  },
+  {
+   "id": "tax",
+   "title": "생애최초 취득세 감면 2028년 말까지",
+   "text": "12억 이하 주택은 최대 200만원입니다. 40세 미만 청년을 300만원으로 늘리고 오피스텔을 포함하는 개정안은 12월 21일 국회 행정안전위원회와 법제사법위원회를 통과했습니다. 본회의 의결은 아직 확인되지 않아 확정이 아닙니다.",
+   "as_of": "2026-12-21",
+   "source": "뉴시스",
+   "link": "https://newsis.com/view/NISX20261221_0003918263"
+  },
+  {
+   "id": "beotim39",
+   "title": "청년 버팀목, 만 39세·보증금 4억까지 확대 예정",
+   "text": "정부가 2027년 경제정책방향에서 발표했습니다. 지금 기준은 만 34세, 3억입니다. 대출 한도는 늘지 않습니다.",
+   "as_of": "2026-12-22",
+   "source": "한국경제",
+   "link": "https://www.hankyung.com/article/2026122261081"
+  },
+  {
+   "id": "cut",
+   "title": "은행들, 새해 대출 한도 갱신 앞두고 금리 인하",
+   "text": "국민은행 5년 고정형이 한 주 새 0.12%p 내렸고, 우리은행과 농협은행도 비대면 금리를 최대 0.35~0.36%p 낮췄습니다.",
+   "as_of": "2026-12-22",
+   "source": "뉴스1",
+   "link": "https://www.news1.kr/finance/general-finance/6395275"
+  },
+  {
+   "id": "fix10",
+   "title": "10년 고정금리 주담대, 이르면 내년 3월",
+   "text": "금융당국이 은행권에 출시를 유도하고 있습니다. 금리와 조건은 아직 정해지지 않았습니다.",
+   "as_of": "2026-12-18",
+   "source": "미디어펜",
+   "link": "https://www.mediapen.com/news/view/1145739"
+  },
+  {
+   "id": "public200",
+   "title": "중산층까지 받는 '보편형 공공임대' 신설 예정",
+   "text": "정부가 12월 22일 발표했습니다. 소득은 기준중위소득 200% 이하, 맞벌이 신혼부부는 월 1,026만원까지이고 자산은 5.1억 이하입니다. 임대료는 시세의 80~90%, 거주는 기본 8년입니다. 모집 시기는 공고로 확인해야 합니다.",
+   "as_of": "2026-12-22",
+   "source": "헤럴드경제",
+   "link": "https://biz.heraldcorp.com/article/10977149"
+  }
+ ],
+ "experts": [
+  {
+   "id": "edd",
+   "author": "이단단",
+   "title": "스타벅스 드라이브스루 매장 사례 연재",
+   "text": "9~10월 글은 평내와 여주의 스타벅스 매장 사례입니다. 우량 임차인으로 건물 가치를 높이는 접근입니다. 본문은 열람이 막혀 제목으로만 확인했고, 연재 속 수익률은 작성자 본인의 주장입니다.",
+   "as_of": "2026-10-27",
+   "source": "네이버 블로그·브런치",
+   "link": "https://blog.naver.com/ksoo707"
+  },
+  {
+   "id": "kyn",
+   "author": "김용남",
+   "title": "빌딩 투자, 전망보다 버틸 시간",
+   "text": "방향을 맞히는 것보다 그 방향이 실현될 때까지 버틸 시간을 준비하는 쪽이 수익을 좌우한다고 봅니다. 대출은 수익을 키우는 도구가 아니라 시간을 버는 완충재로 쓰라고 조언합니다.",
+   "as_of": "2026-12-23",
+   "source": "한국경제 칼럼",
+   "link": "https://news.nate.com/view/20261223n02709"
+  },
+  {
+   "id": "hk",
+   "author": "한국경제 취재",
+   "title": "강남 불패 꼬마빌딩, 13년 만에 꺾였다",
+   "text": "금리 인상과 공실이 원인으로 꼽힙니다. 신사동의 한 빌딩은 2024년 166억에 거래된 뒤 올해 152억에 팔렸습니다.",
+   "as_of": "2026-12-06",
+   "source": "한국경제",
+   "link": "https://www.hankyung.com/article/2026120623991"
+  },
+  {
+   "id": "nai",
+   "author": "나이코리아",
+   "title": "호가보다 평균 13% 낮게 거래",
+   "text": "호가를 비교할 수 있는 강남구 거래 25건의 평균입니다. 급매가 섞여 시장 전체의 하락폭으로 읽기는 어렵습니다.",
+   "as_of": "2026-12-22",
+   "source": "나이코리아",
+   "link": "https://naikorea.com/insight/?bmode=view&idx=171595957"
+  }
+ ],
+ "couple_loans": [
+  {
+   "id": "didim",
+   "name": "신혼부부 디딤돌",
+   "kind": "구입",
+   "status": "이용 가능",
+   "target": "혼인 7년 이내 무주택. 6억·85㎡ 이하 주택",
+   "house_types": "apt,villa",
+   "price_cap": 60000,
+   "ltv": 0.7,
+   "cap": 32000,
+   "income_cap": 8500,
+   "solo_cap": 6000,
+   "dual_cap": null,
+   "min_age": null,
+   "max_age": null,
+   "rate": "2.55~3.85%",
+   "calc_rate": 3.85,
+   "term": 30,
+   "limit_basis": "dti60",
+   "stress": 0,
+   "note": "합산 소득이 기준을 넘어도 신청인 한 명이 6천만원 이하면 가능하고, 이때 금리는 최고 구간에 0.3%p가 붙습니다. 부부 순자산 5.11억 이하",
+   "as_of": "2026-12-16",
+   "source": "moneyroan",
+   "link": "https://moneyroan.com/didimdol-loan-conditions-newlywed-2026/",
+   "solo_add": 0.3
+  },
+  {
+   "id": "bogeum",
+   "name": "신혼부부 보금자리론",
+   "kind": "구입",
+   "status": "이용 가능",
+   "target": "혼인 7년 이내(결혼 예정 포함). 6억 이하 주택",
+   "house_types": "apt,villa",
+   "price_cap": 60000,
+   "ltv": 0.7,
+   "cap": 42000,
+   "income_cap": 8500,
+   "solo_cap": 7000,
+   "dual_cap": null,
+   "min_age": null,
+   "max_age": null,
+   "rate": "5.00~5.30% 고정",
+   "calc_rate": 5.2,
+   "term": 30,
+   "limit_basis": "dti60",
+   "stress": 0,
+   "note": "10월부터 부부 중 한 명이 7천만원 이하면 가능합니다. 신혼 우대 0.3%p는 합산 7천만원 이하 기준으로 안내됩니다",
+   "as_of": "2026-08-13",
+   "source": "한국경제",
+   "link": "https://www.hankyung.com/article/2026081300891",
+   "solo_add": 0
+  },
+  {
+   "id": "mirae",
+   "name": "청년미래보금자리론",
+   "kind": "구입",
+   "status": "2027년 1월 출시 예정",
+   "target": "생애최초 만 39세 이하. 4억·85㎡ 이하 비아파트(우선 빌라)",
+   "house_types": "villa",
+   "price_cap": 40000,
+   "ltv": 0.7,
+   "cap": 32000,
+   "income_cap": null,
+   "solo_cap": 7000,
+   "dual_cap": null,
+   "min_age": null,
+   "max_age": null,
+   "rate": "3% 안팎(미확정)",
+   "calc_rate": 3.0,
+   "term": 30,
+   "limit_basis": "dti60",
+   "stress": 0,
+   "note": "부부는 한 사람의 소득으로 판단합니다. 한도와 금리는 출시 공고로 확정됩니다",
+   "as_of": "2026-08-13",
+   "source": "브런치",
+   "link": "https://brunch.co.kr/@027e781563c44e4/202",
+   "solo_add": 0
+  },
+  {
+   "id": "bank",
+   "name": "은행 주담대(생애최초)",
+   "kind": "구입",
+   "status": "이용 가능",
+   "target": "무주택 생애최초. 소득 제한 없음",
+   "house_types": "apt,villa",
+   "price_cap": 150000,
+   "ltv": 0.7,
+   "cap": 60000,
+   "income_cap": null,
+   "solo_cap": null,
+   "dual_cap": null,
+   "min_age": null,
+   "max_age": null,
+   "rate": "고정 4.19~6.18%",
+   "calc_rate": 5.2,
+   "term": 30,
+   "limit_basis": "dsr40",
+   "stress": 3.0,
+   "note": "부부 소득을 합치면 한도가 그만큼 늘어납니다. 6억을 넘는 집은 사실상 이 상품뿐입니다",
+   "as_of": "2026-12-18",
+   "source": "비즈워치",
+   "link": "https://news.bizwatch.co.kr/article/finance/2026/12/18/0043",
+   "solo_add": 0
+  },
+  {
+   "id": "hope",
+   "name": "신혼희망타운 전용 모기지",
+   "kind": "청약",
+   "status": "당첨자 전용",
+   "target": "신혼희망타운 당첨자",
+   "house_types": "presale",
+   "price_cap": null,
+   "ltv": 0.7,
+   "cap": 40000,
+   "income_cap": null,
+   "solo_cap": null,
+   "dual_cap": null,
+   "min_age": null,
+   "max_age": null,
+   "rate": "1.6% 고정",
+   "calc_rate": 1.6,
+   "term": 30,
+   "limit_basis": "none",
+   "stress": 0,
+   "note": "집을 팔 때 시세차익의 10~50%를 기금과 나눕니다. 실행 시점에 금리가 바뀔 수 있습니다",
+   "as_of": "2026-04-23",
+   "source": "KB국민은행",
+   "link": "https://obank.kbstar.com/quics?page=C060283&cc=b028364%3Ab061618&%EB%B8%8C%EB%9E%9C%EB%93%9C%EC%83%81%ED%92%88%EC%BD%94%EB%93%9C=LN40001026&QSL=F",
+   "solo_add": 0
+  },
+  {
+   "id": "newborn",
+   "name": "신생아 특례 디딤돌",
+   "kind": "출산 후",
+   "status": "출산 2년 이내",
+   "target": "최근 2년 안에 출산한 무주택 가구. 9억·85㎡ 이하",
+   "house_types": "apt,villa",
+   "price_cap": 90000,
+   "ltv": 0.7,
+   "cap": 40000,
+   "income_cap": 13000,
+   "solo_cap": null,
+   "dual_cap": 20000,
+   "min_age": null,
+   "max_age": null,
+   "rate": "1.8~4.5%",
+   "calc_rate": 4.5,
+   "term": 30,
+   "limit_basis": "dti60",
+   "stress": 0,
+   "note": "맞벌이는 합산 2억 이하이면서 각자 1.3억 이하. 전세용은 최대 2.4억",
+   "as_of": "2026-12-22",
+   "source": "make2t",
+   "link": "https://www.make2t.kr/2026/12/blog-post_464.html",
+   "solo_add": 0
+  },
+  {
+   "id": "beotim",
+   "name": "신혼부부 버팀목 전세대출",
+   "kind": "전세",
+   "status": "이용 가능",
+   "target": "혼인 7년 이내(3개월 내 결혼 예정 포함). 수도권 보증금 4억 이하",
+   "house_types": "",
+   "price_cap": 40000,
+   "ltv": 0.8,
+   "cap": 25000,
+   "income_cap": 7500,
+   "solo_cap": 5000,
+   "dual_cap": null,
+   "min_age": null,
+   "max_age": null,
+   "rate": "1.9~3.3%",
+   "calc_rate": 3.3,
+   "term": 30,
+   "limit_basis": "none",
+   "stress": 0,
+   "note": "10월 19일부터 신청인 한 명이 5천만원 이하면 가능합니다. 부부 순자산 3.45억 이하",
+   "as_of": "2026-10-19",
+   "source": "make2t",
+   "link": "https://www.make2t.kr/2026/10/2026-beotimmok-jeonse-loan-interest.html",
+   "solo_add": 0
+  },
+  {
+   "id": "seoul",
+   "name": "서울시 신혼부부 이자지원",
+   "kind": "전세",
+   "status": "이용 가능(서울)",
+   "target": "혼인 7년 이내(6개월 내 결혼 예정 포함). 서울 보증금 7억 이하",
+   "house_types": "",
+   "price_cap": 70000,
+   "ltv": 0.9,
+   "cap": 30000,
+   "income_cap": 13000,
+   "solo_cap": null,
+   "dual_cap": null,
+   "min_age": null,
+   "max_age": null,
+   "rate": "은행 금리에서 일부 지원",
+   "calc_rate": null,
+   "term": 30,
+   "limit_basis": "none",
+   "stress": 0,
+   "note": "지원율은 소득과 자녀 수에 따라 다르고 자료마다 최대 3.6~4.5%로 엇갈립니다. 일산은 대상이 아닙니다",
+   "as_of": "2026-12-22",
+   "source": "딩딩즈",
+   "link": "https://dingdingz.co.kr/%EC%84%9C%EC%9A%B8-%EC%8B%A0%ED%98%BC%EB%B6%80%EB%B6%80-%EC%9E%84%EC%B0%A8%EB%B3%B4%EC%A6%9D%EA%B8%88/",
+   "solo_add": 0
+  }
+ ],
+ "couple_homes": [
+  {
+   "id": "resale",
+   "name": "기존 아파트·빌라 매수",
+   "group": "구입",
+   "what": "이미 지어진 집을 시세대로 삽니다.",
+   "cost": "집값의 30%와 부대비용이 현금으로 필요",
+   "stay": "계속 거주. 서울 아파트는 2년 실거주 의무",
+   "one_cap": null,
+   "dual_cap": null,
+   "income": "소득 제한 없음(대출만 소득 기준 적용)",
+   "tip": "경쟁 없이 바로 살 수 있고 지역을 고를 수 있습니다.",
+   "as_of": "2026-12-18",
+   "source": "머니투데이",
+   "link": "https://www.mt.co.kr/estate/2026/12/18/2026121814201112891"
+  },
+  {
+   "id": "special",
+   "name": "민영 아파트 신혼부부 특별공급",
+   "group": "구입",
+   "what": "새 아파트 분양 물량의 일부를 신혼부부끼리 경쟁합니다.",
+   "cost": "민간 분양가. 계약금부터 현금 필요",
+   "stay": "계속 거주. 단지별 전매·거주 의무 확인",
+   "one_cap": 1143,
+   "dual_cap": 1307,
+   "income": "외벌이 140%, 맞벌이 160% 이하. 넘어도 추첨 물량이 있습니다",
+   "tip": "자녀가 있는 부부가 먼저입니다. 청약통장 6개월·6회 이상이 필요합니다.",
+   "as_of": "2026-12-22",
+   "source": "houseinfo",
+   "link": "https://apply.houseinfo.kr/wiki/special-supply/"
+  },
+  {
+   "id": "first",
+   "name": "생애최초 특별공급",
+   "group": "구입",
+   "what": "세대원 모두 집을 산 적이 없는 사람끼리 추첨합니다.",
+   "cost": "분양가. 계약금부터 현금 필요",
+   "stay": "계속 거주. 단지별 의무 확인",
+   "one_cap": 1307,
+   "dual_cap": 1307,
+   "income": "민영 160% 이하. 공공은 130% 수준으로 더 낮습니다",
+   "tip": "5년 이상 소득세를 낸 이력이 필요합니다. 신혼 특별공급과 부부가 나눠 넣을 수 있는지 공고에서 확인하세요.",
+   "as_of": "2026-12-22",
+   "source": "homecut",
+   "link": "https://homecut.kr/guide/first-time.html"
+  },
+  {
+   "id": "hope",
+   "name": "신혼희망타운(공공분양)",
+   "group": "구입",
+   "what": "신혼부부 전용으로 짓는 공공 아파트입니다.",
+   "cost": "시세보다 낮은 분양가, 1.6% 전용 대출 최대 4억",
+   "stay": "계속 거주. 팔 때 차익 일부 공유",
+   "one_cap": 762,
+   "dual_cap": 1173,
+   "income": "외벌이 130%, 맞벌이 200% 이하. 총자산 3.62억 이하",
+   "tip": "고양창릉·남양주왕숙이 후보입니다. 입주까지 몇 년 걸릴 수 있습니다.",
+   "as_of": "2026-12-22",
+   "source": "LH",
+   "link": "https://www.lh.or.kr/menu.es?mid=a10402010200"
+  },
+  {
+   "id": "happy",
+   "name": "행복주택",
+   "group": "임대",
+   "what": "청년·신혼부부용 공공임대입니다. 살 수 있는 집이 아니라 빌려 사는 집입니다.",
+   "cost": "시세의 60~80% 보증금과 월세",
+   "stay": "최대 10년, 자녀가 있으면 14년",
+   "one_cap": 645,
+   "dual_cap": 939,
+   "income": "맞벌이 기준을 763만원에서 939만원으로 올리는 시행규칙 개정안이 입법예고됐습니다. 총자산 3.45억 이하",
+   "tip": "모집 공고가 가장 잦은 편입니다. 939만원이 적용되는지는 공고문에서 확인하세요.",
+   "as_of": "2026-12-17",
+   "source": "한국신용신문",
+   "link": "https://www.creditnews.kr/news/articleView.html?idxno=33911"
+  },
+  {
+   "id": "mirinae",
+   "name": "미리내집(서울 장기전세)",
+   "group": "임대",
+   "what": "서울시가 신혼부부에게 전세로 주는 집입니다.",
+   "cost": "시세의 60~70% 전세보증금",
+   "stay": "기본 10년, 자녀가 있으면 14년",
+   "one_cap": 821,
+   "dual_cap": 1231,
+   "income": "외벌이 130%, 맞벌이 200% 이하(2인은 10%p 가산). 총자산 3.62억 이하",
+   "tip": "월세가 없습니다. 8월 일반주택형은 128가구라 경쟁이 셉니다.",
+   "as_of": "2026-08-13",
+   "source": "머니투데이",
+   "link": "https://www.mt.co.kr/estate/2026/08/13/2026081308322663779"
+  },
+  {
+   "id": "buy1",
+   "name": "신혼·신생아 매입임대 Ⅰ(월세형)",
+   "group": "임대",
+   "what": "LH·SH가 사들인 빌라 등을 싸게 빌려 줍니다.",
+   "cost": "시세의 30~40%",
+   "stay": "최장 20년",
+   "one_cap": 469,
+   "dual_cap": 586,
+   "income": "외벌이 70%, 맞벌이 90% 이하(2인 가산 반영). 총자산 3.45억 이하",
+   "tip": "임대료가 가장 쌉니다. 소득 기준도 가장 낮습니다.",
+   "as_of": "2026-10-31",
+   "source": "make2t",
+   "link": "https://www.make2t.kr/2026/10/sh-newlywed-purchase-rental-1.html"
+  },
+  {
+   "id": "buy2",
+   "name": "신혼·신생아 매입임대 Ⅱ(전세형)",
+   "group": "임대",
+   "what": "위와 같지만 월세를 줄이고 보증금을 높인 유형입니다.",
+   "cost": "시세의 70~80%",
+   "stay": "최장 10년, 자녀가 있으면 14년",
+   "one_cap": 762,
+   "dual_cap": 1173,
+   "income": "외벌이 130%, 맞벌이 200% 이하. 총자산 3.62억 이하",
+   "tip": "Ⅰ형과 동시에 신청하면 Ⅱ형만 인정됩니다. 서울은 올해 세 차례 모집했습니다.",
+   "as_of": "2026-12-03",
+   "source": "주거공고",
+   "link": "https://jugeo.co.kr/announcements/124378b9-2f50-4dbd-ba12-5d987858c590"
+  }
+ ],
+ "series": [
+  {
+   "key": "vol",
+   "period": "2026-06-01",
+   "value": 5347,
+   "source": "서울시"
+  },
+  {
+   "key": "vol",
+   "period": "2026-07-01",
+   "value": 5878,
+   "source": "서울시"
+  },
+  {
+   "key": "vol",
+   "period": "2026-08-01",
+   "value": 3620,
+   "source": "서울시"
+  },
+  {
+   "key": "vol",
+   "period": "2026-09-01",
+   "value": 3497,
+   "source": "서울시"
+  },
+  {
+   "key": "vol",
+   "period": "2026-10-01",
+   "value": 4483,
+   "source": "서울시"
+  },
+  {
+   "key": "vol",
+   "period": "2026-11-01",
+   "value": 3287,
+   "source": "서울시"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2016-07-01",
+   "value": 116.2,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2016-10-01",
+   "value": 116.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2017-01-01",
+   "value": 117.0,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2017-04-01",
+   "value": 117.2,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2017-07-01",
+   "value": 117.9,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2017-10-01",
+   "value": 118.3,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2018-01-01",
+   "value": 118.9,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2018-04-01",
+   "value": 119.5,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2018-07-01",
+   "value": 120.4,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2018-10-01",
+   "value": 122.1,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2019-01-01",
+   "value": 122.1,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2019-04-01",
+   "value": 121.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2019-07-01",
+   "value": 121.7,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2019-10-01",
+   "value": 122.2,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2020-01-01",
+   "value": 123.5,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2020-04-01",
+   "value": 124.7,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2020-07-01",
+   "value": 127.2,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2020-10-01",
+   "value": 130.9,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2021-01-01",
+   "value": 136.1,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2021-04-01",
+   "value": 140.9,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2021-07-01",
+   "value": 146.4,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2021-10-01",
+   "value": 151.5,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2022-01-01",
+   "value": 153.3,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2022-04-01",
+   "value": 154.1,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2022-07-01",
+   "value": 154.1,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2022-10-01",
+   "value": 151.4,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2023-01-01",
+   "value": 146.6,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2023-04-01",
+   "value": 143.6,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2023-07-01",
+   "value": 142.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2023-10-01",
+   "value": 142.9,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2024-01-01",
+   "value": 142.5,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2024-04-01",
+   "value": 142.3,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2024-07-01",
+   "value": 142.4,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2024-10-01",
+   "value": 142.7,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2025-01-01",
+   "value": 142.3,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2025-04-01",
+   "value": 142.4,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2025-07-01",
+   "value": 142.9,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2025-10-01",
+   "value": 143.7,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2026-01-01",
+   "value": 144.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_nominal",
+   "period": "2026-04-01",
+   "value": 145.9,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2016-07-01",
+   "value": 104.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2016-10-01",
+   "value": 104.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2017-01-01",
+   "value": 103.7,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2017-04-01",
+   "value": 103.9,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2017-07-01",
+   "value": 104.0,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2017-10-01",
+   "value": 104.6,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2018-01-01",
+   "value": 104.2,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2018-04-01",
+   "value": 104.4,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2018-07-01",
+   "value": 104.6,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2018-10-01",
+   "value": 106.0,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2019-01-01",
+   "value": 106.4,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2019-04-01",
+   "value": 105.6,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2019-07-01",
+   "value": 105.7,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2019-10-01",
+   "value": 105.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2020-01-01",
+   "value": 106.6,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2020-04-01",
+   "value": 108.2,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2020-07-01",
+   "value": 109.7,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2020-10-01",
+   "value": 112.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2021-01-01",
+   "value": 115.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2021-04-01",
+   "value": 119.3,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2021-07-01",
+   "value": 123.1,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2021-10-01",
+   "value": 126.1,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2022-01-01",
+   "value": 125.5,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2022-04-01",
+   "value": 123.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2022-07-01",
+   "value": 122.4,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2022-10-01",
+   "value": 119.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2023-01-01",
+   "value": 114.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2023-04-01",
+   "value": 111.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2023-07-01",
+   "value": 110.0,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2023-10-01",
+   "value": 109.3,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2024-01-01",
+   "value": 108.4,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2024-04-01",
+   "value": 107.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2024-07-01",
+   "value": 107.4,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2024-10-01",
+   "value": 107.5,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2025-01-01",
+   "value": 106.0,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2025-04-01",
+   "value": 105.7,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2025-07-01",
+   "value": 105.8,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2025-10-01",
+   "value": 105.7,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2026-01-01",
+   "value": 105.7,
+   "source": "BIS"
+  },
+  {
+   "key": "bis_real",
+   "period": "2026-04-01",
+   "value": 105.2,
+   "source": "BIS"
+  }
+ ],
+ "news": [
+  {
+   "id": "housing-1",
+   "topic": "housing",
+   "topic_label": "아파트 매매",
+   "rank": 1,
+   "title": "[수도권 집값 뉴스센터 리포트] 서울 아파트값 4주째 하락 -0.11%…하락 자치구 12곳으로 확대, 전세는 0.03%로 둔화",
+   "source": "https://www.newscenterkorea.com/",
+   "link": "https://news.google.com/rss/articles/CBMickFVX3lxTE9QRXItRjhWT1NEeGVuTUJHbGVNRUQtOU5XSnZjRFJCRDhCVTFyMDZXVWJqMHFVblhMbGRzUnRGSW90ei1tUjZhNXJPMkpRNVF6Xy1FVlphVC1RT2U5dnFhSXR3RFFCM3ZFVXh5MHFrXzdTdw?oc=5",
+   "published": "2026-12-25"
+  },
+  {
+   "id": "housing-2",
+   "topic": "housing",
+   "topic_label": "아파트 매매",
+   "rank": 2,
+   "title": "새해 첫 달 아파트 입주물량 '반토막'…서울 465가구뿐",
+   "source": "이데일리",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQVGM3bWlxMUNrdGgzclg2VHlIUGo5NUVVZGd4WWxtNDNWVWdrcWI4S3hLWWhOenlVcHlBMUpXaHJiLWtZSVNBcWRnR2pEUlUzOWFuVHdQVDEwVFhOR012M2RHTnR2OG5pMVMyMXRRN2lmZjFOc21TbjV1bXNPNDVLTg?oc=5",
+   "published": "2026-12-21"
+  },
+  {
+   "id": "housing-3",
+   "topic": "housing",
+   "topic_label": "아파트 매매",
+   "rank": 3,
+   "title": "서울 아파트 가격 얼마나 내렸나…은마 76㎡ 최고가보다 9억9천만원 하락",
+   "source": "https://www.diarypoint.com/",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9FdExDY2w1aExxRFRzRnRiT1hfWDdTX05nMTJnVUliaUQ0YkRvdHFlbnEzYUxmbjNtV1ZLRTE4MEpiclhud0tfWHNCWTFaU05xT3ZnbS1SQ05ZWk9uLXVFTndZV3VNbTROQ0w0?oc=5",
+   "published": "2026-12-26"
+  },
+  {
+   "id": "housing-4",
+   "topic": "housing",
+   "topic_label": "아파트 매매",
+   "rank": 4,
+   "title": "KB부동산 \"2주 연속 조정받는 서울 아파트값…영등포도 꺾여\"",
+   "source": "연합인포맥스",
+   "link": "https://news.google.com/rss/articles/CBMicEFVX3lxTFAxRnpPc0YwdExIQTRLcXZEeEYyVXE1ZUZTOWI5cG9EOEcxcHdFUjdEREtqMkJYNnB1ZWpiSWk4amJGNnVSUWN0Mmp1NlJ6YnJUeWVLVDFPTDVMXzVBcjBZTEJxQnBaLWxvd1ZBeXctSmU?oc=5",
+   "published": "2026-12-24"
+  },
+  {
+   "id": "officetel-1",
+   "topic": "officetel",
+   "topic_label": "오피스텔·빌라",
+   "rank": 1,
+   "title": "아파트 전세 피해 왔더니 ‘깡통전세’ 주의보…서울 오피스텔 전세가율 90% 육박",
+   "source": "더퍼블릭",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE44VlZVcHVIZlJTWEhLNnZHQ2VyREhqeHk3SS1mMnJOR0gwNFNWYVJZX1FnNV9LTEJTMC1KT3kyV2pqZUFzTkY1ZTZFbGlXSzJrN2dGRUJYYzBhZ2hobVBldjZZWTVXcmp1S3E40gFvQVVfeXFMTlpnT1ZyZ25QRnI3THN4RnNRRHpYemJNVXhtN2lSUXFaUDNlZ2tqU0xrX2ZJZWJRSXNrOXNmVURhenFIc0h4aUsyTmFZLW1WVWxrajhnMndET0toc0FoanFIdnVEdnNSQTdBNTJMVC1B?oc=5",
+   "published": "2026-12-24"
+  },
+  {
+   "id": "officetel-2",
+   "topic": "officetel",
+   "topic_label": "오피스텔·빌라",
+   "rank": 2,
+   "title": "아파트 사기 어려워지자 빌라로…서울 비아파트 거래 ‘절반 육박’",
+   "source": "매일경제",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE4zUExVRzFBVUpzVHlFWGQyWHZOdEhENjdrcmpFY1JQM3lLZzkxa3J5SkE0cGRrNExPM1pJMm9UNEJFTXcydEY0cllTMWhibVBjOXBEdFZ3NDA?oc=5",
+   "published": "2026-12-15"
+  },
+  {
+   "id": "officetel-3",
+   "topic": "officetel",
+   "topic_label": "오피스텔·빌라",
+   "rank": 3,
+   "title": "아파트 반등·오피스텔 뒷걸음… 10월 전국 부동산 거래 7개월 만에 반등",
+   "source": "Chosunbiz",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOekdiMi1mVVo0b1lNMHUtVkpFS0x2RzBPeENmUGVIOW1veUxXbWpOOTJjWlo5RHdvRGc2Wms1VVlVcG8tVUh6c1dsRGlfNlJBNHRIb3FQSXdUbmp1ZWQzZlhCa3pITjNoc0RPZG9rUDkwQlFIOENEYXZERTFBVmtuRVVBc3JMZmhZcFlqd3lBLVBSdnZwRzBGVtIBrAFBVV95cUxNemp6ZWhoQ01IWjliS2VaQlNnTTNZMm1XRVRrRFBWNzNuYjZhaGZtY1hHd0FTUjJtdTNxX3RQNzlfUDBxempUSkhQTzRSZmlxcmR1V1F6djhydmlZb2dzTjJSdHJpM0FLd1Zpb0pUVjZZQnpTd0dhTnZHVVBPZFdCRHExU3dlSEhuY0RuSG5namJWRWtpTXcwdTVCVXJzUUpRRXo2RnJZeVljN1B1?oc=5",
+   "published": "2026-12-15"
+  },
+  {
+   "id": "officetel-4",
+   "topic": "officetel",
+   "topic_label": "오피스텔·빌라",
+   "rank": 4,
+   "title": "서울 주택 거래 절반이 빌라·단독주택 … 아파트 거래는 반토막",
+   "source": "Queen 이코노미퀸",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTFBlQVhsU1NnNldQT3lGcDNoY09EbzdNNmRfV1pGNGdHSXBMTWdvOU42cXRYTHFFRmt5ajBHQ2xuVnNhWXV4UXVFNWFxV2NWS3hDQXRaTldfcWFDbTZsOUFfa2VMNXZ2TFVH?oc=5",
+   "published": "2026-12-14"
+  },
+  {
+   "id": "rent-1",
+   "topic": "rent",
+   "topic_label": "전세·월세",
+   "rank": 1,
+   "title": "전국 집값 꺾인다지만… 내년 서울 매매·전세 ‘나 홀로 상승’ 예고",
+   "source": "www.dt.co.kr",
+   "link": "https://news.google.com/rss/articles/CBMiTkFVX3lxTFBKTnhtbzdBaXZMSzE2UDJ1SWtXb0hVbEdLRW1JcUFqbl9vbFVFcDZNR25wNVI4Z2g0blh3SVd4MmhOOXdNcjVCT1RpRG1oUQ?oc=5",
+   "published": "2026-12-23"
+  },
+  {
+   "id": "rent-2",
+   "topic": "rent",
+   "topic_label": "전세·월세",
+   "rank": 2,
+   "title": "서울 아파트 전세 매물 지난해 초보다 28% 적어…내년 상반기 입주 감소 예상",
+   "source": "파이낸셜포스트",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTFB4OXR6ZTRMa2c4NjdUeWFKUDBiV252bDd6MEVPWkxQM080TzVkX253MVZOODFZcnVjWlhSU0w5QWZBd3FjQUdnNnIxQ1AtTzNTanB2SjlpV005MzBxdGJIZFItalJYQjBwWHpIcWxDdTU3RnFP?oc=5",
+   "published": "2026-12-23"
+  },
+  {
+   "id": "rent-3",
+   "topic": "rent",
+   "topic_label": "전세·월세",
+   "rank": 3,
+   "title": "서울 전월세 1년 새 8.7%↑…수도권 아파트도 월세가 전세 추월",
+   "source": "머니투데이",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTE9VTEZqdl9leVlTSVdLUEtGTlBHTjlhdVNQUnpIX3VpMHdLWENGOUYtQVh0NEtuSVd0b09rQ1FuaDcwVVJaQ0l1Y1RlSlFUUXdvMmtaTUdzakc2MV9KVFhEM2N1amZienFnOUk00gFwQVVfeXFMUEJjakY2Y3VRSEluUzYxZDM3Q2RLcFU3bXRBd203LWVranAwd0JaTzVSMl9EbEJyT3BDaGhYWFJiakowbnhXQkpjZ3JzS0YtbzQ1YklxVUhRT3NGRExETHZmRDVsUDNaQVlzbzJEVkhEeA?oc=5",
+   "published": "2026-12-23"
+  },
+  {
+   "id": "rent-4",
+   "topic": "rent",
+   "topic_label": "전세·월세",
+   "rank": 4,
+   "title": "내년 수도권 집값 0.7% 하락…서울 전셋값 3.7% 오름세",
+   "source": "청년일보",
+   "link": "https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1iREMwZjFjWHhKREdrV0VNX000OHE4MnhVV1NJdnRWUG9adWNwajZWZkhERUgzWXI4clBBd1JjR2Z6QUNTV3dKMjZ5c2htZkVXLWYzOFpnbFVHWWk2eW5MalRudl9zNTQ?oc=5",
+   "published": "2026-12-23"
+  },
+  {
+   "id": "loan-1",
+   "topic": "loan",
+   "topic_label": "대출·정책",
+   "rank": 1,
+   "title": "주담대 금리 연 4.98%까지…5년 고정 끝난 가계 이자 부담 커진다",
+   "source": "유스연합",
+   "link": "https://news.google.com/rss/articles/CBMiU0FVX3lxTE9fb1NZejI2Rng3WEt1WmVpQ2U1RXFzZTdvaXgxemRVaXdHS3VvYWk5TWYxZzBrWTNxSWFtQlp2ZkVyQk9YMnR5eGEtT1ZzejFBR3FN?oc=5",
+   "published": "2026-12-21"
+  },
+  {
+   "id": "loan-2",
+   "topic": "loan",
+   "topic_label": "대출·정책",
+   "rank": 2,
+   "title": "새해 대출 한도 리셋이라지만⋯은행권 ‘총량 페널티’ 변수",
+   "source": "이투데이",
+   "link": "https://news.google.com/rss/articles/CBMiVEFVX3lxTE9YajRmMExqdWFZTVBnNl9yeW9STGJ2anVHbGlkTFlMMVp4ZXE4RzVRSFAzeWM4M2ZmZzE5YnozOWJJNGFFd185dnFYekQtODlrX2dLeg?oc=5",
+   "published": "2026-12-23"
+  },
+  {
+   "id": "loan-3",
+   "topic": "loan",
+   "topic_label": "대출·정책",
+   "rank": 3,
+   "title": "고정형보다 비싸진 변동형 주담대, 갈아타려면 ‘재산정일·수수료’ 따져야",
+   "source": "Chosunbiz",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOOVM3YmJPNGo4ZUJEQUNpb2dOQ1hMbWpzX0swNy1JbkhsWkxfUFdJbzZNd0lHVXliUGtUNWV5N2FsRjBjcE5GemZxYk56b3pwdkNCNl82LXZKV3NGblNWOG05WldWZmlKMDJVVFNSa0txWWFJMHlvRDBpazZEZjRlcNIBlAFBVV95cUxONkUyRWNKVHNtQ01NWUdJblVPMkUzWUtkaXZDVXZTQWFaN2dna0RsbUQwTVhmenNtYV96dzRpWDdEbS1hUnhMUnRRYS04N0FodWFldFhheW9NN0RtTURuSjh1TXhYLTJGcjg4dUd2bWhaS1pORFBPTzgwbEQzSVNxeFI4MnpaRHk2UllHUktPN21sVFF0?oc=5",
+   "published": "2026-12-25"
+  },
+  {
+   "id": "loan-4",
+   "topic": "loan",
+   "topic_label": "대출·정책",
+   "rank": 4,
+   "title": "주담대 말고 기업·투자…1년 새 잔액 114조원 증가",
+   "source": "더리브스",
+   "link": "https://news.google.com/rss/articles/CBMia0FVX3lxTFA5TEFwU2FIZUx2T2tSQlByMXZvVVNOZXNxREIxOG1uTTVWY1Q1UFNnNnhscTNJS0dZUWRSeV9wa1doYXliTS05QUJKYWRac1lLMzZLMC1vWWpQcHEyOTFfOFdLcGNqTjlQaVJN?oc=5",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "building-1",
+   "topic": "building",
+   "topic_label": "꼬마빌딩·상업용",
+   "rank": 1,
+   "title": "빌딩 투자 성공의 조건…전망을 읽고, 시간을 설계하라 [김용남의 부동산 자산관리]",
+   "source": "한국경제",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBPSzh6b1IzWGJkOHl4RE1obXI5ZC1VMUgzbS1LMklqQndBd19hQWYyelZsbDJMZjFoZkt3TFlQanBad2xOaUg3aXVkN0VTNngwU2F6NXhrRzd3UQ?oc=5",
+   "published": "2026-12-23"
+  },
+  {
+   "id": "building-2",
+   "topic": "building",
+   "topic_label": "꼬마빌딩·상업용",
+   "rank": 2,
+   "title": "\"오피스 시장 양극화…신흥업무지구 수서·성수 유망\"",
+   "source": "한국경제",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTE1CY0lZdncyV2ZFMUZhN3R1akJpQTJoY1MwZ010MlE4Vkg4Z3BYb0FGZWlPNWFKbGNYQ0JMNFhyeWZ1MFR1V25pWjlCS0g3OTZ4T01WeUVpTW9sZw?oc=5",
+   "published": "2026-12-22"
+  },
+  {
+   "id": "building-3",
+   "topic": "building",
+   "topic_label": "꼬마빌딩·상업용",
+   "rank": 3,
+   "title": "신촌 상가 경매 속출…4차례 유찰 끝 반값 낙찰도",
+   "source": "https://www.2news.co.kr/",
+   "link": "https://news.google.com/rss/articles/CBMiaEFVX3lxTE05M20yLUpNZ1czaDgxUnc5dmtnTnNnVmJsM3h2VGRMc0VuLTJNbHlNd2JyTllzRURfQjFGUVMtUFZxMGI2Sk5xaE81X0lRanVJaGN6Wm83UHNEMGZLVnVHQ2lqSkJtUHFS?oc=5",
+   "published": "2026-12-21"
+  },
+  {
+   "id": "building-4",
+   "topic": "building",
+   "topic_label": "꼬마빌딩·상업용",
+   "rank": 4,
+   "title": "손예진 건물은 2년 공실,옥주현은 경매 위기…불패 신화 깨진 스타 빌딩",
+   "source": "땅집고",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5fakVOR25vQWN0anQ4TmF6MlgzWXJGOWhzRmwxQ1VJZzdHOXBET3NtTmExSnZsVldVVzVld2tVdE5ib3htbjdVYkpkY2Fub0I3alVMaG5UbTF2LTBlX1p2TjBJbFowWXNRYkphT0NZWTJ3eGNlTnFkOVFwaXBNNkXSAXNBVV95cUxPQ1RJU3ZvaVNNTTNYdzNSdkNZVGt0dDlsN3NKNlJnMGhRYnpZMHNVUGFuRWhEMUE1U2I1eVlEWGNkN19KX1NFQ2JKSlJjVnozSzN1d2NOLUlVRTVHZVFzQUZ0d2dpRTQzRm5DMllia25VM0VJ?oc=5",
+   "published": "2026-12-21"
+  },
+  {
+   "id": "expert-1",
+   "topic": "expert",
+   "topic_label": "전문가 글",
+   "rank": 1,
+   "title": "[천살의 부동산 칼럼] 전국 업무·상업시설 경매 1만 건 돌파의 경고… 25년 만의 매물 홍수 속 ‘알짜 상가·꼬마빌딩’ 옥석 가리기",
+   "source": "시사매거진",
+   "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFBkb21ubEhNX0dNZDlKNUV6d2hCSHZ0VXB2WTItV0RVUVRfdGx1ZW5kWDBQWHZmVkZQOW1CNzd4elJCczFDcUVnSE43MUR0dWF4LVMtbXBWRjVQeEd3XzdvU3BB?oc=5",
+   "published": "2026-12-21"
+  },
+  {
+   "id": "expert-2",
+   "topic": "expert",
+   "topic_label": "전문가 글",
+   "rank": 2,
+   "title": "강남 꼬마빌딩의 역설…공실에도 건물주는 왜 임대료 못 내릴까 [김용남의 부동산 자산관리]",
+   "source": "한국경제",
+   "link": "https://news.google.com/rss/articles/CBMiWkFVX3lxTFBpM0pmQWp2a2l4RjVFZTVXenZMUlNSMTRvMDhpYXVVUkl1LWg5cU1XaERWeFZtaFM2TjF3WW5nSnNsSWlnSzlYamt5NEctY1BnaGVwZ29lTWJnZw?oc=5",
+   "published": "2026-12-10"
+  }
+ ]
+}
