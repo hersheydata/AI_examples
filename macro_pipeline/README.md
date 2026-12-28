@@ -79,11 +79,12 @@ python -m macro_pipeline.dashboard_export --article-only
 - 부동산 탭의 개인 조건(소득, 현금 등)은 화면에서 입력하고 아티팩트의 사용자별 저장소(`re_profile`)에만 저장한다.
   이 저장소는 공개이므로 데이터 파일, 글, 커밋에 개인 수치를 적지 않는다. 로컬 서버에서는 저장되지 않는다.
 - `data/digital/<날짜>.json`: "디지털 자산" 탭. `python -m macro_pipeline.digital_assets` 가 만든다(daily 작업에 포함).
-  구조는 나라 × 주제 격자다. 나라는 `COUNTRIES`(한국 = 국내, 미국·싱가포르 = 필수, 태국·인도네시아·베트남·말레이시아·필리핀 = 동남아 주요국,
-  나머지 아세안 = 관찰 한 줄), 주제는 `THEMES`(규제·라이선스, 스테이블코인·결제, 토큰화·CBDC, 투자상품·시장) 네 가지.
-  나라를 늘리려면 `COUNTRIES`·`DISPLAY_ORDER` 에 한 줄씩 추가하고 `cells` 4행, `outlook` 1행을 쓰면 된다(화면·API 수정 불필요).
+  탭은 두 분야(`SECTORS`)로 나뉜다: 증권업(`sec`: 토큰증권, 투자상품, 거래소·사업자 규제)과 지급결제(`pay`: 스테이블코인, CBDC·예금토큰).
+  분야마다 나라 × 주제 격자가 하나씩 있다. 나라는 `COUNTRIES`(한국 = 국내, 미국·싱가포르 = 필수, 태국·인도네시아·베트남·말레이시아·필리핀 = 동남아 주요국,
+  나머지 아세안 = 관찰 한 줄), 주제는 `THEMES`. 가격·지표·결론·판단·뉴스도 한 분야에만 속한다(`sector`).
+  나라를 늘리려면 `COUNTRIES`·`DISPLAY_ORDER` 에 한 줄씩 추가하고 `cells` 5행, `outlook` 2행(`나라/분야`)을 쓰면 된다(API 수정 불필요, 화면은 필터 버튼만 추가).
   자동: 가격(Yahoo: BTC·ETH·COIN·CRCL, 1년 일별 값은 `history` 에 합류)과 나라별 뉴스(Google News, 14일). 사람이 읽고 채우는 부분:
-  `brief`(결론), `kpis`(시장 규모), `cells`(격자, `stage` = live·pilot·draft·blocked·unknown), `outlook`(한 줄 판단·다음 볼 것),
+  `brief`(제목 1개, 분야별 `lead` 1개와 `point`), `kpis`(시장 규모), `cells`(격자, `stage` = live·pilot·draft·blocked·unknown), `outlook`(한 줄 판단·다음 볼 것),
   뉴스의 `title_ko`. 직전 파일에서 이어받고, 출처·링크·기준일이 없으면 `--check` 가 잡는다. 확인하지 못한 칸은 `unknown` 으로 둔다.
 - `design_system/`: 대시보드 UI의 디자인 시스템 원본 (`tokens.json`, `components/bundle.css`,
   컴포넌트별 `preview.html` = 스토리, `README.md` = 가이드). 아티팩트

@@ -23,6 +23,14 @@ def test_each_story_goes_to_one_country():
     assert da.country_of("North Korean hackers steal crypto") is None
 
 
+def test_each_story_goes_to_one_sector():
+    assert da.classify("금융위, 토큰증권 장외거래소 인가") == ("sec", ["sto", "invest", "rules"])
+    assert da.classify("Stablecoin rules for exchanges take effect") == ("pay", ["stable"])
+    assert da.classify("Maybank tests tokenised deposits") == ("pay", ["cbdc"])
+    assert da.classify("한국은행 예금토큰 실거래 시작") == ("pay", ["cbdc"])
+    assert da.classify("Police arrest crypto miners") == (None, [])
+
+
 def test_news_drops_noise_and_repeated_events():
     rows = da.pick_news([
         _item("BSP and SEC tighten oversight of Philippine crypto firms"),
@@ -30,7 +38,7 @@ def test_news_drops_noise_and_repeated_events():
         _item("Bitcoin price prediction for Philippines traders"),
         _item("Philippines exports rise in December"),
     ])
-    assert [r["country"] for r in rows] == ["ph"] and rows[0]["id"] == "ph-1"
+    assert [r["country"] for r in rows] == ["ph"] and rows[0]["id"] == "ph-sec-1"
 
 
 def test_registry_and_grid_are_complete(data_dir):
@@ -39,8 +47,11 @@ def test_registry_and_grid_are_complete(data_dir):
     data = json.loads(newest.read_text())
     assert da.check(data) == []
     data["cells"] = [c for c in data["cells"] if c["id"] != "vn/rules"]
+    data["outlook"] = [o for o in data["outlook"] if o["id"] != "sg/pay"]
+    data["brief"] = [b for b in data["brief"] if b.get("sector") != "pay"]
     data["cells"][0]["link"] = None
     problems = da.check(data)
+    assert any("outlook/sg/pay" in p for p in problems) and "brief: lead of pay is required" in problems
     assert "cells/vn/rules: missing" in problems and any("link" in p for p in problems)
 
 

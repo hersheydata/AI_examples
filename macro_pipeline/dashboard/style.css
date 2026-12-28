@@ -129,9 +129,15 @@ a.mt-tech-title:hover { text-decoration-color: currentColor; }
 
 /* digital assets: country x theme */
 .mt-da { word-break: keep-all; }
+.mt-da-leads p { margin: 0 0 var(--cds-gap-sm); line-height: 1.6; }
+.mt-da-leads strong { display: block; }
+.mt-da-tabs button { font-size: inherit; padding: 8px 20px; }
+.mt-da .mt-fig[hidden] { display: none; }
+.mt-da-tabs { margin-top: var(--cds-gap-sm); }
 .mt-da-grid th, .mt-da-grid td { text-align: left; vertical-align: top; white-space: normal; min-width: 8.5em; }
 .mt-da-grid th:first-child, .mt-da-grid td:first-child { min-width: 5.5em; }
 .mt-da-grid td span { display: block; }
+@media (max-width: 480px) { .mt-da-grid :is(th, td), .mt-da-grid :is(th, td):first-child { min-width: 0; padding: 8px 4px; font-size: var(--cds-font-size-caption); } }
 .mt-da-grid tr[data-first="true"] td { border-top: 1px solid var(--color-fg-muted); }
 .mt-stage { display: inline-block; width: fit-content; font-size: var(--cds-font-size-caption); line-height: 1.4; border: 1px solid var(--color-fg-muted); border-radius: 999px; padding: 1px 9px; margin-bottom: 4px; white-space: nowrap; }
 .mt-da-grid td .mt-stage { display: inline-block; }
