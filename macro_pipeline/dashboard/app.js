@@ -763,9 +763,29 @@ dash.draw('da-sector-name', (h) => {
   const s = daSchema('sector').find((r) => r.id === daSector);
   h.textContent = s ? `${s.name_ko}: ${s.scope}` : stateWord('da_schema');
 });
-dash.draw('da-points', (ul) => {
-  const items = daRows('da_brief').filter((r) => r.kind === 'point');
-  ul.replaceChildren(...(items.length ? items.map((r) => mark(el('li', null, r.text), 'da_brief', 'text', r.id)) : [el('li', null, stateWord('da_brief'))]));
+const daStory = (n, tags) => {
+  const li = el('li'), safe = /^https?:\/\//.test(n.link || ''), title = mark(el(safe ? 'a' : 'span', 'mt-tech-title', n.title_ko || n.title), 'da_news', n.title_ko ? 'title_ko' : 'title', n.id);
+  if (safe) Object.assign(title, {href: n.link, target: '_blank', rel: 'noopener noreferrer'});
+  li.append(title, el('span', 'mt-news-meta', [n.source, n.published ? n.published.slice(5).replace('-', '/') : '', ...tags].filter(Boolean).join(' · ')));
+  return li;
+};
+dash.draw('da-lenses', (grid) => {
+  if (emptyBox(grid, 'da_schema')) return;
+  const countryName = Object.fromEntries(daSchema('country').map((c) => [c.id, c.name_ko]));
+  grid.replaceChildren(...daSchema('lens').map((x) => {
+    const card = el('article', 'mt-card mt-tech-card mt-da-card'), notes = el('ul', 'mt-da-notes'), list = el('ol', 'mt-tech-list');
+    card.id = `da-lens-${x.id}`;
+    notes.append(...daRows('da_brief').filter((r) => r.kind === 'lens' && r.lens === x.id).map((r) => {
+      const li = el('li');
+      li.append(mark(el('span', null, r.text), 'da_brief', 'text', r.id), srcLine(r));
+      return li;
+    }));
+    const items = daRows('da_news').filter((n) => n.lens === x.id).sort((a, b) => a.rank - b.rank);
+    if (!items.length) list.append(el('li', 'mt-note', rows('da_news') ? '최근 기사가 없습니다.' : stateWord('da_news')));
+    list.append(...items.map((n) => daStory(n, [countryName[n.country]])));
+    card.append(el('h3', 'mt-h3', x.name_ko), notes, el('p', 'mt-da-sub', '최근 뉴스'), list);
+    return card;
+  }));
 });
 dash.draw('da-prices', (box) => {
   if (emptyBox(box, 'da_prices')) return;
@@ -840,15 +860,9 @@ dash.draw('da-cards', (grid) => {
       if (cell.source) box.append(srcLine(cell));
       more.append(box);
     }
-    const list = el('ol', 'mt-tech-list'), items = daRows('da_news').filter((n) => n.country === c.id).sort((a, b) => a.rank - b.rank);
-    if (!items.length) list.append(el('li', 'mt-note', rows('da_news') ? '최근 기사가 없습니다.' : stateWord('da_news')));
-    for (const n of items) {
-      const li = el('li'), safe = /^https?:\/\//.test(n.link || ''), title = mark(el(safe ? 'a' : 'span', 'mt-tech-title', n.title_ko || n.title), 'da_news', n.title_ko ? 'title_ko' : 'title', n.id);
-      if (safe) Object.assign(title, {href: n.link, target: '_blank', rel: 'noopener noreferrer'});
-      const tags = (n.themes || '').split(',').map((s) => themeName[s.trim()]).filter(Boolean);
-      li.append(title, el('span', 'mt-news-meta', [n.source, n.published ? n.published.slice(5).replace('-', '/') : '', ...tags].filter(Boolean).join(' · ')));
-      list.append(li);
-    }
+    const list = el('ol', 'mt-tech-list'), items = daRows('da_news').filter((n) => !n.lens && n.country === c.id).sort((a, b) => a.rank - b.rank);
+    if (!items.length) list.append(el('li', 'mt-note', rows('da_news') ? '위 네 갈래에 실린 것 외에 최근 기사가 없습니다.' : stateWord('da_news')));
+    list.append(...items.map((n) => daStory(n, (n.themes || '').split(',').map((t) => themeName[t.trim()]))));
     card.append(more, list);
     return card;
   }));
@@ -862,7 +876,7 @@ const showSector = (id) => {
   daSector = id;
   document.querySelectorAll('[data-da-sector]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.daSector === id)));
   for (const only of ['da-rebase', 'da-price-note']) document.getElementById(only).hidden = id !== 'sec';
-  ['da-sector-name', 'da-points', 'da-prices', 'da-kpis', 'da-rebase', 'da-grid-head', 'da-grid', 'da-cards'].forEach((name) => dash.draw(name));
+  ['da-sector-name', 'da-lenses', 'da-prices', 'da-kpis', 'da-rebase', 'da-grid-head', 'da-grid', 'da-cards'].forEach((name) => dash.draw(name));
 };
 document.querySelectorAll('[data-da-sector]').forEach((b) => b.addEventListener('click', () => { showSector(b.dataset.daSector); dash.setLink(b.id); }));
 

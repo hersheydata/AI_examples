@@ -131,6 +131,9 @@ a.mt-tech-title:hover { text-decoration-color: currentColor; }
 .mt-da { word-break: keep-all; }
 .mt-da-leads p { margin: 0 0 var(--cds-gap-sm); line-height: 1.6; }
 .mt-da-leads strong { display: block; }
+@media (min-width: 720px) { .mt-tech-grid.mt-da-lenses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.mt-da-notes { margin: 0; padding-left: 1.2em; display: grid; gap: var(--cds-gap-sm); line-height: 1.6; }
+.mt-da-sub { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .mt-da-tabs button { font-size: inherit; padding: 8px 20px; }
 .mt-da .mt-fig[hidden] { display: none; }
 .mt-da-tabs { margin-top: var(--cds-gap-sm); }

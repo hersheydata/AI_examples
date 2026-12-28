@@ -14,6 +14,8 @@ Structure: two sectors, each a grid of country x theme
   region is covered without gaps or overlaps. To add a country (or move one out of the watch
   row), add one entry here and its rows in ``cells`` and ``outlook``: the export, the API and
   the page read the registry and need no change.
+* ``LENSES`` cut each sector the other way: regulation, business, market and technology, for the whole
+  world and not only the listed countries. Each has sourced notes (``brief`` rows of kind ``lens``) and its own news.
 * ``THEMES`` are the questions asked of every country, so the columns compare like with like.
 
 Content
@@ -34,6 +36,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
@@ -47,6 +50,7 @@ DA_DIR = config.DATA_DIR / "digital"
 CURATED = ["brief", "kpis", "cells", "outlook"]
 NEWS_DAYS = 14
 PER_CARD = 3  # stories per country and sector
+PER_LENS = 5  # stories per sector and lens, at most half of them Korean
 
 # id, Korean name, English name, group, regulators, Google News subject, title pattern.
 # News goes to the first country (in this order, the United States last) whose pattern the title matches.
@@ -61,7 +65,7 @@ COUNTRIES = [
      r"cambodia|\blaos\b|myanmar|brunei|timor|\basean\b|southeast asia|캄보디아|라오스|미얀마|브루나이|아세안|동남아"),
     # after the entries above: "업비트 싱가포르" or "빗썸, 필리핀 …" is a story about the other country
     ("kr", "한국", "South Korea", "home", "금융위원회, 한국은행", "\"South Korea\" OR Korean",
-     r"(?<!north )(?<!north-)korea|\bkrw\b|upbit|bithumb|dunamu|한국|국내|금융위|금감원|한은|원화|정무위|국회|업비트|빗썸|두나무|토큰증권|디지털자산기본법"),
+     r"(?<!north )(?<!north-)korea|\bkrw\b|upbit|bithumb|dunamu|한국|국내|금융위|금감원|한은|원화|정무위|국회|업비트|빗썸|두나무|토큰증권|디지털자산기본법|kakao|k ?bank\b|카카오|네이버|토스|케이뱅크|예탁결제원|코스콤|헥토|쿠콘|NHN"),
     ("us", "미국", "United States", "core", "SEC, CFTC, OCC, 연준", "SEC OR CFTC OR Senate OR Congress OR \"Bitcoin ETF\" OR \"GENIUS Act\"",
      None),  # matched by _US_NAMED and _US_BODY below
 ]
@@ -80,9 +84,30 @@ GROUPS = {"home": "국내", "core": "필수", "sea": "동남아 주요국", "wat
 
 # id, Korean name, what it covers
 SECTORS = [
-    ("sec", "증권업", "토큰증권(STO), 투자상품, 거래소 규제"),
-    ("pay", "지급결제", "스테이블코인, CBDC, 예금토큰"),
+    ("sec", "증권업", "토큰으로 발행·거래·결제되는 증권"),
+    ("pay", "지급결제", "결제·정산·송금에 쓰이는 '화폐'로서의 스테이블코인"),
 ]
+
+# id, Korean name, title pattern, search words (English, Korean) per sector. A headline takes the first match in LENS_ORDER.
+LENSES = [
+    ("reg", "규제", r"regulat|licen[cs]|\bbills?\b|\bact\b|\blaws?\b|\brules?\b|\bban\b|congress|senate|parliament|central bank|treasury|\bSEC\b|\bOCC\b|\bMiCA\b|"
+                    r"규제|법안|기본법|시행령|개정|입법|인가|허가|감독|금융위|국회",
+     {"sec": ('(tokenized OR tokenization) (SEC OR regulation OR rule OR law)', "토큰증권 (규제 OR 시행령 OR 금융위 OR 인가)"),
+      "pay": ("stablecoin (regulation OR rules OR law OR license)", "스테이블코인 (규제 OR 법안 OR 한국은행 OR 외국환거래법)")}),
+    ("biz", "사업", r"launch|partner|acqui|\bjoins?\b|deal|pilot|bank|visa|mastercard|stripe|paypal|circle|tether|coinbase|dtcc|nasdaq|nyse|blackrock|merchant|"
+                    r"출시|제휴|협력|맞손|협약|MOU|진출|인수|사업|은행|증권|카드|페이|플랫폼|컨소시엄",
+     {"sec": ('(tokenized OR tokenization) (DTCC OR Nasdaq OR NYSE OR BlackRock OR broker) launch', "토큰증권 (증권사 OR 협약 OR 플랫폼 OR 컨소시엄)"),
+      "pay": ("stablecoin (Visa OR Mastercard OR Stripe OR PayPal OR bank) (payments OR remittance)", "스테이블코인 (결제 OR 송금 OR 정산) (협력 OR 출시 OR 카드 OR 은행)")}),
+    ("mkt", "시장", r"market (?:cap|size|share)|volumes?\b|supply|billion|trillion|record|growth|surge|inflow|outflow|adoption|demand|share of|report|forecast|"
+                    r"시가총액|거래량|거래액|시장 ?규모|조원|조 원|억 ?달러|급증|성장|전망|점유율|수요|보고서",
+     {"sec": ('tokenized (stocks OR treasuries OR funds) (market OR volume OR billion)', "(토큰화 OR 토큰증권) (시장 규모 OR 전망 OR 거래액)"),
+      "pay": ("stablecoin (supply OR volume OR adoption) (payments OR remittance)", "스테이블코인 (시가총액 OR 거래액 OR 결제액 OR 전망)")}),
+    ("tech", "기술", r"mainnet|testnet|\blayer[- ]?[12]\b|interoperab|cross-chain|protocol|\bAI\b|agentic|\bagents?\b|wallets?\b|smart contract|\bledger\b|x402|infrastructure|quantum|on-?chain|security flaw|"
+                     r"블록체인|메인넷|분산원장|지갑|에이전트|인프라|기술|시스템|상호운용|온체인|프로토콜|양자",
+     {"sec": ('(tokenized OR tokenization) securities (blockchain OR ledger OR interoperability OR infrastructure)', "토큰증권 (분산원장 OR 예탁결제원 OR 인프라 OR 시스템)"),
+      "pay": ("stablecoin (mainnet OR \"AI agents\" OR wallet OR interoperability OR x402)", "스테이블코인 (블록체인 OR 지갑 OR AI OR 메인넷 OR 인프라)")}),
+]
+LENS_ORDER = ["reg", "tech", "mkt", "biz"]
 
 # id, sector, Korean name, the question every country answers, title pattern for news tags
 THEMES = [
@@ -93,7 +118,9 @@ THEMES = [
     ("rules", "sec", "거래소·사업자 규제", "거래소와 사업자에게 적용되는 법이 있는가, 누가 허가하는가",
      r"regulat|licen[cs]|\bbill\b|\bact\b|\blaws?\b|\brules?\b|framework|circular|compliance|\btax|oversight|규제|법안|기본법|인가|허가|과세|감독"),
     ("stable", "pay", "스테이블코인", "법정화폐 연동 코인을 발행하고 결제·송금에 쓸 수 있는가",
-     r"stablecoin|payment|remittance|\busdt\b|\busdc\b|tether|\bcircle\b|genius act|스테이블코인|결제|송금|테더"),
+     r"stablecoin|\busdt\b|\busdc\b|tether|\bcircle\b|genius act|스테이블코인|테더"),
+    ("use", "pay", "결제·송금 활용", "가맹점 결제, 기업 정산, 해외 송금에 실제로 쓰이는가",
+     r"payments?\b|remittance|merchant|settlement|payroll|cross-border|결제|송금|정산|가맹점"),
     ("cbdc", "pay", "CBDC·예금토큰", "중앙은행 디지털화폐와 은행 예금토큰이 어디까지 왔는가",
      r"\bcbdcs?\b|central bank digital|digital (?:currency|rupiah|dong|peso|baht|ringgit|kip)|deposit tokens?|tokeni[sz]ed deposit|예금 ?토큰|디지털 ?화폐|프로젝트 한강"),
 ]
@@ -126,51 +153,87 @@ def country_of(title: str) -> str | None:
 def classify(title: str) -> tuple:
     """(sector, theme ids) of a headline. Payments win: a stablecoin or CBDC story is one whatever else it mentions."""
     hits = [t for t in THEMES if re.search(t[4], title, re.I)]
-    sector = "pay" if any(t[1] == "pay" for t in hits) else "sec" if hits else None
+    money, securities = any(t[0] in ("stable", "cbdc") for t in hits), any(t[1] == "sec" for t in hits)
+    sector = "sec" if securities and not money else "pay" if hits else None  # "settlement" of a tokenized bond stays with securities
     return sector, [t[0] for t in hits if t[1] == sector]
 
 
-def pick_news(items: list) -> list:
-    """Rows from raw stories: one country and sector per story, one headline per event, most covered first."""
-    pools, seen = {(c, s[0]): [] for c in DISPLAY_ORDER for s in SECTORS}, set()
+def lens_of(title: str) -> str | None:
+    pattern = {x[0]: x[2] for x in LENSES}
+    return next((x for x in LENS_ORDER if re.search(pattern[x], title, re.I)), None)
+
+
+def usable(items: list) -> list:
+    """Stories on the subject, without noise or repeated headlines, with their sector and themes."""
+    out, seen = [], set()
     for item in items:
-        key = _key(item["title"])
-        if key in seen or not _TOPIC.search(item["title"]) or _NOISE.search(item["title"]):
+        key, (sector, themes) = _key(item["title"]), classify(item["title"])
+        if key in seen or not sector or not _TOPIC.search(item["title"]) or _NOISE.search(item["title"]):
             continue
         seen.add(key)
-        country = country_of(item["title"])
-        sector, themes = classify(item["title"])
-        if country and sector:
-            pools[country, sector].append({**item, "themes": themes})
-    rows = []
-    for (country, sector), pool in pools.items():
-        picked = []
-        for item in _coverage(pool, _GENERIC):
-            words = _words(item["title"]) - _GENERIC
-            if any(len(words & (_words(p["title"]) - _GENERIC)) >= 2 for p in picked):
-                continue
-            picked.append(item)
-            if len(picked) >= PER_CARD:
-                break
-        rows += [{"id": f"{country}-{sector}-{n}", "country": country, "sector": sector, "rank": n, "title": i["title"], "title_ko": None, "source": re.sub(r"^(?:https?://)?(?:www\.)?|/$", "", i["source"]), "link": i["link"],
-                  "lang": i["lang"], "published": i["published"].astimezone(KST).date().isoformat() if i["published"] else None,
-                  "themes": ", ".join(i["themes"])} for n, i in enumerate(picked, 1)]
+        out.append({**item, "sector": sector, "themes": themes, "country": country_of(item["title"])})
+    return out
+
+
+def choose(pool: list, limit: int, taken: list, korean: int | None = None) -> list:
+    """Most covered stories of a pool, skipping events in ``taken`` (word sets, extended in place)."""
+    picked = []
+    for item in _coverage(pool, _GENERIC):
+        words = _words(item["title"]) - _GENERIC
+        if any(len(words & t) >= 2 for t in taken):
+            continue
+        if korean is not None and item["country"] == "kr" and sum(p["country"] == "kr" for p in picked) >= korean:
+            continue
+        picked.append(item)
+        taken.append(words)
+        if len(picked) >= limit:
+            break
+    return picked
+
+
+def news_row(rid: str, rank: int, item: dict, **group) -> dict:
+    return {"id": rid, **group, "rank": rank, "title": item["title"], "title_ko": None,
+            "source": re.sub(r"^(?:https?://)?(?:www\.)?|/$", "", item["source"]), "link": item["link"], "lang": item["lang"],
+            "published": item["published"].astimezone(KST).date().isoformat() if item["published"] else None,
+            "themes": ", ".join(item["themes"])}
+
+
+def pick_news(items: list) -> list:
+    """Rows from raw stories. The lens cards choose first (any country), then the country cards take what is left."""
+    stories, rows, taken = usable(items), [], []
+    for sector, *_ in SECTORS:
+        for lens, *_ in LENSES:
+            pool = [i for i in stories if i["sector"] == sector and lens_of(i["title"]) == lens]
+            rows += [news_row(f"{sector}-{lens}-{n}", n, i, sector=sector, lens=lens, country=i["country"])
+                     for n, i in enumerate(choose(pool, PER_LENS, taken, korean=PER_LENS // 2), 1)]
+    for country in DISPLAY_ORDER:
+        for sector, *_ in SECTORS:
+            pool = [i for i in stories if i["sector"] == sector and i["country"] == country]
+            rows += [news_row(f"{country}-{sector}-{n}", n, i, sector=sector, lens=None, country=country)
+                     for n, i in enumerate(choose(pool, PER_CARD, taken), 1)]
     return rows
 
 
 def fetch_news(errors: list) -> list:
     since = datetime.now(timezone.utc) - timedelta(days=NEWS_DAYS)
-    items = []
     searches = [(cid, edition, q) for cid, name, _, _, _, query, _ in COUNTRIES for en, ko in SECTOR_QUERY.values()
                 for edition, q in (("us", f"({query}) {en}"), ("kr", f"{KO_QUERY.get(cid, name)} {ko}"))
                 if (cid, edition) != ("kr", "us")]  # Korean headlines need no translation and would repeat the English ones
-    for cid, edition, q in searches:
+    searches += [(f"{sector}/{lens}", edition, q) for lens, _, _, queries in LENSES for sector, pair in queries.items()
+                 for edition, q in zip(("us", "kr"), pair)]
+
+    def search(job: tuple) -> list:
+        cid, edition, q = job
         try:
             feed = _parse_feed(_get("https://news.google.com/rss/search",
                                     params={"q": f"{q} when:{NEWS_DAYS}d", **_EDITIONS[edition]}).content, edition)
-            items += [i for i in feed if i["title"] and i["published"] and i["published"] >= since]
         except Exception as exc:
             errors.append(f"google news {cid}/{edition}: {type(exc).__name__}")
+            return []
+        return [i for i in feed if i["title"] and i["published"] and i["published"] >= since]
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        items = [i for found in pool.map(search, searches) for i in found]
     return pick_news(items)
 
 
@@ -194,6 +257,7 @@ def schema_rows() -> list:
     rows = [{"id": cid, "type": "country", "order": n, "name_ko": by_id[cid][1], "name_en": by_id[cid][2], "group": by_id[cid][3],
              "group_label": GROUPS[by_id[cid][3]], "scope": by_id[cid][4]} for n, cid in enumerate(DISPLAY_ORDER, 1)]
     rows += [{"id": s[0], "type": "sector", "order": n, "name_ko": s[1], "scope": s[2]} for n, s in enumerate(SECTORS, 1)]
+    rows += [{"id": x[0], "type": "lens", "order": n, "name_ko": x[1]} for n, x in enumerate(LENSES, 1)]
     return rows + [{"id": t[0], "type": "theme", "sector": t[1], "order": n, "name_ko": t[2], "scope": t[3]} for n, t in enumerate(THEMES, 1)]
 
 
@@ -231,6 +295,8 @@ def check(data: dict) -> list:
 
     def sourced(part: str) -> None:
         for r in data.get(part) or []:
+            if part == "brief" and r.get("kind") != "lens":
+                continue  # the title and leads sum up sourced rows
             if r.get("stage") == "unknown":
                 continue  # an honest gap has nothing to cite
             if not r.get("source") or not str(r.get("link", "")).startswith("http"):
@@ -256,9 +322,12 @@ def check(data: dict) -> list:
     if not any(r.get("kind") == "title" for r in brief):
         bad.append("brief: title is required")
     for sector in sectors:
-        bad += [f"brief: {kind} of {sector} is required" for kind in ("lead", "point")
-                if not any(r.get("kind") == kind and r.get("sector") == sector for r in brief)]
+        if not any(r.get("kind") == "lead" and r.get("sector") == sector for r in brief):
+            bad.append(f"brief: lead of {sector} is required")
+        bad += [f"brief: lens {x[0]} of {sector} is required" for x in LENSES
+                if not any(r.get("kind") == "lens" and r.get("sector") == sector and r.get("lens") == x[0] for r in brief)]
     bad += [f"kpis/{r.get('id')}: sector is required" for r in data.get("kpis") or [] if r.get("sector") not in sectors]
+    sourced("brief")
     sourced("cells")
     sourced("kpis")
     return bad
