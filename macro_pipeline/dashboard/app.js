@@ -741,19 +741,35 @@ const showPane = (id) => {
 };
 document.querySelectorAll('[data-re-tab]').forEach((b) => b.addEventListener('click', () => { showPane(b.dataset.reTab); dash.setLink(b.dataset.reTab); }));
 
-// ---- digital assets: one row per country, one column per theme (both come from da_schema) ------
+// ---- digital assets: two sectors (증권업, 지급결제), each one row per country and one column per theme (all from da_schema) ------
 const STAGE_NAME = {live: '시행', pilot: '시험', draft: '논의', blocked: '제한', unknown: '미확인'};
 const daSchema = (type) => (rows('da_schema') || []).filter((r) => r.type === type).sort((a, b) => a.order - b.order);
+let daSector = 'sec';
+const daThemes = () => daSchema('theme').filter((t) => t.sector === daSector);
+const daRows = (id) => (rows(id) || []).filter((r) => r.sector === daSector);
 const daCell = (country, theme) => (rows('da_cells') || []).find((r) => r.country === country && r.theme === theme);
 const stagePill = (c) => { const p = el('span', 'mt-stage', STAGE_NAME[c?.stage] || STAGE_NAME.unknown); p.dataset.stage = c?.stage || 'unknown'; return p; };
 let daGroup = 'all';
+dash.draw('da-leads', (box) => {
+  const leads = (rows('da_brief') || []).filter((r) => r.kind === 'lead');
+  if (!leads.length) return box.replaceChildren(el('p', 'mt-note', stateWord('da_brief')));
+  box.replaceChildren(...daSchema('sector').map((s) => [s, leads.find((r) => r.sector === s.id)]).filter(([, r]) => r).map(([s, r]) => {
+    const line = el('p');
+    line.append(el('strong', null, s.name_ko), mark(el('span', null, r.text), 'da_brief', 'text', r.id));
+    return line;
+  }));
+});
+dash.draw('da-sector-name', (h) => {
+  const s = daSchema('sector').find((r) => r.id === daSector);
+  h.textContent = s ? `${s.name_ko}: ${s.scope}` : stateWord('da_schema');
+});
 dash.draw('da-points', (ul) => {
-  const items = (rows('da_brief') || []).filter((r) => r.kind === 'point');
+  const items = daRows('da_brief').filter((r) => r.kind === 'point');
   ul.replaceChildren(...(items.length ? items.map((r) => mark(el('li', null, r.text), 'da_brief', 'text', r.id)) : [el('li', null, stateWord('da_brief'))]));
 });
 dash.draw('da-prices', (box) => {
   if (emptyBox(box, 'da_prices')) return;
-  const cards = rows('da_prices').map((r) => {
+  const cards = daRows('da_prices').map((r) => {
     const card = el('article', 'mt-kpi'), value = el('div', 'mt-kpi-value', fmt(r.value, r.digits)), chg = el('div', 'mt-delta', delta(r.chg_1d, r.chg_unit)), line = el('div', 'mt-spark');
     card.id = `da-price-${r.key}`;
     Object.assign(value.dataset, {source: 'da_prices', field: 'value', where: `key=${r.key}`});
@@ -767,7 +783,7 @@ dash.draw('da-prices', (box) => {
 });
 dash.draw('da-kpis', (box) => {
   if (emptyBox(box, 'da_kpis')) return;
-  box.replaceChildren(...rows('da_kpis').map((r) => {
+  box.replaceChildren(...daRows('da_kpis').map((r) => {
     const card = el('article', 'mt-kpi');
     card.id = `da-kpi-${r.id}`;
     card.append(el('h3', 'mt-kpi-label', `${r.label} (${r.unit})`), mark(el('div', 'mt-kpi-value', fmt(r.value, r.digits)), 'da_kpis', 'value', r.id), el('div', 'mt-kpi-foot', r.note), srcLine(r));
@@ -776,11 +792,11 @@ dash.draw('da-kpis', (box) => {
 });
 dash.draw('da-grid-head', (thead) => {
   const row = el('tr');
-  row.append(el('th', null, '나라'), ...daSchema('theme').map((t) => { const th = el('th', null, t.name_ko); th.title = t.scope; return th; }));
+  row.append(el('th', null, '나라'), ...daThemes().map((t) => { const th = el('th', null, t.name_ko); th.title = t.scope; return th; }));
   thead.replaceChildren(row);
 });
 dash.draw('da-grid', (tbody) => {
-  const countries = daSchema('country'), themes = daSchema('theme');
+  const countries = daSchema('country'), themes = daThemes();
   if (!countries.length || !rows('da_cells')) return message(tbody, rows('da_schema') ? '아직 데이터가 없습니다.' : stateWord('da_schema'));
   tbody.replaceChildren(...countries.map((c, i) => {
     const row = el('tr'), name = el('td');
@@ -798,19 +814,19 @@ dash.draw('da-grid', (tbody) => {
 });
 dash.draw('da-cards', (grid) => {
   if (emptyBox(grid, 'da_schema')) return;
-  const themes = daSchema('theme'), themeName = Object.fromEntries(themes.map((t) => [t.id, t.name_ko]));
+  const themes = daThemes(), themeName = Object.fromEntries(themes.map((t) => [t.id, t.name_ko]));
   const opened = new Set([...grid.querySelectorAll('details[open]')].map((d) => d.closest('article').id));
-  const shown = daSchema('country').filter((c) => daGroup === 'all' || c.id === daGroup || (daGroup === 'sea' && c.group !== 'core'));
+  const shown = daSchema('country').filter((c) => daGroup === 'all' || c.id === daGroup || (daGroup === 'sea' && ['sea', 'watch'].includes(c.group)));
   grid.replaceChildren(...shown.map((c) => {
     const card = el('article', 'mt-card mt-tech-card mt-da-card'), head = el('div', 'mt-tech-head');
     card.id = `da-${c.id}`;
     head.append(el('h3', 'mt-h3', c.name_ko), el('span', 'mt-tech-en', c.scope));
     card.append(head);
-    const view = (rows('da_outlook') || []).find((r) => r.id === c.id);
+    const view = (rows('da_outlook') || []).find((r) => r.id === `${c.id}/${daSector}`);
     if (view) {
       const next = el('p', 'mt-note', '다음 볼 것: ');
-      next.append(mark(el('span', null, view.watch), 'da_outlook', 'watch', c.id));
-      card.append(mark(el('p', 'mt-lede', view.stance), 'da_outlook', 'stance', c.id), next);
+      next.append(mark(el('span', null, view.watch), 'da_outlook', 'watch', view.id));
+      card.append(mark(el('p', 'mt-lede', view.stance), 'da_outlook', 'stance', view.id), next);
     }
     const more = el('details');
     more.open = opened.has(card.id);
@@ -824,7 +840,7 @@ dash.draw('da-cards', (grid) => {
       if (cell.source) box.append(srcLine(cell));
       more.append(box);
     }
-    const list = el('ol', 'mt-tech-list'), items = (rows('da_news') || []).filter((n) => n.country === c.id).sort((a, b) => a.rank - b.rank);
+    const list = el('ol', 'mt-tech-list'), items = daRows('da_news').filter((n) => n.country === c.id).sort((a, b) => a.rank - b.rank);
     if (!items.length) list.append(el('li', 'mt-note', rows('da_news') ? '최근 기사가 없습니다.' : stateWord('da_news')));
     for (const n of items) {
       const li = el('li'), safe = /^https?:\/\//.test(n.link || ''), title = mark(el(safe ? 'a' : 'span', 'mt-tech-title', n.title_ko || n.title), 'da_news', n.title_ko ? 'title_ko' : 'title', n.id);
@@ -842,6 +858,13 @@ document.querySelectorAll('[data-da-group]').forEach((btn) => btn.addEventListen
   document.querySelectorAll('[data-da-group]').forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
   dash.draw('da-cards');
 }));
+const showSector = (id) => {
+  daSector = id;
+  document.querySelectorAll('[data-da-sector]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.daSector === id)));
+  for (const only of ['da-rebase', 'da-price-note']) document.getElementById(only).hidden = id !== 'sec';
+  ['da-sector-name', 'da-points', 'da-prices', 'da-kpis', 'da-rebase', 'da-grid-head', 'da-grid', 'da-cards'].forEach((name) => dash.draw(name));
+};
+document.querySelectorAll('[data-da-sector]').forEach((b) => b.addEventListener('click', () => { showSector(b.dataset.daSector); dash.setLink(b.id); }));
 
 // ---- pages: 요약 리포트 / 대시보드 / 테크 트렌드 / 지정학 / 디지털 자산 / 수도권 부동산 ------------------------------
 const showPage = (name, link = true) => {
@@ -857,6 +880,7 @@ document.querySelectorAll('[data-page]').forEach((btn) => btn.addEventListener('
   if (page && page.id !== 'report') showPage(page.id, false);
   const pane = target && target.closest('.mt-re-pane');
   if (pane) showPane(pane.id);
+  if (target && target.dataset.daSector) showSector(target.dataset.daSector);
 }
 let printOpen = null, panesOpen = [];
 window.addEventListener('beforeprint', () => {

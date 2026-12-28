@@ -142,9 +142,11 @@ def fetch(days: int = 3) -> tuple[dict, list]:
     return per_region, errors
 
 
-def _coverage(items: list) -> list:
-    """Sort by how many other headlines of the region cover the same event, then newest."""
-    words = [_words(i["title"]) for i in items]
+def _coverage(items: list, ignore: set = frozenset()) -> list:
+    """Sort by how many other headlines of the region cover the same event, then newest.
+
+    ``ignore``: words that say nothing about the event, such as the name of the region itself."""
+    words = [_words(i["title"]) - ignore for i in items]
     scored = []
     for n, item in enumerate(items):
         score = sum(1 for m, w in enumerate(words) if m != n and len(words[n] & w) >= 2)

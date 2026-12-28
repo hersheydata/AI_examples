@@ -141,7 +141,7 @@ def history_rows(day: date) -> list:
         except Exception:
             continue
         rows += [{"date": d, "key": key, "value": r(v, spec["digits"])} for d, v in series if d >= start]
-    for key, symbol, _, _ in digital_assets.ASSETS:
+    for key, symbol, *_ in digital_assets.ASSETS:
         try:
             series = sources.yahoo_history(symbol, rng="2y")["close"]
         except Exception:
