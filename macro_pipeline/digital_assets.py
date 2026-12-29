@@ -53,7 +53,7 @@ KST = ZoneInfo(config.TIMEZONE)
 DA_DIR = config.DATA_DIR / "digital"
 CURATED = ["brief", "kpis", "cells", "outlook", "library"]
 # what a library summary was written from
-BASIS = {"full": "원문", "excerpt": "원문 발췌", "press": "보도"}
+BASIS = {"full": "원문 확인", "excerpt": "검색 발췌", "press": "보도 기준"}
 NEWS_DAYS = 14
 PER_CARD = 3  # stories per country and sector
 PER_LENS = 5  # stories per sector and lens, at most half of them Korean

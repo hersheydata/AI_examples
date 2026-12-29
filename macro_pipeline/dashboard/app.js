@@ -788,7 +788,7 @@ dash.draw('da-lenses', (grid) => {
     return card;
   }));
 });
-const BASIS_NAME = {full: '원문 읽고 요약', excerpt: '원문 발췌로 요약', press: '보도로 요약'};
+const BASIS_NAME = {full: '원문 확인', excerpt: '검색 발췌', press: '보도 기준'};
 dash.draw('da-library', (grid) => {
   if (emptyBox(grid, 'da_library')) return;
   grid.replaceChildren(...daRows('da_library').filter((r) => r.kind === 'report').map((r) => {
