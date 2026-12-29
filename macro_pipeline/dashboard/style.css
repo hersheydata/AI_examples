@@ -133,6 +133,10 @@ a.mt-tech-title:hover { text-decoration-color: currentColor; }
 .mt-da-leads strong { display: block; }
 @media (min-width: 720px) { .mt-tech-grid.mt-da-lenses { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .mt-da-notes { margin: 0; padding-left: 1.2em; display: grid; gap: var(--cds-gap-sm); line-height: 1.6; }
+.mt-da-detail { margin: 0; line-height: 1.6; }
+.mt-da-card .mt-h3 a { color: inherit; }
+.mt-da-biz-h { margin: var(--cds-gap-lg, 24px) 0 var(--cds-gap-sm); }
+.mt-da-biz { padding-left: 2em; }
 .mt-da-sub { margin: 0; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
 .mt-da-tabs button { font-size: inherit; padding: 8px 20px; }
 .mt-da .mt-fig[hidden] { display: none; }
