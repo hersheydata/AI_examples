@@ -61,8 +61,11 @@ def test_registry_and_grid_are_complete(data_dir):
     data["outlook"] = [o for o in data["outlook"] if o["id"] != "sg/pay"]
     data["brief"] = [b for b in data["brief"] if b.get("sector") != "pay"]
     data["cells"][0]["link"] = None
+    data["library"] = [r for r in data["library"] if r["sector"] == "sec"]
+    data["library"][0]["basis"] = None
     problems = da.check(data)
     assert any("outlook/sg/pay" in p for p in problems) and {"brief: lead of pay is required", "brief: lens tech of pay is required"} <= set(problems)
+    assert "library: a report of pay is required" in problems and any("basis" in p for p in problems)
     assert "cells/vn/rules: missing" in problems and any("link" in p for p in problems)
 
 

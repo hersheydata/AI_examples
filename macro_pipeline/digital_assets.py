@@ -23,7 +23,11 @@ Content
 * Fetched here, no key: ``prices`` (Yahoo Finance; ``dashboard_export`` adds the daily closes of the
   same ``ASSETS`` to the ``history`` dataset) and ``news`` (Google News RSS). A story belongs to one
   country and one sector and carries theme tags; a story that fits no theme is dropped. ``title_ko`` (Korean headline) is empty until Claude fills it.
-* Curated (``CURATED``): ``brief``, ``kpis``, ``cells`` and ``outlook``. No keyless API reports the
+* ``library`` is the reading list of each sector: reports by central banks, payment bodies and asset managers
+  (kind ``report``: ``org``, ``title``, ``text`` = the conclusion, ``detail``, ``format``, ``basis`` = what the
+  summary was written from, see ``BASIS``) and what the asset managers themselves run (kind ``biz``). It links to the publisher; the files stay out of this
+  public repository. ``as_of`` is the publication date, YYYY-MM where the day is not known.
+* Curated (``CURATED``): ``brief``, ``kpis``, ``cells``, ``outlook`` and ``library``. No keyless API reports the
   state of regulation, so whoever runs the daily job (Claude) looks it up and edits the file.
   ``run`` carries these over from the newest earlier file; every row keeps its own ``as_of``,
   ``source`` and ``link``, so an unchanged fact visibly ages.
@@ -47,7 +51,9 @@ from .sources import _get, changes, yahoo_history
 
 KST = ZoneInfo(config.TIMEZONE)
 DA_DIR = config.DATA_DIR / "digital"
-CURATED = ["brief", "kpis", "cells", "outlook"]
+CURATED = ["brief", "kpis", "cells", "outlook", "library"]
+# what a library summary was written from
+BASIS = {"full": "원문 확인", "excerpt": "검색 발췌", "press": "보도 기준"}
 NEWS_DAYS = 14
 PER_CARD = 3  # stories per country and sector
 PER_LENS = 5  # stories per sector and lens, at most half of them Korean
@@ -302,7 +308,8 @@ def check(data: dict) -> list:
             if not r.get("source") or not str(r.get("link", "")).startswith("http"):
                 bad.append(f"{part}/{r.get('id')}: source and http link are required")
             try:
-                date.fromisoformat(r.get("as_of") or "")
+                as_of = r.get("as_of") or ""
+                date.fromisoformat(f"{as_of}-01" if part == "library" and len(as_of) == 7 else as_of)
             except ValueError:
                 bad.append(f"{part}/{r.get('id')}: as_of must be YYYY-MM-DD")
 
@@ -327,6 +334,15 @@ def check(data: dict) -> list:
         bad += [f"brief: lens {x[0]} of {sector} is required" for x in LENSES
                 if not any(r.get("kind") == "lens" and r.get("sector") == sector and r.get("lens") == x[0] for r in brief)]
     bad += [f"kpis/{r.get('id')}: sector is required" for r in data.get("kpis") or [] if r.get("sector") not in sectors]
+    library = data.get("library") or []
+    ids = [r.get("id") for r in library]
+    bad += [f"library/{i}: repeated" for i in sorted({i for i in ids if ids.count(i) > 1}, key=str)]
+    for r in library:
+        need = ("org", "text", "title", "detail", "format") if r.get("kind") == "report" else ("org", "text")
+        if r.get("kind") not in ("report", "biz") or r.get("sector") not in sectors or r.get("basis") not in BASIS or not all(r.get(k) for k in need):
+            bad.append(f"library/{r.get('id')}: kind, sector, basis, {', '.join(need)} are required")
+    bad += [f"library: a report of {s} is required" for s in sectors if not any(r.get("kind") == "report" and r.get("sector") == s for r in library)]
+    sourced("library")
     sourced("brief")
     sourced("cells")
     sourced("kpis")

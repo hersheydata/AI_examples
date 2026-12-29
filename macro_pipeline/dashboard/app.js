@@ -36,6 +36,7 @@ dash.loader('da_kpis', {description: '파일의 da_kpis 키: 스테이블코인�
 dash.loader('da_prices', {description: '파일의 da_prices 키: 비트코인·이더리움·코인베이스·서클 최신 값', fn: ({answer}) => answer.da_prices || []});
 dash.loader('da_cells', {description: '파일의 da_cells 키: 나라와 주제별 제도 현황', fn: ({answer}) => answer.da_cells || []});
 dash.loader('da_outlook', {description: '파일의 da_outlook 키: 나라별 한 줄 판단과 다음 볼 것 (Claude 작성)', fn: ({answer}) => answer.da_outlook || []});
+dash.loader('da_library', {description: '파일의 da_library 키: 기관 보고서 요약과 운용사 토큰화 사업 (Claude 작성)', fn: ({answer}) => answer.da_library || []});
 dash.loader('da_news', {description: '파일의 da_news 키: 나라별 주요 기사', fn: ({answer}) => answer.da_news || []});
 
 // rows {date, <key>: index} with every key at 100 on the first day all of them have a value
@@ -787,6 +788,29 @@ dash.draw('da-lenses', (grid) => {
     return card;
   }));
 });
+const BASIS_NAME = {full: '원문 확인', excerpt: '검색 발췌', press: '보도 기준'};
+dash.draw('da-library', (grid) => {
+  if (emptyBox(grid, 'da_library')) return;
+  grid.replaceChildren(...daRows('da_library').filter((r) => r.kind === 'report').map((r) => {
+    const card = el('article', 'mt-card mt-tech-card mt-da-card'), safe = /^https?:\/\//.test(r.link || ''), title = mark(el(safe ? 'a' : 'span', null, r.title), 'da_library', 'title', r.id);
+    if (safe) Object.assign(title, {href: r.link, target: '_blank', rel: 'noopener noreferrer'});
+    const head = el('h3', 'mt-h3'), more = el('details');
+    head.append(title);
+    more.append(el('summary', null, '요약 더 보기'), mark(el('p', 'mt-da-detail', r.detail), 'da_library', 'detail', r.id));
+    card.id = `da-lib-${r.id}`;
+    card.append(el('p', 'mt-da-sub', [r.org, r.as_of, r.format, BASIS_NAME[r.basis] + (r.basis === 'press' ? ` (${r.source})` : '')].join(' · ')), head, mark(el('p', 'mt-da-detail', r.text), 'da_library', 'text', r.id), more);
+    return card;
+  }));
+});
+dash.draw('da-biz', (list) => {
+  const items = daRows('da_library').filter((r) => r.kind === 'biz');
+  document.getElementById('da-biz').hidden = !items.length;
+  list.replaceChildren(...items.map((r) => {
+    const li = el('li');
+    li.append(el('b', null, `${r.org}: `), mark(el('span', null, r.text), 'da_library', 'text', r.id), srcLine(r));
+    return li;
+  }));
+});
 dash.draw('da-prices', (box) => {
   if (emptyBox(box, 'da_prices')) return;
   const cards = daRows('da_prices').map((r) => {
@@ -876,7 +900,7 @@ const showSector = (id) => {
   daSector = id;
   document.querySelectorAll('[data-da-sector]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.daSector === id)));
   for (const only of ['da-rebase', 'da-price-note']) document.getElementById(only).hidden = id !== 'sec';
-  ['da-sector-name', 'da-lenses', 'da-prices', 'da-kpis', 'da-rebase', 'da-grid-head', 'da-grid', 'da-cards'].forEach((name) => dash.draw(name));
+  ['da-sector-name', 'da-lenses', 'da-library', 'da-biz', 'da-prices', 'da-kpis', 'da-rebase', 'da-grid-head', 'da-grid', 'da-cards'].forEach((name) => dash.draw(name));
 };
 document.querySelectorAll('[data-da-sector]').forEach((b) => b.addEventListener('click', () => { showSector(b.dataset.daSector); dash.setLink(b.id); }));
 

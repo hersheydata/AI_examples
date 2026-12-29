@@ -45,11 +45,11 @@ python -m macro_pipeline.dashboard_export --article-only
 
 - `dashboard/` (`index.html`, `style.css`, `app.js`): Claude 아티팩트 "Daily Macro Tracker"의
   화면 파일. "요약 리포트"(기본으로 열림), "대시보드", "테크 트렌드", "지정학·국제관계", "디지털 자산", "수도권 부동산" 여섯 탭으로 나뉜다.
-  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 37개 데이터셋
+  데이터는 `dashboard.json` 하나를 첨부 파일로 올려 38개 데이터셋
   (`meta, kpis, macro, policy, futures, curve, history, news, brief, article, weekly, weekly_moves, tech_schema, tech_news,
   tech_takeaways, geo_schema, geo_news, geo_takeaways, re_article, re_kpis, re_regions, re_prices, re_types, re_loans,
   re_rules, re_experts, re_couple_loans, re_couple_homes, re_series, re_news,
-  da_schema, da_brief, da_kpis, da_prices, da_cells, da_outlook, da_news`)이 나눠 읽는다.
+  da_schema, da_brief, da_kpis, da_prices, da_cells, da_outlook, da_library, da_news`)이 나눠 읽는다.
 - `data/brief/<날짜>.json`: 주요 뉴스 요약. 키는 `top, price, employment, fx, rates, oil, gold`,
   값은 불릿 문자열 목록. 수집된 헤드라인을 읽고 Claude가 작성한다.
 - `data/article/<날짜>.json`: "요약 리포트" 탭의 서술형 글.
@@ -86,6 +86,7 @@ python -m macro_pipeline.dashboard_export --article-only
   나라를 늘리려면 `COUNTRIES`·`DISPLAY_ORDER` 에 한 줄씩 추가하고 `cells` 6행, `outlook` 2행(`나라/분야`)을 쓰면 된다(API 수정 불필요, 화면은 필터 버튼만 추가).
   자동: 가격(Yahoo: BTC·ETH·COIN·CRCL, 1년 일별 값은 `history` 에 합류)과 나라별 뉴스(Google News, 14일). 사람이 읽고 채우는 부분:
   `brief`(제목 1개, 분야별 `lead` 1개와 갈래별 `lens` 1개 이상), `kpis`(시장 규모), `cells`(격자, `stage` = live·pilot·draft·blocked·unknown), `outlook`(한 줄 판단·다음 볼 것),
+  `library`(기관 보고서 `kind: report` 와 운용사 토큰화 사업 `kind: biz`; `basis` = full 원문의 요약과 주요 부분을 직접 읽음·excerpt 검색 발췌·press 보도. 원문은 저장소에 올리지 않고 발행 기관 링크로 연결),
   뉴스의 `title_ko`. 직전 파일에서 이어받고, 출처·링크·기준일이 없으면 `--check` 가 잡는다. 확인하지 못한 칸은 `unknown` 으로 둔다.
 - `design_system/`: 대시보드 UI의 디자인 시스템 원본 (`tokens.json`, `components/bundle.css`,
   컴포넌트별 `preview.html` = 스토리, `README.md` = 가이드). 아티팩트
