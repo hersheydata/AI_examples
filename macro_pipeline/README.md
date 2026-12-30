@@ -9,7 +9,7 @@ Weekly Macro Notes의 **I. Major Macro Assets Breakdown (US, Korea)** 항목에�
 | --- | --- | --- |
 | Price Level | 미국 CPI·Core CPI·PPI (YoY/MoM), 한국 CPI·Core CPI | BLS, OECD |
 | Employment | 미국 실업률·비농업 고용·시간당 임금, 한국 실업률·고용률 | BLS, OECD |
-| Exchange Rate | USD/KRW, 달러인덱스, USD/JPY, EUR/USD | Yahoo Finance |
+| Exchange Rate | USD/KRW, JPY/KRW(100엔당 원), 달러인덱스, USD/JPY, EUR/USD | Yahoo Finance |
 | Interest Rate | 미·한 정책금리, 연방기금선물 내재금리(FedWatch 대용), 미국채 3M~30Y·스프레드, 한국 콜·3개월·10년, SHY/IEF/TLT | BIS, Yahoo Finance, U.S. Treasury, OECD |
 | Oil | WTI, Brent | Yahoo Finance |
 | Gold | 금 선물, Rebase 100 비교(금·TLT·IEF·DXY) | Yahoo Finance |

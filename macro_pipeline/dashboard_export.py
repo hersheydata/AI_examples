@@ -46,14 +46,15 @@ DA_PARTS = ["schema", "brief", "kpis", "prices", "cells", "outlook", "library", 
 RE_PARTS = ["kpis", "regions", "prices", "types", "loans", "rules", "experts", "couple_loans", "couple_homes", "series", "news"]
 DEFAULT_OUT = config.DATA_DIR / "dashboard.json"
 HISTORY_DAYS = 370
-HISTORY_KEYS = ["usdkrw", "dxy", "wti", "brent", "gold", "tlt", "ief"]
+HISTORY_KEYS = ["usdkrw", "jpykrw", "dxy", "wti", "brent", "gold", "tlt", "ief"]
 UST_KEYS = {"3 Mo": "ust_3m", "1 Yr": "ust_1y", "2 Yr": "ust_2y", "5 Yr": "ust_5y", "10 Yr": "ust_10y", "30 Yr": "ust_30y"}
 UST_LABELS = {"3 Mo": "미국채 3개월", "1 Yr": "미국채 1년", "2 Yr": "미국채 2년", "5 Yr": "미국채 5년",
               "10 Yr": "미국채 10년", "30 Yr": "미국채 30년"}
 UST_YEARS = {"3 Mo": 0.25, "1 Yr": 1, "2 Yr": 2, "5 Yr": 5, "10 Yr": 10, "30 Yr": 30}
 # weekly summary table: (history key, label, digits, value unit, change unit)
 WEEKLY_ASSETS = [
-    ("usdkrw", "USD/KRW", 1, "", "%"), ("dxy", "달러인덱스", 2, "", "%"),
+    ("usdkrw", "USD/KRW", 1, "", "%"), ("jpykrw", "JPY/KRW (100엔)", 1, "", "%"),
+    ("dxy", "달러인덱스", 2, "", "%"),
     ("ust_2y", "미국채 2년", 2, "%", "bp"), ("ust_10y", "미국채 10년", 2, "%", "bp"),
     ("wti", "WTI ($/bbl)", 2, "", "%"), ("brent", "브렌트 ($/bbl)", 2, "", "%"), ("gold", "금 ($/oz)", 1, "", "%"),
 ]
@@ -137,7 +138,7 @@ def history_rows(day: date) -> list:
         spec = config.YAHOO[key]
         field = "adjclose" if spec["kind"] == "total_return" else "close"
         try:
-            series = sources.yahoo_history(spec["symbol"], rng="2y")[field]
+            series = sources.yahoo_history(spec["symbol"], rng="2y", scale=spec.get("scale", 1))[field]
         except Exception:
             continue
         rows += [{"date": d, "key": key, "value": r(v, spec["digits"])} for d, v in series if d >= start]
