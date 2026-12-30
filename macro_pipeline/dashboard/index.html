@@ -22,6 +22,7 @@
       <p class="mt-jump"><button type="button" data-jump="weekly">위클리 요약 보기 ↓</button></p>
       <dl class="mt-glance" id="glance" aria-label="한눈에 보기: 최신 값과 1주 변화">
         <div class="mt-glance-item"><dt>USD/KRW</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=usdkrw" data-digits="1">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=usdkrw">—</dd></div>
+        <div class="mt-glance-item"><dt>JPY/KRW (100엔)</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=jpykrw" data-digits="1">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=jpykrw">—</dd></div>
         <div class="mt-glance-item"><dt>달러인덱스</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=dxy" data-digits="2">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=dxy">—</dd></div>
         <div class="mt-glance-item"><dt>미국채 10년</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=ust_10y" data-digits="2" data-unit="%">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=ust_10y">—</dd></div>
         <div class="mt-glance-item"><dt>10Y-2Y 금리차</dt><dd class="mt-glance-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=spread_10y_2y" data-digits="0" data-unit="bp">—</dd><dd class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1w" data-where="key=spread_10y_2y">—</dd></div>
@@ -81,6 +82,7 @@
 
   <section class="mt-kpis" id="kpis" aria-label="핵심 지표">
     <article class="mt-kpi" id="kpi-usdkrw"><h3 class="mt-kpi-label">USD/KRW</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=usdkrw" data-digits="1">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=usdkrw">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="usdkrw"></div></article>
+    <article class="mt-kpi" id="kpi-jpykrw"><h3 class="mt-kpi-label">JPY/KRW (100엔)</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=jpykrw" data-digits="1">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=jpykrw">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="jpykrw"></div></article>
     <article class="mt-kpi" id="kpi-dxy"><h3 class="mt-kpi-label">달러인덱스</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=dxy">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=dxy">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="dxy"></div></article>
     <article class="mt-kpi" id="kpi-ust10y"><h3 class="mt-kpi-label">미국채 10년</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=ust_10y" data-unit="%">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=ust_10y">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="ust_10y"></div></article>
     <article class="mt-kpi" id="kpi-ust1y"><h3 class="mt-kpi-label">미국채 1년</h3><div class="mt-kpi-value" data-draw="num" data-source="kpis" data-field="value" data-where="key=ust_1y" data-unit="%">—</div><div class="mt-delta" data-draw="delta" data-source="kpis" data-field="chg_1d" data-where="key=ust_1y">—</div><div class="mt-spark" data-draw="spark" data-source="history" data-key="ust_1y"></div></article>
@@ -121,6 +123,7 @@
     <h2 class="mt-h2">Exchange Rate</h2>
     <div class="mt-grid">
       <figure class="mt-card mt-fig" id="fx-usdkrw"><figcaption class="mt-h3">USD/KRW 일별 종가</figcaption><div class="mt-chart" data-draw="line" data-source="history" data-keys="usdkrw" data-names="USD/KRW" data-digits="1"></div></figure>
+      <figure class="mt-card mt-fig" id="fx-jpykrw"><figcaption class="mt-h3">JPY/KRW (100엔) 일별 종가</figcaption><div class="mt-chart" data-draw="line" data-source="history" data-keys="jpykrw" data-names="JPY/KRW (100엔)" data-digits="1"></div></figure>
       <figure class="mt-card mt-fig" id="fx-dxy"><figcaption class="mt-h3">달러인덱스 (DXY)</figcaption><div class="mt-chart" data-draw="line" data-source="history" data-keys="dxy" data-names="DXY" data-digits="2"></div></figure>
     </div>
     <div class="mt-scroll"><table class="mt-table" data-source="kpis" data-row-key="key">

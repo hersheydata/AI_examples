@@ -78,7 +78,7 @@ def changes(series: list, mode: str) -> dict:
 
 # --- Yahoo Finance -----------------------------------------------------------
 
-def yahoo_history(symbol: str, rng: str = "10y") -> dict:
+def yahoo_history(symbol: str, rng: str = "10y", scale: float = 1) -> dict:
     url = f"https://query1.finance.yahoo.com/v8/finance/chart/{quote(symbol)}"
     result = _get(url, params={"range": rng, "interval": "1d"}).json()["chart"]["result"][0]
     offset = result["meta"].get("gmtoffset", 0)
@@ -90,8 +90,8 @@ def yahoo_history(symbol: str, rng: str = "10y") -> dict:
         if c is None:
             continue
         day = datetime.fromtimestamp(ts + offset, tz=timezone.utc).date().isoformat()
-        close_series[day] = c
-        adj_series[day] = a if a is not None else c
+        close_series[day] = c * scale
+        adj_series[day] = (a if a is not None else c) * scale
     return {
         "close": sorted(close_series.items()),
         "adjclose": sorted(adj_series.items()),
@@ -101,7 +101,7 @@ def yahoo_history(symbol: str, rng: str = "10y") -> dict:
 def fetch_markets() -> dict:
     out = {}
     for key, spec in config.YAHOO.items():
-        hist = yahoo_history(spec["symbol"])
+        hist = yahoo_history(spec["symbol"], scale=spec.get("scale", 1))
         close = [list(x) for x in hist["close"]]
         item = {
             "label": spec["label"],

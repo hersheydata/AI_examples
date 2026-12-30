@@ -18,11 +18,13 @@ TIMEZONE = "Asia/Seoul"
 
 # --- Market prices (Yahoo Finance chart API) --------------------------------
 # kind: "price" -> changes in %, "total_return" -> % on dividend-adjusted close
+# scale: optional multiplier on the quoted price (won per 100 yen, as quoted in Korea)
 YAHOO = {
     # Exchange Rate
     "usdkrw": {"symbol": "KRW=X", "label": "USD/KRW", "section": "fx", "kind": "price", "digits": 1},
     "dxy": {"symbol": "DX-Y.NYB", "label": "달러인덱스 (DXY)", "section": "fx", "kind": "price", "digits": 2},
     "usdjpy": {"symbol": "JPY=X", "label": "USD/JPY", "section": "fx", "kind": "price", "digits": 2},
+    "jpykrw": {"symbol": "JPYKRW=X", "label": "JPY/KRW (100엔)", "section": "fx", "kind": "price", "digits": 1, "scale": 100},
     "eurusd": {"symbol": "EURUSD=X", "label": "EUR/USD", "section": "fx", "kind": "price", "digits": 4},
     # Interest Rate - bond ETFs tracked in the note
     "shy": {"symbol": "SHY", "label": "iShares 1-3Y Treasury (SHY)", "section": "bond_etf", "kind": "total_return", "digits": 2},
