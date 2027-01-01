@@ -1,0 +1,652 @@
+{
+ "as_of": "2027-01-02",
+ "fetched_at": "2027-01-02T06:54:07+09:00",
+ "source": "Google News (TechCrunch 우선, 부족한 분야는 주요 테크 매체·최근 14일)",
+ "errors": [
+  "techcrunch.com 접속 불가 (20개 피드)"
+ ],
+ "schema": [
+  {
+   "id": "ai",
+   "type": "domain",
+   "order": 1,
+   "name_ko": "인공지능",
+   "name_en": "AI",
+   "scope": "AI 모델·에이전트·AI 기업과 AI 규제. 다른 산업에 AI를 쓴 이야기는 그 산업으로 분류",
+   "tc_topics": "artificial-intelligence"
+  },
+  {
+   "id": "enterprise",
+   "type": "domain",
+   "order": 2,
+   "name_ko": "엔터프라이즈 SW·클라우드",
+   "name_en": "Enterprise & Cloud",
+   "scope": "기업용 소프트웨어, 개발 도구, 클라우드·데이터센터 인프라",
+   "tc_topics": "enterprise, cloud-computing"
+  },
+  {
+   "id": "security",
+   "type": "domain",
+   "order": 3,
+   "name_ko": "보안·프라이버시",
+   "name_en": "Security & Privacy",
+   "scope": "해킹·유출·취약점, 개인정보와 감시",
+   "tc_topics": "security, privacy"
+  },
+  {
+   "id": "consumer",
+   "type": "domain",
+   "order": 4,
+   "name_ko": "컨슈머 앱·소셜",
+   "name_en": "Apps & Social",
+   "scope": "모바일·웹 앱, 소셜 네트워크, 크리에이터 플랫폼",
+   "tc_topics": "apps, social"
+  },
+  {
+   "id": "media",
+   "type": "domain",
+   "order": 5,
+   "name_ko": "미디어·게임",
+   "name_en": "Media & Gaming",
+   "scope": "음악·영상·출판 등 콘텐츠 산업과 게임",
+   "tc_topics": "media-entertainment, gaming"
+  },
+  {
+   "id": "hardware",
+   "type": "domain",
+   "order": 6,
+   "name_ko": "반도체·하드웨어·기기",
+   "name_en": "Hardware & Devices",
+   "scope": "반도체, 스마트폰·웨어러블 등 기기, 가전",
+   "tc_topics": "hardware, gadgets"
+  },
+  {
+   "id": "robotics",
+   "type": "domain",
+   "order": 7,
+   "name_ko": "로보틱스",
+   "name_en": "Robotics",
+   "scope": "산업·서비스·휴머노이드 로봇과 로봇용 AI",
+   "tc_topics": "robotics"
+  },
+  {
+   "id": "mobility",
+   "type": "domain",
+   "order": 8,
+   "name_ko": "모빌리티·EV",
+   "name_en": "Transportation & EVs",
+   "scope": "전기차, 자율주행, 승차 공유·배달·드론 물류",
+   "tc_topics": "transportation, evs"
+  },
+  {
+   "id": "space",
+   "type": "domain",
+   "order": 9,
+   "name_ko": "우주",
+   "name_en": "Space",
+   "scope": "발사체, 위성, 우주 인프라",
+   "tc_topics": "space"
+  },
+  {
+   "id": "climate",
+   "type": "domain",
+   "order": 10,
+   "name_ko": "기후·에너지",
+   "name_en": "Climate & Energy",
+   "scope": "에너지 생산·저장(배터리·핵융합·지열), 탄소 감축 기술",
+   "tc_topics": "climate"
+  },
+  {
+   "id": "health",
+   "type": "domain",
+   "order": 11,
+   "name_ko": "바이오·헬스케어",
+   "name_en": "Biotech & Health",
+   "scope": "바이오테크, 디지털 헬스, 의료 기기",
+   "tc_topics": "biotech-health"
+  },
+  {
+   "id": "fintech",
+   "type": "domain",
+   "order": 12,
+   "name_ko": "핀테크·크립토",
+   "name_en": "Fintech & Crypto",
+   "scope": "결제·은행·투자 서비스와 가상자산",
+   "tc_topics": "fintech, cryptocurrency"
+  },
+  {
+   "id": "commerce",
+   "type": "domain",
+   "order": 13,
+   "name_ko": "커머스",
+   "name_en": "Commerce",
+   "scope": "전자상거래, 리테일, 음식 배달·마켓플레이스",
+   "tc_topics": "commerce"
+  },
+  {
+   "id": "business",
+   "type": "lens",
+   "order": 1,
+   "name_ko": "비즈니스 이벤트",
+   "name_en": "Business events",
+   "scope": "투자·창업·감원 등 기업 활동. 어느 기술 분야에서든 일어남",
+   "tc_topics": "Startups, Venture, Fundraising, Layoffs"
+  },
+  {
+   "id": "company",
+   "type": "lens",
+   "order": 2,
+   "name_ko": "기업",
+   "name_en": "Companies",
+   "scope": "빅테크 개별 기업. 한 기업이 여러 기술 분야에 걸침",
+   "tc_topics": "Amazon, Google, Meta, Microsoft, Instagram, TikTok, Apple, Nvidia, OpenAI, Anthropic"
+  },
+  {
+   "id": "policy",
+   "type": "lens",
+   "order": 3,
+   "name_ko": "정책·규제",
+   "name_en": "Government & Policy",
+   "scope": "정부·법원·규제. 대상 기술의 분야로 분류하고 정책은 태그로 표시",
+   "tc_topics": "Government & Policy, Policy"
+  }
+ ],
+ "news": [
+  {
+   "id": "ai-1",
+   "domain": "ai",
+   "rank": 1,
+   "title": "AI is coming up with math that even experts find strange",
+   "title_ko": "AI가 전문가도 낯설어하는 수학을 내놓고 있다",
+   "link": "https://news.google.com/rss/articles/CBMilgFBVV95cUxOLVljc2M4OU5VYXhQV2VIVnhBWmItb204TzFRNGZwN05jc2hoOUl4SlZRWmJtd2VnMW5pNnQ1YVFZNXdQN0RHT0QwVld1eU9fMjFRZjZmOTF0RHY3aHBWZnZ3dC03cTZtTkZmSG5BX0ZyWmEtSXJwemVibXNkcVlBb0FhQm1KVWJadTQxSlN1S3JDNkJmV1E?oc=5",
+   "published": "2026-12-31",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "ai-2",
+   "domain": "ai",
+   "rank": 2,
+   "title": "The AI graveyard: a running list of projects and startups that didn’t make it",
+   "title_ko": "AI 묘지: 살아남지 못한 프로젝트와 스타트업 목록",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPdnpxRFVvTlI4VGRhRUtkLVZQMkluMWZHTmZXOV9Ob3hXYXM4X2dobjR1WmZKR21neFlvQ09VSnY2Sm16TWJTLWEzMG5ZV2c4alpXVnB1OVNkOTZ6WGRGZG8wSWtlRzgxdlRhT19NY1ZRZW1ob2VOOTREMmxPSmpuTy1fQmljMWZkcDBDZlJhWWNGQmIweVI2eV9BcXFZUi00ZUZzdjctOWl0MUM4V3Fz?oc=5",
+   "published": "2026-12-31",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "ai-3",
+   "domain": "ai",
+   "rank": 3,
+   "title": "Agentic development finally killed traditional AppSec",
+   "title_ko": "에이전트형 개발, 기존 애플리케이션 보안 방식을 끝내다",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOcjQ3TzRnSFVpUXIzZzM2SnZsRUpBbGhyMFZObDFaNEEyRWViS1dCcmtudUxGM2ZHSTZXdUNKb0FsVVdpei03YVdKQ25YZHNZQ2tuZWtpUXRGVGZWYlpQalpCWEdZaUxac3FqS0ZIUHh1SnJfQ2g4LXVOSk5Ebzg5blJJSWdRcmpmcHFaWVU2UkdBNkZz?oc=5",
+   "published": "2026-12-31",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "enterprise-1",
+   "domain": "enterprise",
+   "rank": 1,
+   "title": "From Napkin to MVP: How AI founders are building what’s next on AWS",
+   "title_ko": "냅킨 메모에서 시제품까지: AI 창업자들이 AWS에서 다음을 만드는 법",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQcVgwN0xFUGpYVkQ5WVltajJmOTA1b2hnZ193THloM0dHekZnRXlYdG9mZWc2ZFhLV3c0WDNjSTNLclNDVTFHRlQxa2hwUTJXcnhnTlBHRUtTY1pVdXNWTUpuVVdCeDJUZE56SmF5QTFPZzdnRmFPUWplS2ltc0s0M2hrYzRFenFPeE1sZjFMUEVkOTFjZDc3Ykx4LTF2Ql9peHBOaXB2T2haOUVWQWZZN3dfeVFzNkxk?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "enterprise-2",
+   "domain": "enterprise",
+   "rank": 2,
+   "title": "The 31 top enterprise, human resources, and recruiting startups from Disrupt Startup Battlefield",
+   "title_ko": "디스럽트 스타트업 배틀필드가 뽑은 기업용·HR·채용 스타트업 31곳",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNVEdqd21BYmdMX2FpdmpqdUZlS2ZTM0lYdEozMFVtdDVTU0t4ajZFSGVoX1k4VEwtMi1kenRZa183MWFaaW5QYXpLLW1mNWE5cVRkWkNjZEE1bERRQVpMVFFfYU5IZ0Q1VFJqLU9yWDhQT1o4UlZnbVoxRmdyellFazB6MnhuM2tPa2FINUFfWXJEUWNCbE9mVzhWSERxc2tRS1VEUks5WF9WQlk1Sy12NHNvQU8zMGd4QWc4SGZscHNDSmg4WnpLWg?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "enterprise-3",
+   "domain": "enterprise",
+   "rank": 3,
+   "title": "AWS Builder Center: Stop studying cloud. Start building on it.",
+   "title_ko": "AWS 빌더 센터: 클라우드 공부는 그만, 이제 직접 만들어라",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQU3JJb3NtOElVR0hPX2h3bXVqSnplRktJSnhleGxXU2p3cmdTZkdXRDRqNUF3Mk54RDNkSS1GS19CUTQ1RFB0VVlaSHg2R19RcTcwZmdXcW9zWWg2ZnE2M25ZMXZiT0huS0JkTmZFYjlfVDJSVnVLTXNxd0lEUFlPY2JLWkhaTEo3elNrQTlBSlZJeFNyRnJZZWpxOXJOUnJjTTlldWRKR3N0WDVEVkZrWA?oc=5",
+   "published": "2026-12-28",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "security-1",
+   "domain": "security",
+   "rank": 1,
+   "title": "The worst hacks, breaches, and cyberattacks of 2026",
+   "title_ko": "2026년 최악의 해킹·정보 유출·사이버 공격",
+   "link": "https://news.google.com/rss/articles/CBMijAFBVV95cUxNTkI0bTg1Q2hEVGs1b1pLWlpULWRzdmFYWllPVnJMdHZIVFJxUFFhUEtNOUdsQTRhNVNxT1UzcDZrMWlNekJNc1V1N1pkT2FWUHkwa0l1Vy1HQW5MVHRRSmZoQlRrYzJibWFobktEU3VPcmRnV0U5ZUFSWXdxWFNuYmJocXMwZUFLZzR5eg?oc=5",
+   "published": "2026-12-30",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "security-2",
+   "domain": "security",
+   "rank": 2,
+   "title": "The post-purchase profit leak: How agentic AI reclaims lost lifetime value",
+   "title_ko": "구매 이후 새는 이익: 에이전트형 AI로 고객 평생가치 되찾기",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOSnBuR0ZabVhGMWRlVVlYOTF2Y0g3OXc4Z3kwS3JPYWJ3WU1xdHRVeVE2alQ1ZFBHUDRQUnBFb1RGY1NsMV9XX3MyeVJxNW5kb0lCWGdiZzNIQTR5QmIxMDZCcnVIbG93b09kaHJrWGpNVHU4TGM1YTNPckJINGZtdVlSYng3TjR6eG94eEtfMUZ6Q1RpV3Q0a0VsU2hUY2lIbnpxQ19leVNYTGxVMUVqT182dw?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "security-3",
+   "domain": "security",
+   "rank": 3,
+   "title": "The 20 top cybersecurity, government, legal, and regulatory startups from Disrupt Startup Battlefield",
+   "title_ko": "디스럽트 스타트업 배틀필드가 뽑은 보안·정부·법률·규제 스타트업 20곳",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOVU1SeXktVnJieUFreTFmOUJGRnRXcGVJSE1pSWFhVzN1Ul90cnNnUy1EZDNSUWYwaXFUc29LRlI1M3h1SkVuVFRNVF92ZTJleDVGNGF2eDBmSEt3T1JJTHl5SnVhNDY2b284NndEQURMVnpvR2IxSzJLOEtJa2t3TURWN3FYQzRlUDR6Vlc0Q3NVUjBsWnF3X1V1LWp2LU4yMGVJMW85bmo1S05hMko0VmdYMmFNUEFJNW9KalN0ZGxic2ktRWlUSDBKN2w2Zw?oc=5",
+   "published": "2026-12-28",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "consumer-1",
+   "domain": "consumer",
+   "rank": 1,
+   "title": "How to regain control of your feed if you’re sticking with social media",
+   "title_ko": "소셜미디어를 계속 쓴다면, 내 피드의 통제권을 되찾는 법",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxOdHhDTFJHWVNqelV6ZEM2UXVhWFVna1EtLVc5N04talhpTl9IU1dZMjVsR1I3RFo3dWx2TnFfSTBDQjRWbWZXSlhiam1Makd2eU1lRG5TR1dXbEsydTJPM2JGVWhGR19TWjhoSThpdW82M1pEWFVTUmsxVmtZU2xCRjN5UC1KN21LNWdOTUI0bnZFYnNl?oc=5",
+   "published": "2027-01-01",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "consumer-2",
+   "domain": "consumer",
+   "rank": 2,
+   "title": "Tired of doomscrolling? Try these apps instead",
+   "title_ko": "끝없는 스크롤에 지쳤다면? 대신 써 볼 앱들",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQVGVxaGFfNE5fRDN2TDBGY1NoWWFGU3F6RFNwTlJSdi1tNl8xaE0zelZFTVVqX004LWRRSWhVR2dvNW11WktNdFI2Q2E3OEdrVHRIUWRzSjRlaTdLU2xia1NSTmZXVnZ0ZXluWm5pUjZZT0dsTGNJb085NVk5TmJ5czRWWjFCV19yckZTR1J6QUpuMVh3T0pXWTlWOA?oc=5",
+   "published": "2026-12-27",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "consumer-3",
+   "domain": "consumer",
+   "rank": 3,
+   "title": "The 21 top consumer, edtech, and social impact startups from Disrupt Startup Battlefield",
+   "title_ko": "디스럽트 스타트업 배틀필드가 뽑은 소비자·에듀테크·소셜임팩트 스타트업 21곳",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNbGdsZEhLNlZQd0o1aFNmaFZNVkpjV0JRcEpZR2R5Y1czZ3I3aDlubEwyaGpGQlpMYkYyeXVKeU1EZlJ5UVpLLWVBd2Rya0IwLVhVSy1QTkNvMWdkQ0tMSDc0MzktODBwNGNtZ1M3RmlMVjZYUGlGMEk5YjA2ZmkxendFLUtTR1dwOEZJWkNzdW9nS3ltN2puSlFjMWFOZWpHVDBweTY0TFZpcktMaHJnOHgxd2gycy1URGpWZi13?oc=5",
+   "published": "2026-12-27",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "media-1",
+   "domain": "media",
+   "rank": 1,
+   "title": "Can a word-guessing game keep AI under control?",
+   "title_ko": "단어 맞히기 게임으로 AI를 통제할 수 있을까?",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPUVFoQmlMS1BJRnZZeXZhdG9UQmYyc1BmdldyLVVsejFzYzhaNkJaRUM5Z2NwRnFqLU0xNDlicGQ0ZmhmUzliLUhpbHl1XzhrOHBzbldWX3VBUlNKYWFDa0JrUHhNQmc2dWZGNFl2MDBUSUdOZk9ZVThGelR4TnZWNmI5SjlObjA5UlZWUWxCa19PbFpRU0pIZHVUdjNtTV9rMHdOQWFsdVVNTmhhNjFmY0ptRm83bjFic2h2cnJPQkxtb2RONFE?oc=5",
+   "published": "2026-12-28",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "media-2",
+   "domain": "media",
+   "rank": 2,
+   "title": "Inside Netflix’s Struggle to Create Its Next Big Streaming Hit",
+   "title_ko": "다음 대형 흥행작을 찾지 못해 고전하는 넷플릭스의 속사정",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxORHFlRXYwOWoyUlk4RG13dm5tWnp3T2tLRlhyTHVRek1DcTl0cWtpSzhWMXE2Yjdfdk5QQ3Bzc09QWDFtQUtvZnRSeUpWV2EyUVdLc0lxTzNEZk1tQ05UdGFfc0s1dTFiMHRxbjI1UlZQX0prVUFqQkItLXBaTjJpYktPMnd3RzFZU25TZW9JYTdYZVMtNE1xN0d2R0R5czlsbGdYWDlQeENsUWJabEtnS3V6Yw?oc=5",
+   "published": "2026-12-21",
+   "lenses": null,
+   "outlet": "Bloomberg"
+  },
+  {
+   "id": "media-3",
+   "domain": "media",
+   "rank": 3,
+   "title": "The Best Streaming Service, Worst CEO and Biggest Young Star in Hollywood",
+   "title_ko": "할리우드 최고의 스트리밍 서비스, 최악의 CEO, 가장 뜬 젊은 스타",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQOHhObWZodk15Z0drZUUwVHBaLVJsai1TU3RlUnMyNGtQWXFqWVdFblQ5UTJVYlRQanRMZXJwb21kYzJXZzNQeUtFczliM0ZvN2dkemEwczN5RkUwbWczeHJfSHFGU3dILWZZSEprNjczdzYwY3dVcjFRYk9QbTRTOThfdnlnQmNkN0FNcmdwRjJBTjdyamdzMmE2RkJmMFA0akNjaFBBSXk3NmNQSE5oSHcyaElkXy1tNnR6Q3VZS19hT2Qz?oc=5",
+   "published": "2026-12-20",
+   "lenses": null,
+   "outlet": "Bloomberg"
+  },
+  {
+   "id": "hardware-1",
+   "domain": "hardware",
+   "rank": 1,
+   "title": "New year, new sous-chef: 8 smart kitchen gadgets that can make adulting feel easier",
+   "title_ko": "새해의 새 보조 요리사: 살림을 덜어 줄 스마트 주방 기기 8종",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPak9VZmRnUTAzMC1WN2YyelVsUmNsdG5CWHU3M2dHX0NZR0FCRG1CZEw2Y3p6NmFrajRaWFJQMk5YdEk0TVotQ2lBR2c3MzJUbGFDOUdyaFhPVnR1dXprRlViLTJWUnJ4Q3pSb0hiUnFnSm1wV19SaTgxZGMyS1NYME8zTDlKejRTRmZJ?oc=5",
+   "published": "2026-12-31",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "hardware-2",
+   "domain": "hardware",
+   "rank": 2,
+   "title": "On-device AI Is ready to challenge cloud dominance",
+   "title_ko": "온디바이스 AI, 클라우드의 우위에 도전할 준비가 됐다",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxNdFQyam9kX2pPMFd0RmVqRkJVYnIyNzJvOHZycm1sY3RPaUxBWEJ1LTFUVnpXbmk1Y1NuYU5mYjZsUmRXemZ0cllWVVNpb255UzZIYmpGVDNuQjhMVnBjdnlvUDVBZ2dwZW5wSWN0M2NTTFBsNUsxQzQ3UEI4YjdBbjFMeUdsMHptV1ZNUlRWTTJoXzg?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "hardware-3",
+   "domain": "hardware",
+   "rank": 3,
+   "title": "Talk softly and carry a smart ring? Six dictation gadgets for the new year",
+   "title_ko": "스마트 반지에 속삭이기? 새해에 써 볼 받아쓰기 기기 6종",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQTmg4anhqUUlCbm1QR0pKMUo2by02R2hKSFdQZ2tTZG0yUHZpUXFDQVQ3eTA5dEdaSHpsSnl4ZkRGWkE4VDFzdXBmYy1pbk9rOGpWNGhjeThJazNkb2M2aVZud0dGOEFKM0k5Q3VpU0hGVnlEMzZydVhobllNWHFpdU9YWW5udDNPb3lYX2lpaVY5U0R0XzdPdzJHNWgwNjk0MmVndEV2eUUzWHJO?oc=5",
+   "published": "2026-12-28",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "robotics-1",
+   "domain": "robotics",
+   "rank": 1,
+   "title": "SPACs are back, and robot makers are lining up to use them",
+   "title_ko": "돌아온 스팩, 로봇 기업들이 상장 통로로 줄 선다",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNTXRXWldFZUZ2eHpkelBnUjZ6YXE1cDVmelZqT2ZuVTNyVUhXaWpSc3NLblZDaDJ0VDR6T0FkQktLLVU4WFhKVXFKYk1vbVllYUctNEdmb3FQOHctREhsX05jWnZFMjBCMXMzVUs0UUl1bVhwdmdPZ2hYak5jZE13a2QzQ3JWb2M5emFNQlkxWXJ3NlotZ2Zj?oc=5",
+   "published": "2027-01-01",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "robotics-2",
+   "domain": "robotics",
+   "rank": 2,
+   "title": "XPeng CEO says humanoid robots could become more profitable than its cars",
+   "title_ko": "샤오펑 CEO \"휴머노이드 로봇이 자동차보다 수익성 높아질 수 있다\"",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQOFhqOGxCRDRfT05HU2d3UWczY1pGM1NuM1pObGhzeEpNNkViUGJKNnFrYnZQTzFHd0JKa29WUVRTTHhVd2tacWphZ1B3dnVIV0FsX3AwSlhMREhreG8tWjVROURDdUFtY29lUDVpQklPUlhkWVpsemN2TGxHZUthQnJsUmR3YkVodGE1Y0hPLXJtWTl4d2hxMUVTT0tGc1VXXzBpWUZiZGEyVXlW?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "robotics-3",
+   "domain": "robotics",
+   "rank": 3,
+   "title": "Nvidia’s biggest startup bets since 2023, from AI labs to robots",
+   "title_ko": "AI 연구소부터 로봇까지, 2023년 이후 엔비디아의 최대 스타트업 투자",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQRkF0ME5YVzJ5Q3o1d0x5TE83aFZsZEZ6Q1FIcERDdW1wU05XbzVyUVVDUUF0ZnFHeTBISkJvRjZLM3lkVi1OTVpBNm9XQV9TaEg0TnY3bUtZYXRjbEJFM25WbThWM2VmLUpJTUU1TzhlUHlaemJVZkt1eG5GT05RdEU4czFSRktLYzRvWnRGZnExRXBr?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "mobility-1",
+   "domain": "mobility",
+   "rank": 1,
+   "title": "Exclusive: Inside Lucid's race to mass-produce robotaxis for Uber",
+   "title_ko": "[단독] 우버용 로보택시 양산을 서두르는 루시드의 내부",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxQMjBRMWN5dlpleHlJaGRic1dGZGVNSV9jTWhGazNhZUU5OHQwbXRFTGJPcFhsY2xMdnBwcS02SUVEWnBmd2J4ajlGT28ycHpNM2pjQnV1T1Fyc1RZdE9SVzZWTExnWHdEbWsxYTY1SnVISENYcG9vYVRQQXdIeDNYeTRQVmNLeU1yb3Zjd3hlalVpdw?oc=5",
+   "published": "2026-12-23",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "mobility-2",
+   "domain": "mobility",
+   "rank": 2,
+   "title": "Tesla delivers its first Cybercab to a private customer",
+   "title_ko": "테슬라, 첫 사이버캡을 개인 고객에게 인도",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPWG9PcUFaSG83ZzNnYkFMVDJPT0xVUXNxVm5Od1BDaDkyYjFkcXROOFNaaDhxY2RILXM0ODViTzFSQkgydlBmSzczalFZY2E5VHNxekg5MUdYZGhxSmVQbnp6RGN1SkFsVXEwLTZtVkdZVWlEcmxZcjdUdkZsX1RMT2hRWGFKb29VN2JUTlpyeG95TkZv?oc=5",
+   "published": "2026-12-23",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "mobility-3",
+   "domain": "mobility",
+   "rank": 3,
+   "title": "Top Robotaxi Stories Of 2026",
+   "title_ko": "2026년 로보택시 주요 뉴스",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNRVpaMkZPMUE4SWFadUJWLXdzaWlLLXR3NnIxMmc5SzJ3TWJJNDBOcXdFTHVsOUxTVmRtYmJ1WWNJaUpZYmJKTFFweWFabUNkdXZXU2VVMTdQcVRpOUg1YjRnQ1AtTWFoejdObzVaTFZNMlNMbTNGeDlaZUttalJTMWpFMHZLaHZJWXdV?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "Forbes"
+  },
+  {
+   "id": "space-1",
+   "domain": "space",
+   "rank": 1,
+   "title": "SpaceX made Future Ventures’ investors a lot of money. Now they want more.",
+   "title_ko": "스페이스X로 큰돈을 번 퓨처벤처스 투자자들, 더 많은 투자를 원한다",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNbWhZZlo3ME5vWFVFQUNMM0R3VGsycjVRY0ljTy0zYlgyT2dlbGdTNzAtOTRBVVFPVHNQNnZ4MGpYNUlfYUVEMjEtWFYyeV9tNktzV05LSHdXRl8xTzZMYU9ERHQ0Tm9CNDE4MEdva2w4UnEyeFFaMFVRVWwxVkFLem5hUDRab1RYaUVJZXdLTnR2YTVwaGtaMHNpY0NRakZhQXh1OU1Fc3dGZw?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "space-2",
+   "domain": "space",
+   "rank": 2,
+   "title": "SpaceX recovered Starship and its booster together for the first time",
+   "title_ko": "스페이스X, 스타십과 부스터를 처음으로 함께 회수",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxObTVITW9zdVBGbXk1bHFyZTRRV3c4MU05cUdqUGZnV044RXRvei12dk5GRGtDaTBPdkZJSWdnMGRCd2NwWGtia3VrX2RnVFNuLTNRZUpDMUp1a2RFYzZwRmI0VzlhaVo4c2VnSHYyXzh3SG93SjByLVNPcUdHOHVldnFuU25CQWYyaEgwLVduWVBIejRYaGNuS2czZlh6ODdlbnRfZmJaNA?oc=5",
+   "published": "2026-12-22",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "space-3",
+   "domain": "space",
+   "rank": 3,
+   "title": "Musk says he cut off Anthropic at SpaceX, Tesla over 'tainted data' dispute",
+   "title_ko": "머스크 \"'오염된 데이터' 분쟁으로 스페이스X·테슬라에서 앤트로픽 차단\"",
+   "link": "https://news.google.com/rss/articles/CBMixAFBVV95cUxPOGU0OFkwd29QRjd0blh2REdMOC1sZGItYWcyeU02NlZ3OEdWaHZIbU9DOUE3ZzZSa3k1Tm9EdGMtUm9JLVdiTDhVaE1IazFWc001WnJ5enl5c3V4ZnhpX2FHQmlFanJyc1NwaXpabVVMV3dIcWplRmdZemdxWmlUTUtKaXNxanFhMDhSMEdfRjF5WjVMRXhaYTgyOEQ1ZmxucVg1UHNGWHNuNXhCWkx0NS04VHVzNzRSYWlEN2J4SWUwU3Bw?oc=5",
+   "published": "2026-12-30",
+   "lenses": null,
+   "outlet": "Reuters"
+  },
+  {
+   "id": "climate-1",
+   "domain": "climate",
+   "rank": 1,
+   "title": "The next wave of fusion power startups promises to do it cheaper and faster",
+   "title_ko": "차세대 핵융합 스타트업, 더 싸고 빠른 발전을 약속하다",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNOFE3UnhvYVZZZEswbENRbHk0NFdMQkJGSFJMMXFiczdsMFJrNzdNTlFtMDJhY0JvSjRJSUJVR0N2YnlIRnRDSGc0QkdIOWNBa1lXd1JXdDFEUkptSl9IMy04VmZpcU9POE9rWG1nMmNnSlJBaXh5dG9NdEQzSktzREUwMHlLRHZoVmFXR0RMMUd2a25KVDhoY0tPTGdWWTdFb0FnWWs0NGZ3blFYSkE?oc=5",
+   "published": "2026-12-31",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "climate-2",
+   "domain": "climate",
+   "rank": 2,
+   "title": "Geothermal promises to start reshaping the grid in 2027",
+   "title_ko": "지열, 2027년 전력망을 바꾸기 시작할 전망",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPRVBjSGN2eEctNnVhR2tUckN4dzhKRmtQc1h3UGpLbVUtY0ZMZzZsRktfMWFfM29aSjlRRHBuYktIMzl2eWNPZkQ4anZCaVpNNU5aUGl0bFd1QnR6aVVOck1aLUxNcDB0OWpoUmdyZkRyanZMOEdfVzdzSGxVWkZXNGZOdmJGRVh0bDd3N0xnMTREU2tF?oc=5",
+   "published": "2026-12-30",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "climate-3",
+   "domain": "climate",
+   "rank": 3,
+   "title": "Why nuclear startups are supersizing their small modular reactors",
+   "title_ko": "원전 스타트업들이 소형모듈원자로를 키우는 이유",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPanU3VDNxaVB2X1ZXY2FWaW9nX1FRRF9yZ3ZZenF1V0FNd3dHekZ3SnZlUnRUbmpRVEx0OXZNR1N3elc4NjNfZk5JQjNQTXAxTHVHVTc3UFZOQV9oV2ZqVTZzcHU3N1ZHRDQ1d1RvYkRoNTl0WnQ5U21MeHZKS3hiMjgtWThhTVcwUGNIQkZuNVhaT2ZqWmZMby10aDhRUUNSc0E?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "health-1",
+   "domain": "health",
+   "rank": 1,
+   "title": "Healthcare doesn’t have a claims problem, it has an intelligence problem",
+   "title_ko": "의료의 문제는 보험 청구가 아니라 지능이다",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNTm9Rc0htemRaTW1vVG9BaW5vbUxOWXM2dmtfdVFzVl8yMXk2TGlSN25Mc2tkNG4zejVjSGY0NW9ESnpOZEhINlBuTU5DU3RnaDljeGszdzBHd3VKQUh1b1luenZWclNEVFpTc1hhTEJyby1IS1NLNE9NX09CaHh3N1RYS2V1YlF3OE5BbGpZY0VpNEdETDdWNDhONG8xSUpnczd0T0dnd1M?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "health-2",
+   "domain": "health",
+   "rank": 2,
+   "title": "Igniting Healthcare Innovation: CES Sees The Power of Hong Kong’s Ecosystem",
+   "title_ko": "의료 혁신에 불을 붙이다: CES에서 드러난 홍콩 생태계의 힘",
+   "link": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxQeXFsbW5jUjlYRU9JZFJFcmIzWnJ4VW45WFJrc3lOOVJ2RUZVX3hraG5ub2FIemdET19lSkJ4bzdDcnJEbHBpUF92R01QNVJUM3hIT0luaFUtNEwzcXNqbFAwTGwxM2xGV2Q3MHZ6QXh2aloydjFnbUY0a1BsR2ltRHFnbWhCZlkxaDJDSVhoanRnSnNBZzhyUVRKbGZRNWNhY0tUT1BXYXUxWUpsUDZyQnRnZ0tzang0Q3dpcld4NmJCb0txSElTMzA1MHZob2ZlRkRqQXJHejlXRWF3enJwU20wZ3NJZEtTZ09QVnZNdUpGcjhf?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "health-3",
+   "domain": "health",
+   "rank": 3,
+   "title": "The 38 top biotech, pharma, health, and wellness startups from Disrupt Startup Battlefield",
+   "title_ko": "디스럽트 스타트업 배틀필드가 뽑은 바이오·제약·헬스·웰니스 스타트업 38곳",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNQUhuQ19MOWFjUTNQb1pDTUZiU2NKR0JJV1BrNGFBanhfYWMyTEljMVdMeEt5X2pOaHB6azd2UHI4WGdyNFZJSC1lNUxvYURKS2RNcnZZQXJkNExYeTdYUGFJOG5qV3VlM0MySEJ5S1FfbmR6ZzFVQjBUalJXWC1XT3VuR1FRbHl6N2NFVWpFSVI4LTFRZHRxRFoyX0RHU2g5OUEtTjNmUmt2RkxkZmlTNERsc0t3TWJKdUdENktZOA?oc=5",
+   "published": "2026-12-27",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "fintech-1",
+   "domain": "fintech",
+   "rank": 1,
+   "title": "The 21 top fintech, proptech, smart cities startups from Disrupt Startup Battlefield",
+   "title_ko": "디스럽트 스타트업 배틀필드가 뽑은 핀테크·프롭테크·스마트시티 스타트업 21곳",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxOcEtFNG5DaXRKQTRfNnByWG95dDFseDRkUjNtNXFpQnh2OVpPbmQ5UUxMR3RmWWQtZm9UQlV5d3Jzb0JQYUFDWnFUemI0Z2NWbjB2dFdxRkdEZzZBZ2RfWTlvV0tRZkFfcTdpbEVabGtJLV9DanlQa1FPUEJPdEI0aWVzaHVVNmFpU0h0YVp5b0Q5aFdPdU1JSGFZLXV4T1BNdkhEMmVBV1VaaEd5WThLR1pSRUFwRGdo?oc=5",
+   "published": "2026-12-30",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "fintech-2",
+   "domain": "fintech",
+   "rank": 2,
+   "title": "50 fintech startups driving financial inclusion and resilience",
+   "title_ko": "금융 포용과 회복력을 이끄는 핀테크 스타트업 50곳",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOX0tMUGRySVpPZV9qMVdfVmZIXzAxUnFTRlV5ajVDYkp4OF9xakhyQzJKaUJWNmRSRDlaQXZ0VFBKalQ5cW5jenlOUWNqU0FrLWdBX29IRVNQdW42YUdFR1gzejR2d2lqN2ZRUXpKVlZva0huenA4YlRHb3FGU1FlckRHU21TdDVJbzR6NEVCZVJVZlBnaVRnVWM1UHdLNjBqMGdOSzF0aHRrRGd6SkZtNVc0azVhdw?oc=5",
+   "published": "2026-12-30",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "fintech-3",
+   "domain": "fintech",
+   "rank": 3,
+   "title": "Why does your company need its own white label card? Fintech start-up Wallester explains",
+   "title_ko": "기업에 자체 브랜드 카드가 필요한 이유: 핀테크 스타트업 월레스터의 설명",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNWVZ0ZzNTVTQ3UGNjc3d6TEk3b1ZMRGk4Ul9XVndpOWRPNGYyMHJkN2VWZlRTd2JNeDBHNzdMZTFtR2F1UjBuT290WEc4QjNPU3VQemJyRFFQdmFyd243eE9vTFZBRFozRkd2a3NQQmliWUd0VGNRZngxZXBHOHNvcGZpWXBJVG04WEt1TC1VMG9Lb1BSWlQxYjNwQmZTME83R2dLaUxUM1d3OGthVEZpTFFKTWVyNlR0TGc5NzZtSHVyb0taRVpJNA?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "commerce-1",
+   "domain": "commerce",
+   "rank": 1,
+   "title": "The 16 top e-commerce, retail, marketing, advertising, entertainment, and media startups from Disrupt Startup Battlefield",
+   "title_ko": "디스럽트 스타트업 배틀필드가 뽑은 이커머스·유통·광고·미디어 스타트업 16곳",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOeHc0Y2VILXVHQzA0LVA5UENIclBuSDNrbXM1QjVISzlWeXluYzJXV0tncGJEVlo0UjhMbWlBZFBYLV9rVURxNkVwOXY4MEt6ei1EVVNZbHRqSnR2Nk4yc0tySVVLaE1kcURJRC1DdEk2aDhjMWlBV2gxT1czODc2UDhtT2htcnAwNEZCdUN5YkY2a1h4TVV1Wm5wVU0zdU1ZZ0dNN1VfcHBBdTh1UEVYVVEzRDhtQ3FGalNPTFU3dEs4RkJXYVdaVGhrTHNFbWd5UWMxZFNNR0Z6QUg5cExuU1V4cVFmdw?oc=5",
+   "published": "2026-12-28",
+   "lenses": null,
+   "outlet": "TechCrunch"
+  },
+  {
+   "id": "commerce-2",
+   "domain": "commerce",
+   "rank": 2,
+   "title": "2026 has been a challenging year for discretionary retail, says Oppenheimer's Brian Nagel",
+   "title_ko": "오펜하이머 브라이언 네이글 \"2026년은 임의소비재 유통에 힘든 해였다\"",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxOYnRNdU1nZUJ2ZXRDdGVEaE5VVUkzby1XZ1U1MVA0MlBvSHFJMUFsVkt2QVdVV1VkbzFab0RYZ2VaMWFsblNwRUgtemZ3ek9oZk5MbmxUQVZBMnNpZndZblVFUzJWcnNOUVQzUDFLd0lPOGlXVXJ3UjBFVUhQckxTYTY2YVVaWTFlTkw4REwzSk4td2ZCc215aElwZG9RMjlFdHFOQTN4Yi1NY0xlRE9JWjJsdk9WelQ1VlZuLVJyZ2twenFsQnUxbVVB?oc=5",
+   "published": "2026-12-31",
+   "lenses": null,
+   "outlet": "CNBC"
+  },
+  {
+   "id": "commerce-3",
+   "domain": "commerce",
+   "rank": 3,
+   "title": "TJ Maxx, Ross vie for rural America in wave of small-town retail investment",
+   "title_ko": "TJ맥스·로스, 소도시 유통 투자 붐 속 미국 시골 시장 쟁탈전",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPZEtiSnFyVHdSX3JId2FaZk1wR3oyeWhpRmVCRFliMDJmSm5BOTFHSnZaYUhBR0V2VWJvNkd3Y1d2aUhoV1ZfM0hvcG5NWTdzazh6QWJXTENvRTA4dXQyZnFKa0trTi16alN0ZVoyLWpselRXQ3JQOWQwZGpfUUhSWTFaMWRYOGttWkRxNmtLMDhVaEpOSkdxYnVGS0hfVk1rODBXeGhrZkhadEtJaGtNVndSdHB1eTZaX2NscHFyQm1aSms?oc=5",
+   "published": "2026-12-29",
+   "lenses": null,
+   "outlet": "Reuters"
+  }
+ ],
+ "takeaways": {
+  "enterprise": [
+   "기업용·인사·채용 유망 스타트업 31곳이 창업 경연에서 뽑혔다.",
+   "AWS는 AI 창업자가 메모 수준의 구상을 시제품으로 옮기는 과정을 소개했다.",
+   "클라우드 회사가 창업 초기부터 고객을 붙잡으려는 움직임이다. (해석)"
+  ],
+  "security": [
+   "2026년 최악의 해킹과 정보 유출, 사이버 공격을 정리한 기사가 나왔다.",
+   "보안·정부·법률·규제 분야 유망 스타트업 20곳이 뽑혔다.",
+   "큰 사고가 이어질수록 새 보안 기업에 기회가 넓어진다. (해석)"
+  ],
+  "space": [
+   "스페이스X가 스타십과 부스터를 처음으로 함께 회수했다.",
+   "머스크는 '오염된 데이터' 분쟁으로 스페이스X와 테슬라에서 앤트로픽을 차단했다고 말했다.",
+   "함께 회수하는 데 거듭 성공하면 발사 비용이 더 내려갈 수 있다. (해석)"
+  ],
+  "climate": [
+   "차세대 핵융합 스타트업들이 더 싸고 빠른 발전을 약속하고 있다.",
+   "지열은 2027년부터 전력망을 바꾸기 시작할 것이라는 전망이 나왔다.",
+   "원전 스타트업은 소형모듈원자로를 키우고 있어, 발전 단가가 승부처가 될 수 있다. (해석)"
+  ],
+  "health": [
+   "의료의 문제는 보험 청구가 아니라 지능이라는 주장이 나왔다.",
+   "홍콩은 CES에서 의료 혁신 생태계를 선보인다.",
+   "바이오·헬스 유망 스타트업 38곳이 뽑혀, 의료 AI의 저변이 넓어지고 있다. (해석)"
+  ],
+  "mobility": [
+   "테슬라가 첫 사이버캡을 개인 고객에게 인도했다.",
+   "루시드는 우버용 로보택시의 양산을 서두르고 있다.",
+   "2027년 로보택시 경쟁은 기술 시연보다 생산 속도에서 갈릴 수 있다. (해석)"
+  ],
+  "ai": [
+   "AI가 전문가도 낯설어하는 수학 결과를 내놓고 있다고 보도됐다.",
+   "에이전트가 코드를 짜면서 기존 앱 보안 방식이 통하지 않게 됐다는 주장이 나왔다.",
+   "살아남지 못한 AI 사업 목록도 이어져, 성능과 생존은 별개로 봐야 한다. (해석)"
+  ],
+  "commerce": [
+   "오펜하이머 분석가는 2026년이 임의소비재 유통에 힘든 해였다고 평가했다.",
+   "TJ맥스와 로스는 미국 소도시에서 매장 경쟁을 벌이고 있다.",
+   "소비가 까다로워질수록 할인점이 유리한지가 볼 점이다. (해석)"
+  ],
+  "consumer": [
+   "소셜미디어를 쓰면서 피드의 통제권을 되찾는 방법이 소개됐다.",
+   "끝없는 스크롤을 대신할 앱들도 함께 소개됐다.",
+   "이용 시간을 줄이려는 수요가 새 앱의 기회가 될 수 있다. (해석)"
+  ],
+  "fintech": [
+   "금융 포용과 회복력을 이끄는 핀테크 스타트업 50곳이 선정됐다.",
+   "월레스터는 기업이 자체 브랜드 카드를 가져야 하는 이유를 설명했다.",
+   "결제 기능을 기업에 빌려주는 사업이 얼마나 커지는지가 볼 점이다. (해석)"
+  ],
+  "hardware": [
+   "기기 안에서 도는 AI가 클라우드의 우위에 도전할 준비가 됐다는 주장이 나왔다.",
+   "받아쓰기 기기 6종과 스마트 주방 기기 8종이 소개됐다.",
+   "AI 기기는 화면보다 음성과 생활 도구 쪽으로 넓어지고 있다. (해석)"
+  ],
+  "media": [
+   "넷플릭스가 다음 대형 흥행작을 만드는 데 어려움을 겪고 있다고 보도됐다.",
+   "단어 맞히기 게임으로 AI를 통제할 수 있는지 살펴본 기사도 나왔다.",
+   "구독자를 붙잡을 새 흥행작이 나오는지가 넷플릭스의 볼 점이다. (해석)"
+  ],
+  "robotics": [
+   "로봇 기업들이 다시 살아난 스팩(기업인수목적회사)으로 상장하려 줄을 서고 있다.",
+   "샤오펑 CEO는 휴머노이드 로봇이 자동차보다 수익성이 높아질 수 있다고 말했다.",
+   "상장이 늘수록 기대가 아니라 매출로 평가받게 된다. (해석)"
+  ]
+ }
+}
